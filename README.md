@@ -22,6 +22,7 @@ fountainer_project/
     cpp_local/              local_access.cpp, stress_local.cpp, CMakeLists.txt, client.fnt-000003.json,
                             build_docker.sh, run_docker.sh       (C++ auf dem Client-Framework, lokaler WSS-Server)
     canopen_cpp/            canopen_sdo.cpp                      (C++ CANopen-Master mit rohem SocketCAN)
+  doku/                     CAN_Signale.md + img/: Oszilloskop-Aufnahmen der CAN-Frames, bitgenau dekodiert
   stresstest/
     PLAN.md                 Testplan
     run_stress.sh           Orchestrierung aller Phasen
@@ -379,7 +380,10 @@ Zwei SDO-Clients gleichzeitig am selben Knoten sind zu vermeiden (die
 Antworten sind nicht unterscheidbar).
 
 Wertebereiche und Semantik aller Datenpunkte: `fountainer_firmware/DOKU/Datapoints.md`;
-CANopen-Details: `fountainer_firmware/DOKU/CANopen.md`.
+CANopen-Details: `fountainer_firmware/DOKU/CANopen.md`. Wie die Frames physisch
+auf dem Bus aussehen (Heartbeat, TPDO1/3, SDO-Request/-Response bitgenau
+dekodiert, Pegel CAN_H/CAN_L, 4-µs-Bits): [`doku/CAN_Signale.md`](doku/CAN_Signale.md)
+mit Oszilloskop-Aufnahmen vom 2026-09-23.
 
 ---
 
