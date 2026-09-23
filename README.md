@@ -249,6 +249,17 @@ g++ -O2 -std=c++17 -o canopen_sdo canopen_sdo.cpp
 ./canopen_sdo bench 60 --jsonl can.jsonl --toggle 10:on,55:off   # Stresslast
 ```
 
+**Begriffe:** CANopen benennt die SDO-Richtung aus Sicht des *Slaves*:
+**SDO Upload** = der Master liest ein Objekt (der Slave "laedt hoch"),
+**SDO Download** = der Master schreibt. Bei Prozessdaten heisst es **TPDO**
+(Transmit-PDO: der Slave sendet, z. B. Druck/Zustand zyklisch oder bei
+Aenderung) und **RPDO** (Receive-PDO: der Slave empfaengt, z. B.
+`Fon_Fault_Ack`). "transmit/receive" ist die Ebene der CAN-Frames
+(SocketCAN `write()`/`read()`). Das Sample folgt dieser Konvention:
+`sdo_upload()`/`sdo_download()` sind die Protokollprimitive, darueber
+liegen typisierte Leser (`read_f32`, `read_u32`, `read_i32`, `read_str`)
+und `read()`/`write()` per Datenpunktname.
+
 Kern des Zugriffs (gekuerzt aus `canopen_sdo.cpp`):
 
 ```cpp
@@ -257,50 +268,109 @@ int fd = socket(PF_CAN, SOCK_RAW, CAN_RAW);
 ifreq ifr{}; std::strncpy(ifr.ifr_name, "can0", IFNAMSIZ - 1); ioctl(fd, SIOCGIFINDEX, &ifr);
 sockaddr_can addr{AF_CAN, ifr.ifr_ifindex}; bind(fd, (sockaddr*)&addr, sizeof addr);
 
-// SDO-Upload (expedited): 0x40 idx_lo idx_hi sub -> Antwort 0x4F/0x4B/0x47/0x43 + Daten in Byte 4..7
-std::vector<std::uint8_t> upload(std::uint16_t index, std::uint8_t sub) {
-    std::uint8_t req[8] = {0x40, index & 0xFF, index >> 8, sub, 0, 0, 0, 0};
-    send(0x600 + node, req, 8);
-    can_frame fr = wait_sdo(index, sub);              // 0x580+node, Abort 0x80 -> SdoError(code)
-    if (fr.data[0] & 0x02) {                          // expedited, Laenge aus den Bits 2..3
-        std::size_t n = (fr.data[0] & 0x01) ? 4 - ((fr.data[0] >> 2) & 3) : 4;
-        return {fr.data + 4, fr.data + 4 + n};
-    }
-    /* segmentiert (Strings, U64): 0x60/0x70 mit Toggle-Bit, 7 Datenbytes je Segment */ ...
-}
+// SDO-Upload (Master liest): Request 0x600+Node = [0x40, idx_lo, idx_hi, sub, 0,0,0,0]
+// Antwort 0x580+Node: 0x4F/0x4B/0x47/0x43 (1..4 Byte expedited in Byte 4..7),
+// 0x41 = segmentiert (Strings, U64), 0x80 = Abort mit Fehlercode in Byte 4..7
+std::vector<std::uint8_t> sdo_upload(std::uint16_t index, std::uint8_t sub);
 
-// SDO-Download (expedited, 1..4 Byte): cs = 0x23 | ((4-n) << 2); Antwort 0x60, sonst Abort
-void download(std::uint16_t index, std::uint8_t sub, const std::uint8_t* d, std::size_t n);
+// SDO-Download (Master schreibt, 1..4 Byte): cs = 0x23 | ((4-n) << 2); Antwort 0x60
+void sdo_download(std::uint16_t index, std::uint8_t sub, const std::uint8_t* d, std::size_t n);
 
 // Katalog vom Geraet lernen: 0x2FFF = Anzahl, 0x3000+i = {Name, Typcode, Zugriff}
-int count = upload(0x2FFF, 0)[0] | (upload(0x2FFF, 0)[1] << 8);
+int count = to_u64(sdo_upload(0x2FFF, 0), 2);
 for (int i = 0; i < count; ++i)
-    od[name_of(upload(0x3000 + i, 1))] = Entry{0x2000 + i, upload(0x3000 + i, 2)[0], upload(0x3000 + i, 3)[0]};
-
-// Typisiert: Typcodes 0 BOOL 1 U8 2 U16 3 U32 4 U64 5 I8 6 I16 8 F32 9 ENUM 10 STR (little-endian)
-float pressure;  auto raw = upload(od["Fon_Current_Pressure"].index, 0);  std::memcpy(&pressure, raw.data(), 4);
-std::uint8_t on = 1;  download(od["Fon_Pump_Command"].index, 0, &on, 1);   // Pumpe ein
-
-// NMT: 0x000 [cs, node]  (0x01 start, 0x02 stop, 0x80 pre-op, 0x81 reset, 0x82 reset-comm)
-// TPDO1 (0x180+node, 7 B): F32 Druck, U8 Zustand, U8 Relais, U8 Fehlercode
+    od[str(sdo_upload(0x3000 + i, 1))] = Entry{0x2000 + i, sdo_upload(0x3000 + i, 2)[0], sdo_upload(0x3000 + i, 3)[0]};
+// Typcodes: 0 BOOL 1 U8 2 U16 3 U32 4 U64 5 I8 6 I16 8 F32 9 ENUM 10 STR, alles little-endian
 ```
 
-Ausgabe gegen FNT-000003 (`info`, `read`, Abort-Codes):
+**Konkrete Beispiele** (`./canopen_sdo demo`, Auszug aus `run_demo()`):
+
+```cpp
+// Drucksensor: F32 in bar (Objekt 0x2019), gefilterter Druck, Sensorspannung U32 mV
+float bar  = m.read_f32("Fon_Current_Pressure");
+float filt = m.read_f32("Fon_Pressure_Filtered");
+std::uint32_t mv = m.read_u32("Fon_Sensor_Voltage_mV");
+
+// CPU-Temperatur des ESP32-S3 (F32 Grad C, Objekt 0x2004) und Auslastung (U8 %)
+float temp = m.read_f32("System_Temperature");
+std::uint32_t load = m.read_u32("System_Utilization");
+
+// Systemwerte: Uptime U32 s, freier Heap U32 B, WLAN-RSSI I8 dBm
+std::uint32_t up = m.read_u32("System_Uptime");
+std::uint32_t heap = m.read_u32("System_Memory_Free");
+std::int32_t rssi = m.read_i32("System_RSSI");
+
+// Pumpe: Zustand ENUM (1 Off 2 On 3 Auto 4 Manual 5 Fehler), Relais BOOL, Fehlercode U8
+std::uint32_t state = m.read_u32("Fon_Current_State");
+bool relay = m.read_u32("Fon_Relay_Output") != 0;
+
+// Identitaet: Strings kommen segmentiert (2 Round-Trips), U64 als 8 Byte
+std::string sw = m.read_str("Device_SW_Version");
+
+// Konfiguration schreiben = SDO-Download; der Slave validiert und persistiert (NVS)
+m.write("Fon_Event_Label", "3");                       // ok, Readback 3
+try { m.write("Fon_Max_Pressure", "99"); }             // -> SDO abort 0x06090030 (out of range)
+catch (const SdoError& e) { std::puts(e.what()); }
+
+// Pumpe steuern: Fon_Pump_Command (U8) 1 On, 2 Off, 3 Auto, 4 Manual, 5 Restart
+std::uint8_t on = 1; m.sdo_download(m.entry("Fon_Pump_Command").index, 0, &on, 1);
+
+// Prozessdaten ohne Polling: NMT Operational (0x000 [0x01, node]) -> TPDO1 auf 0x180+node
+// = F32 Druck | U8 Zustand | U8 Relais | U8 Fehlercode (7 Byte), bei Aenderung + mind. 1x/s
+m.on_async = [&](const can_frame& fr) { Tpdo1 t{}; if (decode_tpdo1(fr, m.node(), t)) /* ... */; };
+m.nmt(0x01);  while (...) m.pump(200);  m.nmt(0x80);   // zurueck nach Pre-Operational
+```
+
+Ausgabe gegen FNT-000003 (Firmware 4.40.1, Drucksimulation 2,5 bar aktiv,
+kein Sensor angeschlossen):
+
+```
+$ ./canopen_sdo demo
+Druck            2.50 bar (gefiltert 2.50 bar, Sensor 71 mV)
+CPU-Temperatur   35.2 C, Auslastung 4 %
+Uptime           5820 s (1 h 37 min)
+Heap frei        81368 B (Minimum 31120 B, groesster Block 31744 B)
+WLAN             RSSI -86 dBm, Link-Score 11
+Pumpe            Zustand 5 (Fehler), Relais aus, Fehlercode 1
+Geraet           4.40.1, HW HW2.0, Serial 00464E5400000003
+Fon_Event_Label  geschrieben, Readback 3
+Fon_Max_Pressure=99 -> abgelehnt: SDO abort 0x06090030 value out of range (0x2031:0)
+TPDO1 3 s mithoeren (NMT start):
+  TPDO1  2.50 bar  state=5 relay=0 fault=1
+  TPDO1  2.50 bar  state=5 relay=0 fault=1
+  TPDO1  2.50 bar  state=5 relay=0 fault=1
+```
+
+Dieselben Zugriffe auf dem Bus (`candump can0`), Node 3:
+
+```
+603  [8]  40 19 20 00 00 00 00 00     SDO-Upload-Request  0x2019:0 (Fon_Current_Pressure)
+583  [8]  43 19 20 00 00 00 20 40     Antwort: 4 Byte expedited, F32 LE 0x40200000 = 2.5 bar
+603  [8]  40 1A 20 00 00 00 00 00     0x201A:0 Fon_Sensor_Voltage_mV
+583  [8]  43 1A 20 00 47 00 00 00     U32 = 0x47 = 71 mV
+603  [8]  40 04 20 00 00 00 00 00     0x2004:0 System_Temperature
+583  [8]  43 04 20 00 CD CC 0C 42     F32 0x420CCCCD = 35.2 C
+603  [8]  40 05 20 00 00 00 00 00     0x2005:0 System_Utilization
+583  [8]  4F 05 20 00 04 00 00 00     1 Byte expedited (0x4F), U8 = 4 %
+000  [2]  01 03                       NMT Start Node 3 -> Operational
+183  [7]  00 00 20 40 05 00 01        TPDO1: 2.5 bar, Zustand 5, Relais 0, Fehler 1
+703  [1]  05                          Heartbeat: Operational
+```
+
+Weitere Kommandos des Samples: `info`, `list`, `read NAME...`, `write NAME WERT`,
+`pump on|off|auto|manual|restart`, `nmt start|stop|preop|reset`, `monitor SEK`,
+`bench SEK [--jsonl F] [--toggle T:on,...]` (Stresslast). Erste Ausgabe von
+`info`/`read`:
 
 ```
 node 3 on can0
   name       Fountainer
-  hw/sw      HW2.0 / 4.40.0
+  hw/sw      HW2.0 / 4.40.1
   product    0x464E5400
-  revision   0x00042800
-  serial     3
   heartbeat  1000 ms
   datapoints 126
-Fon_Current_State            = 5
-Fon_Relay_Output             = 0
 Device_Serial_Number         = 00464E5400000003
 FEHLER: SDO abort 0x06010001 write-only object (read refused) (0x204C:0)   <- Network_Password
-FEHLER: SDO abort 0x06090030 value out of range (0x2031:0)                 <- Fon_Max_Pressure 99
 ```
 
 Alternative ohne C++: der Python-Master `fountainer_can_master_linux`

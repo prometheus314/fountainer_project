@@ -22,6 +22,8 @@
 //   nmt start|stop|preop|reset|reset-comm
 //   monitor SEK                  Heartbeat, TPDO1..4 und EMCY mitlesen
 //   bench SEK [--jsonl DATEI] [--toggle T:on,T:off,...]   Stresslast
+//   demo                         konkrete Beispiele: Drucksensor, CPU-Temperatur,
+//                                Systemwerte, Konfig schreiben, TPDO1 mithoeren
 //
 // Objektverzeichnis (Firmware DOKU/CANopen.md): Datenpunkt i = 0x2000+i sub0,
 // Anzahl 0x2FFF, Descriptor 0x3000+i (sub1 Name, sub2 Typcode, sub3 Zugriff).
@@ -180,8 +182,16 @@ public:
         }
     }
 
-    // ---- SDO ------------------------------------------------------------------------
-    std::vector<std::uint8_t> upload(std::uint16_t index, std::uint8_t sub)
+    // ---- SDO (Service Data Objects, CiA 301 §7.2.4) ------------------------------------
+    // CANopen benennt die Richtung aus Sicht des SLAVES: "Upload" = der Slave
+    // laedt Daten zum Master hoch (Master LIEST), "Download" = der Master
+    // schreibt in den Slave. Der Master sendet Requests auf 0x600+Node und
+    // erhaelt Antworten auf 0x580+Node; jeder Zugriff adressiert
+    // Index:Subindex des Objektverzeichnisses. "transmit/receive" ist die
+    // Ebene der CAN-Frames (SocketCAN write/read), fuer PDOs gilt: TPDO =
+    // Transmit-PDO des Slaves (Slave sendet zyklisch/bei Aenderung), RPDO =
+    // Receive-PDO (Slave empfaengt Prozessdaten vom Master).
+    std::vector<std::uint8_t> sdo_upload(std::uint16_t index, std::uint8_t sub)
     {
         std::uint8_t req[8] = {0x40, static_cast<std::uint8_t>(index & 0xFF),
                                static_cast<std::uint8_t>(index >> 8), sub, 0, 0, 0, 0};
@@ -216,10 +226,10 @@ public:
         throw SdoError(0x08000000, "unerwartete SDO-Antwort");
     }
 
-    void download(std::uint16_t index, std::uint8_t sub, const std::uint8_t* data,
-                  std::size_t n)
+    void sdo_download(std::uint16_t index, std::uint8_t sub, const std::uint8_t* data,
+                      std::size_t n)
     {
-        if (n < 1 || n > 4) throw std::runtime_error("expedited download: 1..4 Bytes");
+        if (n < 1 || n > 4) throw std::runtime_error("expedited SDO download: 1..4 Bytes");
         std::uint8_t req[8] = {static_cast<std::uint8_t>(0x23 | ((4 - n) << 2)),
                                static_cast<std::uint8_t>(index & 0xFF),
                                static_cast<std::uint8_t>(index >> 8), sub, 0, 0, 0, 0};
@@ -251,15 +261,15 @@ public:
             }
             if (!od_.empty()) return;
         }
-        auto cnt = upload(0x2FFF, 0);
+        auto cnt = sdo_upload(0x2FFF, 0);
         int n = cnt[0] | (cnt[1] << 8);
         for (int i = 0; i < n; ++i) {
             Entry e;
-            auto name = upload(0x3000 + i, 1);
+            auto name = sdo_upload(0x3000 + i, 1);
             e.name.assign(name.begin(), name.end());
             e.index = static_cast<std::uint16_t>(0x2000 + i);
-            e.type = upload(0x3000 + i, 2)[0];
-            e.access = upload(0x3000 + i, 3)[0];
+            e.type = sdo_upload(0x3000 + i, 2)[0];
+            e.access = sdo_upload(0x3000 + i, 3)[0];
             od_[e.name] = e;
         }
         if (!cache.empty()) {
@@ -280,14 +290,44 @@ public:
     std::string read(const std::string& name)
     {
         const Entry& e = entry(name);
-        return decode(e.type, upload(e.index, 0));
+        return decode(e.type, sdo_upload(e.index, 0));
     }
 
     double read_number(const std::string& name)
     {
         const Entry& e = entry(name);
-        auto raw = upload(e.index, 0);
+        auto raw = sdo_upload(e.index, 0);
         return to_number(e.type, raw);
+    }
+
+    // Typisierte Leser fuer die haeufigsten Faelle (Typ wird gegen den
+    // Katalog geprueft, damit z. B. ein F32 nicht als U32 gedeutet wird).
+    float read_f32(const std::string& name)
+    {
+        const Entry& e = entry(name);
+        if (e.type != T_F32) throw std::runtime_error(name + " ist kein F32");
+        float f; auto raw = sdo_upload(e.index, 0); std::memcpy(&f, raw.data(), 4); return f;
+    }
+    std::uint32_t read_u32(const std::string& name)
+    {
+        const Entry& e = entry(name);
+        if (e.type != T_U32 && e.type != T_U16 && e.type != T_U8 && e.type != T_BOOL && e.type != T_ENUM)
+            throw std::runtime_error(name + " ist kein vorzeichenloser Ganzzahltyp");
+        return static_cast<std::uint32_t>(to_u64(sdo_upload(e.index, 0), type_size(e.type)));
+    }
+    std::int32_t read_i32(const std::string& name)
+    {
+        const Entry& e = entry(name);
+        auto raw = sdo_upload(e.index, 0);
+        if (e.type == T_I8)  return static_cast<std::int8_t>(raw[0]);
+        if (e.type == T_I16) return static_cast<std::int16_t>(to_u64(raw, 2));
+        throw std::runtime_error(name + " ist kein vorzeichenbehafteter Typ");
+    }
+    std::string read_str(const std::string& name)
+    {
+        const Entry& e = entry(name);
+        if (e.type != T_STR) throw std::runtime_error(name + " ist kein String");
+        auto raw = sdo_upload(e.index, 0); return std::string(raw.begin(), raw.end());
     }
 
     void write(const std::string& name, const std::string& text)
@@ -304,7 +344,7 @@ public:
             long long v = (text == "true") ? 1 : (text == "false") ? 0 : std::stoll(text);
             for (std::size_t i = 0; i < n; ++i) buf[i] = static_cast<std::uint8_t>((v >> (8 * i)) & 0xFF);
         }
-        download(e.index, 0, buf, n);
+        sdo_download(e.index, 0, buf, n);
     }
 
     // Little-Endian-Rohbytes -> Ganzzahl (U64 NICHT ueber double: > 2^53 rundet)
@@ -531,6 +571,66 @@ int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
     return errors ? 1 : 0;
 }
 
+
+// ---- demo: konkrete Lesebeispiele -----------------------------------------------------------
+// Jeder Wert ist ein SDO-Upload (Master liest) des Objekts 0x2000+i, Sub 0;
+// die Typen stammen aus dem Descriptor-Record 0x3000+i des Geraets.
+int run_demo(CanopenMaster& m)
+{
+    // 1) Drucksensor: Rohwert in bar (F32) + Sensorspannung (U32 mV) + gefilterter Druck
+    float bar  = m.read_f32("Fon_Current_Pressure");
+    float filt = m.read_f32("Fon_Pressure_Filtered");
+    std::uint32_t mv = m.read_u32("Fon_Sensor_Voltage_mV");
+    bool sim = m.read_u32("Fon_Pressure_Manual") != 0;
+    std::printf("Druck            %.2f bar (gefiltert %.2f bar, Sensor %u mV%s)\n", bar, filt, mv,
+                sim ? ", SIMULATION aktiv" : "");
+
+    // 2) CPU-Temperatur des ESP32-S3 (F32 Grad C) und Auslastung (U8 %)
+    std::printf("CPU-Temperatur   %.1f C, Auslastung %u %%\n",
+                m.read_f32("System_Temperature"), m.read_u32("System_Utilization"));
+
+    // 3) Systemwerte: Uptime (U32 s), freier Heap (U32 B), WLAN-RSSI (I8 dBm)
+    std::uint32_t up = m.read_u32("System_Uptime");
+    std::printf("Uptime           %u s (%u h %02u min)\n", up, up / 3600, (up % 3600) / 60);
+    std::printf("Heap frei        %u B (Minimum %u B, groesster Block %u B)\n",
+                m.read_u32("System_Memory_Free"), m.read_u32("System_Min_Memory_Free"),
+                m.read_u32("System_Largest_Free_Block"));
+    std::printf("WLAN             RSSI %d dBm, Link-Score %u\n",
+                m.read_i32("System_RSSI"), m.read_u32("Net_Link_Score"));
+
+    // 4) Pumpe: Zustand (ENUM: 1 Off 2 On 3 Auto 4 Manual 5 Fehler), Relais, Fehlercode
+    static const char* kState[] = {"Init", "Off", "On", "Auto", "Manual", "Fehler"};
+    std::uint32_t st = m.read_u32("Fon_Current_State");
+    std::printf("Pumpe            Zustand %u (%s), Relais %s, Fehlercode %u\n", st,
+                st < 6 ? kState[st] : "?", m.read_u32("Fon_Relay_Output") ? "EIN" : "aus",
+                m.read_u32("Fon_Fault_Code"));
+
+    // 5) Identitaet (Strings kommen segmentiert, U64 als 8 Byte)
+    std::printf("Geraet           %s, HW %s, Serial %s\n", m.read_str("Device_SW_Version").c_str(),
+                m.read_str("Device_HW_Version").c_str(), m.read("Device_Serial_Number").c_str());
+
+    // 6) Konfiguration schreiben = SDO-Download; der Slave validiert (Bereich,
+    //    Cross-Field-Regeln) und persistiert in NVS. Hier ein harmloser Punkt:
+    m.write("Fon_Event_Label", "3");
+    std::printf("Fon_Event_Label  geschrieben, Readback %s\n", m.read("Fon_Event_Label").c_str());
+    try { m.write("Fon_Max_Pressure", "99"); }
+    catch (const SdoError& e) { std::printf("Fon_Max_Pressure=99 -> abgelehnt: %s\n", e.what()); }
+
+    // 7) Prozessdaten ohne Polling: NMT Operational, dann liefert TPDO1
+    //    (0x180+Node) Druck/Zustand/Relais/Fehler bei Aenderung und mind. 1x/s.
+    std::printf("TPDO1 3 s mithoeren (NMT start):\n");
+    m.on_async = [&](const can_frame& fr) {
+        Tpdo1 t{};
+        if (decode_tpdo1(fr, m.node(), t))
+            std::printf("  TPDO1  %.2f bar  state=%u relay=%u fault=%u\n", t.pressure, t.state, t.relay, t.fault);
+    };
+    m.nmt(0x01);
+    auto end = Clock::now() + std::chrono::seconds(3);
+    while (Clock::now() < end) m.pump(200);
+    m.nmt(0x80);                                     // zurueck nach Pre-Operational
+    return 0;
+}
+
 std::vector<Toggle> parse_toggles(const std::string& spec)
 {
     std::vector<Toggle> out;
@@ -565,9 +665,9 @@ int main(int argc, char** argv)
         const std::string& cmd = args[0];
 
         if (cmd == "info") {
-            auto name = m.upload(0x1008, 0), sw = m.upload(0x100A, 0), hw = m.upload(0x1009, 0);
-            auto prod = m.upload(0x1018, 2), rev = m.upload(0x1018, 3), ser = m.upload(0x1018, 4);
-            auto hb = m.upload(0x1017, 0), cnt = m.upload(0x2FFF, 0);
+            auto name = m.sdo_upload(0x1008, 0), sw = m.sdo_upload(0x100A, 0), hw = m.sdo_upload(0x1009, 0);
+            auto prod = m.sdo_upload(0x1018, 2), rev = m.sdo_upload(0x1018, 3), ser = m.sdo_upload(0x1018, 4);
+            auto hb = m.sdo_upload(0x1017, 0), cnt = m.sdo_upload(0x2FFF, 0);
             std::printf("node %d on %s\n  name       %s\n  hw/sw      %s / %s\n  product    0x%08llX\n"
                         "  revision   0x%08llX\n  serial     %llu\n  heartbeat  %llu ms\n  datapoints %llu\n",
                         node, ifname.c_str(), std::string(name.begin(), name.end()).c_str(),
@@ -624,6 +724,7 @@ int main(int argc, char** argv)
                         m.read("Fon_Current_State").c_str(), m.read("Fon_Relay_Output").c_str());
             return 0;
         }
+        if (cmd == "demo") return run_demo(m);
         if (cmd == "bench") {
             double sec = args.size() > 1 ? std::stod(args[1]) : 30;
             std::string jsonl, toggles;
