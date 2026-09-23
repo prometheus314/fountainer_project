@@ -1,0 +1,87 @@
+{"t": 1790155563952, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 1865, "min_free": 38432, "largest": 31744}
+{"t": 1790155563994, "path": "web", "op": "write", "ms": 62}
+{"t": 1790155564043, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790155564043, "path": "web", "op": "read", "ms": 110}
+{"t": 1790155564264, "path": "web", "op": "read", "ms": 21}
+{"t": 1790155564527, "path": "web", "op": "read", "ms": 63}
+{"t": 1790155564747, "path": "web", "op": "read", "ms": 20}
+{"t": 1790155564953, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 1870, "min_free": 38432, "largest": 31744}
+{"t": 1790155564999, "path": "web", "op": "read", "ms": 51}
+{"t": 1790155565086, "path": "web", "op": "devices", "ms": 43, "online": true}
+{"t": 1790155565225, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155565444, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155565665, "path": "web", "op": "read", "ms": 21}
+{"t": 1790155565893, "path": "web", "op": "read", "ms": 22}
+{"t": 1790155565954, "path": "web", "op": "read", "ms": 18, "relay": 0, "state": 1, "uptime": 1870, "min_free": 38432, "largest": 31744}
+{"t": 1790155566129, "path": "web", "op": "devices", "ms": 43, "online": true}
+{"t": 1790155566146, "path": "web", "op": "read", "ms": 53}
+{"t": 1790155566365, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155566585, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155566804, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155566958, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 1870, "min_free": 38432, "largest": 31744}
+{"t": 1790155567024, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155567177, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790155567244, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155567462, "path": "web", "op": "read", "ms": 18}
+{"t": 1790155567683, "path": "web", "op": "read", "ms": 20}
+{"t": 1790155567902, "path": "web", "op": "read", "ms": 18}
+{"t": 1790155567955, "path": "web", "op": "read", "ms": 19, "relay": 0, "state": 1, "uptime": 1870, "min_free": 38432, "largest": 31744}
+{"t": 1790155568125, "path": "web", "op": "read", "ms": 23}
+{"t": 1790155568222, "path": "web", "op": "write", "ms": 45}
+{"t": 1790155568280, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790155568349, "path": "web", "op": "read", "ms": 24}
+{"t": 1790155568568, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155568789, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155568960, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 1870, "min_free": 38432, "largest": 31744}
+{"t": 1790155569050, "path": "web", "op": "read", "ms": 60}
+{"t": 1790155569269, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155569327, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790155569489, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155569710, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155569932, "path": "web", "op": "read", "ms": 23}
+{"t": 1790155570006, "path": "web", "op": "read", "ms": 65, "relay": 0, "state": 1, "uptime": 1875, "min_free": 38432, "largest": 31744}
+{"t": 1790155570170, "path": "web", "op": "read", "ms": 23}
+{"t": 1790155570379, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790155570399, "path": "web", "op": "read", "ms": 29}
+{"t": 1790155570622, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155570842, "path": "web", "op": "read", "ms": 20}
+{"t": 1790155570961, "path": "web", "op": "read", "ms": 19, "relay": 0, "state": 1, "uptime": 1875, "min_free": 38432, "largest": 31744}
+{"t": 1790155571067, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155571288, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155571435, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790155571508, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155571726, "path": "web", "op": "read", "ms": 18}
+{"t": 1790155571945, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155571990, "path": "web", "op": "read", "ms": 48, "relay": 0, "state": 1, "uptime": 1875, "min_free": 38432, "largest": 31744}
+{"t": 1790155572165, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155572384, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155572483, "path": "web", "op": "write", "ms": 47}
+{"t": 1790155572532, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790155572606, "path": "web", "op": "read", "ms": 22}
+{"t": 1790155572827, "path": "web", "op": "read", "ms": 21}
+{"t": 1790155572963, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 1875, "min_free": 38432, "largest": 31744}
+{"t": 1790155573046, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155573266, "path": "web", "op": "read", "ms": 18}
+{"t": 1790155573485, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155573586, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790155573750, "path": "web", "op": "read", "ms": 65}
+{"t": 1790155573964, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 1875, "min_free": 38432, "largest": 31744}
+{"t": 1790155573978, "path": "web", "op": "read", "ms": 27}
+{"t": 1790155574202, "path": "web", "op": "read", "ms": 24}
+{"t": 1790155574424, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155574602, "path": "web", "op": "devices", "ms": 16, "online": true}
+{"t": 1790155574645, "path": "web", "op": "read", "ms": 20}
+{"t": 1790155574868, "path": "web", "op": "read", "ms": 23}
+{"t": 1790155574962, "path": "web", "op": "read", "ms": 19, "relay": 0, "state": 1, "uptime": 1880, "min_free": 38432, "largest": 31744}
+{"t": 1790155575087, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155575311, "path": "web", "op": "read", "ms": 19}
+{"t": 1790155575535, "path": "web", "op": "read", "ms": 20}
+{"t": 1790155575636, "path": "web", "op": "devices", "ms": 34, "online": true}
+{"t": 1790155575756, "path": "web", "op": "read", "ms": 21}
+{"t": 1790155575963, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 1880, "min_free": 38432, "largest": 31744}
+{"t": 1790155576034, "path": "web", "op": "read", "ms": 78}
+{"t": 1790155576289, "path": "web", "op": "read", "ms": 55}
+{"t": 1790155578560, "path": "web", "op": "read", "ms": 2070}
+{"t": 1790155581647, "path": "web", "op": "write", "ms": 5011, "error": "/api/dp_write: HTTP 504 timeout (no response)"}
+{"t": 1790155581949, "path": "web", "op": "read", "ms": 5003, "error": "/api/dp_read: HTTP 504 timeout (no response)"}
+{"t": 1790155583146, "path": "web", "op": "read", "ms": 4386}

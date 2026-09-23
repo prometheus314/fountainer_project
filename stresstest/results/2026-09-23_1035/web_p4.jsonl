@@ -1,0 +1,1719 @@
+{"t": 1790156330715, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2620, "min_free": 31120, "largest": 31744}
+{"t": 1790156330764, "path": "web", "op": "toggle", "ms": 65, "action": "On", "status": "applied"}
+{"t": 1790156330764, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156330793, "path": "web", "op": "write", "ms": 95}
+{"t": 1790156330845, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156330986, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156331210, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156331432, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156331652, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156331714, "path": "web", "op": "read", "ms": 21, "relay": 1, "state": 2, "uptime": 2620, "min_free": 31120, "largest": 31744}
+{"t": 1790156331905, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156331929, "path": "web", "op": "read", "ms": 77}
+{"t": 1790156332197, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156332420, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156332643, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156332722, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2620, "min_free": 31120, "largest": 31744}
+{"t": 1790156332864, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156332963, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156333091, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156333323, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156333548, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156333722, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2620, "min_free": 31120, "largest": 31744}
+{"t": 1790156333810, "path": "web", "op": "read", "ms": 61}
+{"t": 1790156334019, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156334037, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156334258, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156334477, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156334697, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156334759, "path": "web", "op": "read", "ms": 61, "relay": 1, "state": 2, "uptime": 2625, "min_free": 31120, "largest": 31744}
+{"t": 1790156334920, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156335072, "path": "web", "op": "write", "ms": 53}
+{"t": 1790156335126, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156335147, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156335371, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156335591, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156335719, "path": "web", "op": "read", "ms": 22, "relay": 1, "state": 2, "uptime": 2625, "min_free": 31120, "largest": 31744}
+{"t": 1790156335811, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156336036, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156336178, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156336261, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156336481, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156336701, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156336750, "path": "web", "op": "read", "ms": 52, "relay": 1, "state": 2, "uptime": 2625, "min_free": 31120, "largest": 31744}
+{"t": 1790156336926, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156337147, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156337230, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156337369, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156337595, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156337733, "path": "web", "op": "read", "ms": 19, "relay": 1, "state": 2, "uptime": 2625, "min_free": 31120, "largest": 31744}
+{"t": 1790156337820, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156338044, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156338286, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156338305, "path": "web", "op": "read", "ms": 60}
+{"t": 1790156338527, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156338735, "path": "web", "op": "read", "ms": 21, "relay": 1, "state": 2, "uptime": 2625, "min_free": 31120, "largest": 31744}
+{"t": 1790156338750, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156338972, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156339191, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156339344, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156339391, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790156339412, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156339642, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156339741, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2630, "min_free": 31120, "largest": 31744}
+{"t": 1790156339869, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156340095, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156340321, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156340451, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156340542, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156340746, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2630, "min_free": 31120, "largest": 31744}
+{"t": 1790156340804, "path": "web", "op": "read", "ms": 61}
+{"t": 1790156341028, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156341257, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156341508, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156341529, "path": "web", "op": "read", "ms": 72}
+{"t": 1790156341754, "path": "web", "op": "read", "ms": 30, "relay": 1, "state": 2, "uptime": 2630, "min_free": 31120, "largest": 31744}
+{"t": 1790156341771, "path": "web", "op": "read", "ms": 42}
+{"t": 1790156341993, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156342219, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156342494, "path": "web", "op": "read", "ms": 75}
+{"t": 1790156342560, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156342720, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156342799, "path": "web", "op": "read", "ms": 74, "relay": 1, "state": 2, "uptime": 2630, "min_free": 31120, "largest": 31744}
+{"t": 1790156342956, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156343183, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156343409, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156343640, "path": "web", "op": "write", "ms": 61}
+{"t": 1790156343694, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156343695, "path": "web", "op": "read", "ms": 85}
+{"t": 1790156343752, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2630, "min_free": 31120, "largest": 31744}
+{"t": 1790156343925, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156344150, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156344377, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156344606, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156344751, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156344775, "path": "web", "op": "read", "ms": 49, "relay": 1, "state": 2, "uptime": 2635, "min_free": 31120, "largest": 31744}
+{"t": 1790156344872, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156345096, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156345324, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156345560, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156345751, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2635, "min_free": 31120, "largest": 31744}
+{"t": 1790156345804, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156345826, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156346049, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156346286, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156346513, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156346739, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156346763, "path": "web", "op": "read", "ms": 38, "relay": 1, "state": 2, "uptime": 2635, "min_free": 31120, "largest": 31744}
+{"t": 1790156346860, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156346968, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156347196, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156347418, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156347642, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156347751, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2635, "min_free": 31120, "largest": 31744}
+{"t": 1790156347865, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156347960, "path": "web", "op": "write", "ms": 99}
+{"t": 1790156348010, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156348091, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156348317, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156348540, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156348752, "path": "web", "op": "read", "ms": 26, "relay": 1, "state": 2, "uptime": 2635, "min_free": 31120, "largest": 31744}
+{"t": 1790156348769, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156348993, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156349059, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156349218, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156349493, "path": "web", "op": "read", "ms": 71}
+{"t": 1790156349725, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156349793, "path": "web", "op": "read", "ms": 66, "relay": 1, "state": 2, "uptime": 2640, "min_free": 31120, "largest": 31744}
+{"t": 1790156349950, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156350120, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156350174, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156350400, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156350627, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156350753, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2640, "min_free": 31120, "largest": 31744}
+{"t": 1790156350857, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156351092, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156351177, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156351315, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156351544, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156351759, "path": "web", "op": "read", "ms": 29, "relay": 1, "state": 2, "uptime": 2640, "min_free": 31120, "largest": 31744}
+{"t": 1790156351778, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156352028, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156352231, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156352284, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156352284, "path": "web", "op": "read", "ms": 56}
+{"t": 1790156352513, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156352792, "path": "web", "op": "read", "ms": 79}
+{"t": 1790156352792, "path": "web", "op": "read", "ms": 62, "relay": 1, "state": 2, "uptime": 2640, "min_free": 31120, "largest": 31744}
+{"t": 1790156353023, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156353247, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156353354, "path": "web", "op": "devices", "ms": 70, "online": true}
+{"t": 1790156353471, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156353697, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156353756, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2640, "min_free": 31120, "largest": 31744}
+{"t": 1790156353928, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156354152, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156354395, "path": "web", "op": "devices", "ms": 41, "online": true}
+{"t": 1790156354403, "path": "web", "op": "read", "ms": 50}
+{"t": 1790156354627, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156354754, "path": "web", "op": "read", "ms": 22, "relay": 1, "state": 2, "uptime": 2645, "min_free": 31120, "largest": 31744}
+{"t": 1790156354852, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156355078, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156355304, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156355411, "path": "web", "op": "devices", "ms": 16, "online": true}
+{"t": 1790156355531, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156355763, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156355782, "path": "web", "op": "read", "ms": 50, "relay": 1, "state": 2, "uptime": 2645, "min_free": 31120, "largest": 31744}
+{"t": 1790156355987, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156356214, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156356462, "path": "web", "op": "write", "ms": 51}
+{"t": 1790156356519, "path": "web", "op": "read", "ms": 105}
+{"t": 1790156356520, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156356747, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156356763, "path": "web", "op": "read", "ms": 30, "relay": 1, "state": 2, "uptime": 2645, "min_free": 31120, "largest": 31744}
+{"t": 1790156356976, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156357205, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156357429, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156357569, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156357657, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156357756, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2645, "min_free": 31120, "largest": 31744}
+{"t": 1790156357881, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156358104, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156358335, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156358563, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156358623, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156358759, "path": "web", "op": "read", "ms": 26, "relay": 1, "state": 2, "uptime": 2645, "min_free": 31120, "largest": 31744}
+{"t": 1790156358824, "path": "web", "op": "read", "ms": 61}
+{"t": 1790156359054, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156359278, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156359506, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156359670, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790156359730, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156359811, "path": "web", "op": "read", "ms": 74, "relay": 1, "state": 2, "uptime": 2650, "min_free": 31120, "largest": 31744}
+{"t": 1790156359952, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156360179, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156360404, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156360628, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156360725, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156360779, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156360797, "path": "web", "op": "read", "ms": 60, "relay": 1, "state": 2, "uptime": 2650, "min_free": 31120, "largest": 31744}
+{"t": 1790156360900, "path": "web", "op": "read", "ms": 72}
+{"t": 1790156361136, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156361360, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156361589, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156361764, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2650, "min_free": 31120, "largest": 31744}
+{"t": 1790156361826, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790156361843, "path": "web", "op": "read", "ms": 54}
+{"t": 1790156362068, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156362292, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156362515, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156362740, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156362804, "path": "web", "op": "read", "ms": 65, "relay": 1, "state": 2, "uptime": 2650, "min_free": 31120, "largest": 31744}
+{"t": 1790156362874, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156363012, "path": "web", "op": "read", "ms": 71}
+{"t": 1790156363243, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156363465, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156363692, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156363764, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2650, "min_free": 31120, "largest": 31744}
+{"t": 1790156363927, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156363955, "path": "web", "op": "read", "ms": 63}
+{"t": 1790156364177, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156364403, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156364630, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156364766, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2655, "min_free": 31120, "largest": 31744}
+{"t": 1790156364853, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156364980, "path": "web", "op": "write", "ms": 52}
+{"t": 1790156365030, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156365077, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156365302, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156365530, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156365763, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156365781, "path": "web", "op": "read", "ms": 38, "relay": 1, "state": 2, "uptime": 2655, "min_free": 31120, "largest": 31744}
+{"t": 1790156365986, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156366084, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156366211, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156366442, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156366667, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156366777, "path": "web", "op": "read", "ms": 34, "relay": 1, "state": 2, "uptime": 2655, "min_free": 31120, "largest": 31744}
+{"t": 1790156366894, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156367139, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156367162, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156367388, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156367615, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156367770, "path": "web", "op": "read", "ms": 26, "relay": 1, "state": 2, "uptime": 2655, "min_free": 31120, "largest": 31744}
+{"t": 1790156367838, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156368066, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156368277, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156368300, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156368526, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156368752, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156368800, "path": "web", "op": "read", "ms": 56, "relay": 1, "state": 2, "uptime": 2655, "min_free": 31120, "largest": 31744}
+{"t": 1790156368976, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156369199, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156369325, "path": "web", "op": "write", "ms": 47}
+{"t": 1790156369389, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156369422, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156369647, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156369765, "path": "web", "op": "read", "ms": 20, "relay": 1, "state": 2, "uptime": 2660, "min_free": 31120, "largest": 31744}
+{"t": 1790156369868, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156370091, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156370311, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156370442, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156370532, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156370755, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156370770, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2660, "min_free": 31120, "largest": 31744}
+{"t": 1790156370976, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156371202, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156371426, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156371496, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156371650, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156371764, "path": "web", "op": "read", "ms": 19, "relay": 1, "state": 2, "uptime": 2660, "min_free": 31120, "largest": 31744}
+{"t": 1790156371872, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156372094, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156372313, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156372551, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156372570, "path": "web", "op": "read", "ms": 57}
+{"t": 1790156372766, "path": "web", "op": "read", "ms": 21, "relay": 1, "state": 2, "uptime": 2660, "min_free": 31120, "largest": 31744}
+{"t": 1790156372833, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156373054, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156373323, "path": "web", "op": "read", "ms": 70}
+{"t": 1790156373543, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156373645, "path": "web", "op": "write", "ms": 93}
+{"t": 1790156373704, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156373766, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156373788, "path": "web", "op": "read", "ms": 43, "relay": 1, "state": 2, "uptime": 2660, "min_free": 31120, "largest": 31744}
+{"t": 1790156373987, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156374213, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156374432, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156374653, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156374764, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156374782, "path": "web", "op": "read", "ms": 36, "relay": 1, "state": 2, "uptime": 2665, "min_free": 31120, "largest": 31744}
+{"t": 1790156374873, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156375094, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156375318, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156375544, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156375825, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156375825, "path": "web", "op": "read", "ms": 80}
+{"t": 1790156375825, "path": "web", "op": "read", "ms": 80, "relay": 0, "state": 1, "uptime": 2665, "min_free": 31120, "largest": 31744}
+{"t": 1790156376046, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156376271, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156376492, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156376713, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156376784, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2665, "min_free": 31120, "largest": 31744}
+{"t": 1790156376890, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156376934, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156377180, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156377400, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156377620, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156377786, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2665, "min_free": 31120, "largest": 31744}
+{"t": 1790156377852, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156377937, "path": "web", "op": "write", "ms": 48}
+{"t": 1790156377983, "path": "web", "op": "devices", "ms": 46, "online": true}
+{"t": 1790156378075, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156378294, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156378518, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156378743, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156378825, "path": "web", "op": "read", "ms": 62, "relay": 0, "state": 1, "uptime": 2665, "min_free": 31120, "largest": 31744}
+{"t": 1790156378963, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156379054, "path": "web", "op": "devices", "ms": 63, "online": true}
+{"t": 1790156379190, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156379417, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156379643, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156379795, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2670, "min_free": 31120, "largest": 31744}
+{"t": 1790156379867, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156380112, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156380133, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156380358, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156380579, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156380799, "path": "web", "op": "read", "ms": 28, "relay": 0, "state": 1, "uptime": 2670, "min_free": 31120, "largest": 31744}
+{"t": 1790156380815, "path": "web", "op": "read", "ms": 36}
+{"t": 1790156381048, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156381167, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156381273, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156381499, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156381727, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156381794, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2670, "min_free": 31120, "largest": 31744}
+{"t": 1790156381950, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156382174, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156382226, "path": "web", "op": "write", "ms": 58}
+{"t": 1790156382285, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156382400, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156382625, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156382797, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2670, "min_free": 31120, "largest": 31744}
+{"t": 1790156382893, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156383118, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156383343, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156383362, "path": "web", "op": "read", "ms": 44}
+{"t": 1790156383629, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156383797, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2670, "min_free": 31120, "largest": 31744}
+{"t": 1790156383897, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156384124, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156384397, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156384398, "path": "web", "op": "read", "ms": 73}
+{"t": 1790156384618, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156384800, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2670, "min_free": 31120, "largest": 31744}
+{"t": 1790156384885, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156385113, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156385339, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156385450, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156385567, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156385793, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156385811, "path": "web", "op": "read", "ms": 35, "relay": 0, "state": 1, "uptime": 2675, "min_free": 31120, "largest": 31744}
+{"t": 1790156386028, "path": "web", "op": "read", "ms": 34}
+{"t": 1790156386256, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156386507, "path": "web", "op": "write", "ms": 55}
+{"t": 1790156386567, "path": "web", "op": "devices", "ms": 61, "online": true}
+{"t": 1790156386568, "path": "web", "op": "read", "ms": 112}
+{"t": 1790156386793, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156386812, "path": "web", "op": "read", "ms": 35, "relay": 0, "state": 1, "uptime": 2675, "min_free": 31120, "largest": 31744}
+{"t": 1790156387022, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156387246, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156387473, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156387625, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156387698, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156387804, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2675, "min_free": 31120, "largest": 31744}
+{"t": 1790156387924, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156388148, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156388378, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156388603, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156388685, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156388804, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2675, "min_free": 31120, "largest": 31744}
+{"t": 1790156388870, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156389095, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156389323, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156389545, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156389739, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156389772, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156389850, "path": "web", "op": "read", "ms": 73, "relay": 0, "state": 1, "uptime": 2675, "min_free": 31120, "largest": 31744}
+{"t": 1790156390000, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156390235, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156390462, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156390687, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156390792, "path": "web", "op": "write", "ms": 53}
+{"t": 1790156390847, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156390847, "path": "web", "op": "read", "ms": 70, "relay": 0, "state": 1, "uptime": 2680, "min_free": 31120, "largest": 31744}
+{"t": 1790156390913, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156391142, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156391365, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156391596, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156391806, "path": "web", "op": "read", "ms": 28, "relay": 0, "state": 1, "uptime": 2680, "min_free": 31120, "largest": 31744}
+{"t": 1790156391896, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156391896, "path": "web", "op": "read", "ms": 100}
+{"t": 1790156392124, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156392351, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156392575, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156392805, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156392821, "path": "web", "op": "read", "ms": 43, "relay": 0, "state": 1, "uptime": 2680, "min_free": 31120, "largest": 31744}
+{"t": 1790156392953, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156393031, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156393258, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156393490, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156393714, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156393852, "path": "web", "op": "read", "ms": 73, "relay": 0, "state": 1, "uptime": 2680, "min_free": 31120, "largest": 31744}
+{"t": 1790156393943, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156394016, "path": "web", "op": "devices", "ms": 63, "online": true}
+{"t": 1790156394171, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156394394, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156394617, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156394802, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2680, "min_free": 31120, "largest": 31744}
+{"t": 1790156394889, "path": "web", "op": "read", "ms": 71}
+{"t": 1790156395078, "path": "web", "op": "write", "ms": 62}
+{"t": 1790156395156, "path": "web", "op": "devices", "ms": 78, "online": true}
+{"t": 1790156395179, "path": "web", "op": "read", "ms": 89}
+{"t": 1790156395403, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156395632, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156395803, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2685, "min_free": 31120, "largest": 31744}
+{"t": 1790156395896, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156396125, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156396213, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156396350, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156396573, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156396805, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156396814, "path": "web", "op": "read", "ms": 35, "relay": 0, "state": 1, "uptime": 2685, "min_free": 31120, "largest": 31744}
+{"t": 1790156397030, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156397278, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156397303, "path": "web", "op": "read", "ms": 72}
+{"t": 1790156397527, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156397750, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156397844, "path": "web", "op": "read", "ms": 66, "relay": 0, "state": 1, "uptime": 2685, "min_free": 31120, "largest": 31744}
+{"t": 1790156397976, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156398206, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156398337, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156398433, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156398670, "path": "web", "op": "read", "ms": 36}
+{"t": 1790156398805, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2685, "min_free": 31120, "largest": 31744}
+{"t": 1790156398891, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156399115, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156399341, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156399436, "path": "web", "op": "write", "ms": 98}
+{"t": 1790156399494, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156399566, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156399793, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156399816, "path": "web", "op": "read", "ms": 35, "relay": 0, "state": 1, "uptime": 2685, "min_free": 31120, "largest": 31744}
+{"t": 1790156400018, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156400243, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156400470, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156400550, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156400691, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156400813, "path": "web", "op": "read", "ms": 31, "relay": 0, "state": 1, "uptime": 2690, "min_free": 31120, "largest": 31744}
+{"t": 1790156400918, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156401147, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156401372, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156401606, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156401632, "path": "web", "op": "read", "ms": 60}
+{"t": 1790156401806, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2690, "min_free": 31120, "largest": 31744}
+{"t": 1790156401898, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156402121, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156402344, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156402568, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156402665, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156402794, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156402808, "path": "web", "op": "read", "ms": 26, "relay": 0, "state": 1, "uptime": 2690, "min_free": 31120, "largest": 31744}
+{"t": 1790156403040, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156403271, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156403496, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156403720, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156403776, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156403777, "path": "web", "op": "read", "ms": 81}
+{"t": 1790156403802, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 2690, "min_free": 31120, "largest": 31744}
+{"t": 1790156404052, "path": "web", "op": "read", "ms": 75}
+{"t": 1790156404280, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156404512, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156404735, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156404834, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156404855, "path": "web", "op": "read", "ms": 72, "relay": 0, "state": 1, "uptime": 2690, "min_free": 31120, "largest": 31744}
+{"t": 1790156404959, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156405185, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156405408, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156405635, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156405806, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2695, "min_free": 31120, "largest": 31744}
+{"t": 1790156405899, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156405921, "path": "web", "op": "read", "ms": 77}
+{"t": 1790156406144, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156406372, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156406626, "path": "web", "op": "read", "ms": 52}
+{"t": 1790156406807, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2695, "min_free": 31120, "largest": 31744}
+{"t": 1790156406895, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156406951, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156407120, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156407351, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156407574, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156407796, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156407819, "path": "web", "op": "read", "ms": 36, "relay": 0, "state": 1, "uptime": 2695, "min_free": 31120, "largest": 31744}
+{"t": 1790156408007, "path": "web", "op": "write", "ms": 56}
+{"t": 1790156408067, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156408067, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156408292, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156408514, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156408742, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156408805, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 2695, "min_free": 31120, "largest": 31744}
+{"t": 1790156408970, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156409128, "path": "web", "op": "devices", "ms": 62, "online": true}
+{"t": 1790156409189, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156409409, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156409632, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156409806, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 2695, "min_free": 31120, "largest": 31744}
+{"t": 1790156409893, "path": "web", "op": "read", "ms": 61}
+{"t": 1790156410115, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156410186, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156410342, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156410566, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156410789, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156410834, "path": "web", "op": "read", "ms": 48, "relay": 0, "state": 1, "uptime": 2700, "min_free": 31120, "largest": 31744}
+{"t": 1790156411012, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156411238, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156411256, "path": "web", "op": "read", "ms": 43}
+{"t": 1790156411475, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156411702, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156411814, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2700, "min_free": 31120, "largest": 31744}
+{"t": 1790156411923, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156412147, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156412292, "path": "web", "op": "write", "ms": 53}
+{"t": 1790156412344, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156412366, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156412588, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156412811, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156412829, "path": "web", "op": "read", "ms": 36, "relay": 0, "state": 1, "uptime": 2700, "min_free": 31120, "largest": 31744}
+{"t": 1790156413036, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156413260, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156413396, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156413483, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156413704, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156413814, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 2700, "min_free": 31120, "largest": 31744}
+{"t": 1790156413939, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156414161, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156414452, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156414454, "path": "web", "op": "read", "ms": 80}
+{"t": 1790156414679, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156414829, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2700, "min_free": 31120, "largest": 31744}
+{"t": 1790156414902, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156415123, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156415344, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156415469, "path": "web", "op": "devices", "ms": 17, "online": true}
+{"t": 1790156415565, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156415787, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156415869, "path": "web", "op": "read", "ms": 61, "relay": 0, "state": 1, "uptime": 2705, "min_free": 31120, "largest": 31744}
+{"t": 1790156416007, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156416227, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156416446, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156416573, "path": "web", "op": "write", "ms": 92}
+{"t": 1790156416629, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156416667, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156416854, "path": "web", "op": "read", "ms": 37, "relay": 0, "state": 1, "uptime": 2705, "min_free": 31120, "largest": 31744}
+{"t": 1790156416932, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156417152, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156417373, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156417593, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156417682, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156417822, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156417870, "path": "web", "op": "read", "ms": 53, "relay": 0, "state": 1, "uptime": 2705, "min_free": 31120, "largest": 31744}
+{"t": 1790156418042, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156418262, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156418483, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156418737, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156418765, "path": "web", "op": "read", "ms": 81}
+{"t": 1790156418844, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2705, "min_free": 31120, "largest": 31744}
+{"t": 1790156418990, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156419219, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156419443, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156419666, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156419795, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156419846, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2705, "min_free": 31120, "largest": 31744}
+{"t": 1790156419937, "path": "web", "op": "read", "ms": 70}
+{"t": 1790156420164, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156420396, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156420619, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156420930, "path": "web", "op": "read", "ms": 111}
+{"t": 1790156420932, "path": "web", "op": "read", "ms": 112, "relay": 1, "state": 2, "uptime": 2710, "min_free": 31120, "largest": 31744}
+{"t": 1790156420933, "path": "web", "op": "write", "ms": 137}
+{"t": 1790156420981, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156421151, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156421377, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156421610, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156421836, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156421854, "path": "web", "op": "read", "ms": 33, "relay": 1, "state": 2, "uptime": 2710, "min_free": 31120, "largest": 31744}
+{"t": 1790156422036, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156422060, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156422284, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156422509, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156422735, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156422853, "path": "web", "op": "read", "ms": 28, "relay": 1, "state": 2, "uptime": 2710, "min_free": 31120, "largest": 31744}
+{"t": 1790156422961, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156423093, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156423183, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156423409, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156423635, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156423856, "path": "web", "op": "read", "ms": 31, "relay": 1, "state": 2, "uptime": 2710, "min_free": 31120, "largest": 31744}
+{"t": 1790156423878, "path": "web", "op": "read", "ms": 41}
+{"t": 1790156424143, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156424147, "path": "web", "op": "read", "ms": 69}
+{"t": 1790156424371, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156424641, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156424848, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2710, "min_free": 31120, "largest": 31744}
+{"t": 1790156424894, "path": "web", "op": "read", "ms": 52}
+{"t": 1790156425116, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156425248, "path": "web", "op": "write", "ms": 105}
+{"t": 1790156425308, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156425340, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156425563, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156425796, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156425892, "path": "web", "op": "read", "ms": 66, "relay": 1, "state": 2, "uptime": 2715, "min_free": 31120, "largest": 31744}
+{"t": 1790156426024, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156426250, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156426362, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156426506, "path": "web", "op": "read", "ms": 55}
+{"t": 1790156426732, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156426853, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2715, "min_free": 31120, "largest": 31744}
+{"t": 1790156426955, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156427181, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156427430, "path": "web", "op": "devices", "ms": 64, "online": true}
+{"t": 1790156427450, "path": "web", "op": "read", "ms": 69}
+{"t": 1790156427671, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156427851, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2715, "min_free": 31120, "largest": 31744}
+{"t": 1790156427937, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156428163, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156428386, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156428490, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156428610, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156428841, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156428864, "path": "web", "op": "read", "ms": 38, "relay": 1, "state": 2, "uptime": 2715, "min_free": 31120, "largest": 31744}
+{"t": 1790156429068, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156429292, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156429548, "path": "web", "op": "write", "ms": 58}
+{"t": 1790156429599, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156429599, "path": "web", "op": "read", "ms": 107}
+{"t": 1790156429835, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156429941, "path": "web", "op": "read", "ms": 112, "relay": 1, "state": 2, "uptime": 2715, "min_free": 31120, "largest": 31744}
+{"t": 1790156430063, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156430287, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156430511, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156430655, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156430736, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156430853, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2720, "min_free": 31120, "largest": 31744}
+{"t": 1790156430961, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156431189, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156431416, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156431640, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156431711, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156431854, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2720, "min_free": 31120, "largest": 31744}
+{"t": 1790156431873, "path": "web", "op": "read", "ms": 34}
+{"t": 1790156432101, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156432326, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156432558, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156432769, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156432790, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156432859, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2720, "min_free": 31120, "largest": 31744}
+{"t": 1790156433018, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156433245, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156433468, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156433691, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156433823, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156433876, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156433898, "path": "web", "op": "read", "ms": 60, "relay": 1, "state": 2, "uptime": 2720, "min_free": 31120, "largest": 31744}
+{"t": 1790156433951, "path": "web", "op": "read", "ms": 60}
+{"t": 1790156434173, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156434401, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156434623, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156434929, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156434930, "path": "web", "op": "read", "ms": 107}
+{"t": 1790156434930, "path": "web", "op": "read", "ms": 91, "relay": 1, "state": 2, "uptime": 2720, "min_free": 31120, "largest": 31744}
+{"t": 1790156435155, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156435379, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156435603, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156435831, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156435910, "path": "web", "op": "read", "ms": 70, "relay": 1, "state": 2, "uptime": 2725, "min_free": 31120, "largest": 31744}
+{"t": 1790156435983, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156436057, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156436286, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156436515, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156436738, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156436862, "path": "web", "op": "read", "ms": 22, "relay": 1, "state": 2, "uptime": 2725, "min_free": 31120, "largest": 31744}
+{"t": 1790156436961, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156437042, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156437187, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156437410, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156437632, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156437860, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156437879, "path": "web", "op": "read", "ms": 38, "relay": 1, "state": 2, "uptime": 2725, "min_free": 31120, "largest": 31744}
+{"t": 1790156438101, "path": "web", "op": "write", "ms": 59}
+{"t": 1790156438155, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156438155, "path": "web", "op": "read", "ms": 95}
+{"t": 1790156438380, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156438606, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156438833, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156438913, "path": "web", "op": "read", "ms": 72, "relay": 1, "state": 2, "uptime": 2725, "min_free": 31120, "largest": 31744}
+{"t": 1790156439056, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156439216, "path": "web", "op": "devices", "ms": 61, "online": true}
+{"t": 1790156439280, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156439507, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156439732, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156439870, "path": "web", "op": "read", "ms": 28, "relay": 1, "state": 2, "uptime": 2725, "min_free": 31120, "largest": 31744}
+{"t": 1790156439963, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156440186, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156440273, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156440410, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156440637, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156440872, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156440889, "path": "web", "op": "read", "ms": 44, "relay": 1, "state": 2, "uptime": 2725, "min_free": 31120, "largest": 31744}
+{"t": 1790156441094, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156441346, "path": "web", "op": "devices", "ms": 63, "online": true}
+{"t": 1790156441366, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156441594, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156441820, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156441912, "path": "web", "op": "read", "ms": 67, "relay": 1, "state": 2, "uptime": 2730, "min_free": 31120, "largest": 31744}
+{"t": 1790156442044, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156442270, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156442402, "path": "web", "op": "write", "ms": 55}
+{"t": 1790156442458, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156442492, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156442717, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156442869, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2730, "min_free": 31120, "largest": 31744}
+{"t": 1790156442942, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156443169, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156443392, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156443523, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156443615, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156443843, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156443912, "path": "web", "op": "read", "ms": 66, "relay": 1, "state": 2, "uptime": 2730, "min_free": 31120, "largest": 31744}
+{"t": 1790156444069, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156444295, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156444521, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156444575, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156444745, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156444870, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2730, "min_free": 31120, "largest": 31744}
+{"t": 1790156444975, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156445246, "path": "web", "op": "read", "ms": 71}
+{"t": 1790156445472, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156445632, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156445701, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156445877, "path": "web", "op": "read", "ms": 32, "relay": 1, "state": 2, "uptime": 2730, "min_free": 31120, "largest": 31744}
+{"t": 1790156445968, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156446193, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156446418, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156446643, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156446694, "path": "web", "op": "write", "ms": 61}
+{"t": 1790156446749, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156446868, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156446890, "path": "web", "op": "read", "ms": 44, "relay": 1, "state": 2, "uptime": 2735, "min_free": 31120, "largest": 31744}
+{"t": 1790156447095, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156447320, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156447563, "path": "web", "op": "read", "ms": 42}
+{"t": 1790156447806, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156447827, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156447914, "path": "web", "op": "read", "ms": 68, "relay": 1, "state": 2, "uptime": 2735, "min_free": 31120, "largest": 31744}
+{"t": 1790156448052, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156448277, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156448506, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156448730, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156448863, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156448883, "path": "web", "op": "read", "ms": 36, "relay": 1, "state": 2, "uptime": 2735, "min_free": 31120, "largest": 31744}
+{"t": 1790156448952, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156449250, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156449473, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156449693, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156449920, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156449920, "path": "web", "op": "read", "ms": 74, "relay": 1, "state": 2, "uptime": 2735, "min_free": 31120, "largest": 31744}
+{"t": 1790156449940, "path": "web", "op": "read", "ms": 47}
+{"t": 1790156450165, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156450387, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156450609, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156450830, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156450910, "path": "web", "op": "read", "ms": 62, "relay": 1, "state": 2, "uptime": 2735, "min_free": 31120, "largest": 31744}
+{"t": 1790156451010, "path": "web", "op": "write", "ms": 90}
+{"t": 1790156451066, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156451086, "path": "web", "op": "read", "ms": 56}
+{"t": 1790156451310, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156451531, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156451753, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156451869, "path": "web", "op": "read", "ms": 20, "relay": 1, "state": 2, "uptime": 2740, "min_free": 31120, "largest": 31744}
+{"t": 1790156451975, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156452126, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156452205, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156452425, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156452663, "path": "web", "op": "read", "ms": 38}
+{"t": 1790156452869, "path": "web", "op": "read", "ms": 19, "relay": 1, "state": 2, "uptime": 2740, "min_free": 31120, "largest": 31744}
+{"t": 1790156452918, "path": "web", "op": "read", "ms": 54}
+{"t": 1790156453183, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156453184, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156453410, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156453632, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156453853, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156453955, "path": "web", "op": "read", "ms": 103, "relay": 1, "state": 2, "uptime": 2740, "min_free": 31120, "largest": 31744}
+{"t": 1790156454079, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156454238, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156454299, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156454521, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156454741, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156454872, "path": "web", "op": "read", "ms": 20, "relay": 1, "state": 2, "uptime": 2740, "min_free": 31120, "largest": 31744}
+{"t": 1790156454962, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156455183, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156455298, "path": "web", "op": "write", "ms": 52}
+{"t": 1790156455355, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156455450, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156455672, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156455875, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2740, "min_free": 31120, "largest": 31744}
+{"t": 1790156455926, "path": "web", "op": "read", "ms": 54}
+{"t": 1790156456150, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156456404, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156456405, "path": "web", "op": "read", "ms": 54}
+{"t": 1790156456625, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156456844, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156456918, "path": "web", "op": "read", "ms": 65, "relay": 1, "state": 2, "uptime": 2745, "min_free": 31120, "largest": 31744}
+{"t": 1790156457065, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156457308, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156457455, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156457530, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156457772, "path": "web", "op": "read", "ms": 36}
+{"t": 1790156457873, "path": "web", "op": "read", "ms": 20, "relay": 1, "state": 2, "uptime": 2745, "min_free": 31120, "largest": 31744}
+{"t": 1790156457992, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156458213, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156458434, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156458511, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156458660, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156458883, "path": "web", "op": "read", "ms": 30, "relay": 1, "state": 2, "uptime": 2745, "min_free": 31120, "largest": 31744}
+{"t": 1790156458904, "path": "web", "op": "read", "ms": 43}
+{"t": 1790156459137, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156459361, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156459568, "path": "web", "op": "write", "ms": 57}
+{"t": 1790156459627, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156459640, "path": "web", "op": "read", "ms": 74}
+{"t": 1790156459868, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156459887, "path": "web", "op": "read", "ms": 33, "relay": 1, "state": 2, "uptime": 2745, "min_free": 31120, "largest": 31744}
+{"t": 1790156460094, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156460319, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156460547, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156460688, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156460773, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156460879, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2745, "min_free": 31120, "largest": 31744}
+{"t": 1790156460997, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156461221, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156461445, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156461670, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156461744, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156461881, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2750, "min_free": 31120, "largest": 31744}
+{"t": 1790156461902, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156462129, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156462353, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156462581, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156462801, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156462825, "path": "web", "op": "read", "ms": 44}
+{"t": 1790156462899, "path": "web", "op": "read", "ms": 37, "relay": 1, "state": 2, "uptime": 2750, "min_free": 31120, "largest": 31744}
+{"t": 1790156463051, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156463281, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156463505, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156463728, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156463855, "path": "web", "op": "write", "ms": 52}
+{"t": 1790156463915, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156463936, "path": "web", "op": "read", "ms": 74, "relay": 1, "state": 2, "uptime": 2750, "min_free": 31120, "largest": 31744}
+{"t": 1790156463985, "path": "web", "op": "read", "ms": 56}
+{"t": 1790156464210, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156464441, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156464662, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156464886, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156464902, "path": "web", "op": "read", "ms": 38, "relay": 1, "state": 2, "uptime": 2750, "min_free": 31120, "largest": 31744}
+{"t": 1790156464977, "path": "web", "op": "devices", "ms": 62, "online": true}
+{"t": 1790156465112, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156465337, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156465562, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156465768, "path": "web", "op": "toggle", "ms": 38, "action": "Off", "status": "applied"}
+{"t": 1790156465814, "path": "web", "op": "read", "ms": 51}
+{"t": 1790156465887, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2750, "min_free": 31120, "largest": 31744}
+{"t": 1790156466036, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156466062, "path": "web", "op": "read", "ms": 48}
+{"t": 1790156466290, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156466513, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156466742, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156466890, "path": "web", "op": "read", "ms": 26, "relay": 0, "state": 1, "uptime": 2755, "min_free": 31120, "largest": 31744}
+{"t": 1790156466964, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156467090, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156467188, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156467415, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156467642, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156467871, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156467926, "path": "web", "op": "read", "ms": 62, "relay": 0, "state": 1, "uptime": 2755, "min_free": 31120, "largest": 31744}
+{"t": 1790156468099, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156468148, "path": "web", "op": "write", "ms": 57}
+{"t": 1790156468202, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156468325, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156468550, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156468779, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156468893, "path": "web", "op": "read", "ms": 28, "relay": 0, "state": 1, "uptime": 2755, "min_free": 31120, "largest": 31744}
+{"t": 1790156469002, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156469258, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156469259, "path": "web", "op": "read", "ms": 57}
+{"t": 1790156469486, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156469716, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156469893, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2755, "min_free": 31120, "largest": 31744}
+{"t": 1790156469959, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156470191, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156470311, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156470416, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156470648, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156470874, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156470921, "path": "web", "op": "read", "ms": 53, "relay": 0, "state": 1, "uptime": 2755, "min_free": 31120, "largest": 31744}
+{"t": 1790156471098, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156471370, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156471370, "path": "web", "op": "read", "ms": 72}
+{"t": 1790156471603, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156471840, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156471902, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2760, "min_free": 31120, "largest": 31744}
+{"t": 1790156472071, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156472295, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156472427, "path": "web", "op": "write", "ms": 56}
+{"t": 1790156472514, "path": "web", "op": "devices", "ms": 87, "online": true}
+{"t": 1790156472539, "path": "web", "op": "read", "ms": 43}
+{"t": 1790156472765, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156472903, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2760, "min_free": 31120, "largest": 31744}
+{"t": 1790156472998, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156473223, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156473448, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156473577, "path": "web", "op": "devices", "ms": 63, "online": true}
+{"t": 1790156473680, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156473905, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2760, "min_free": 31120, "largest": 31744}
+{"t": 1790156473921, "path": "web", "op": "read", "ms": 40}
+{"t": 1790156474139, "path": "web", "op": "read", "ms": 18}
+{"t": 1790156474361, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156474593, "path": "web", "op": "devices", "ms": 16, "online": true}
+{"t": 1790156474593, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156474822, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156474906, "path": "web", "op": "read", "ms": 28, "relay": 0, "state": 1, "uptime": 2760, "min_free": 31120, "largest": 31744}
+{"t": 1790156475048, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156475271, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156475497, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156475616, "path": "web", "op": "devices", "ms": 22, "online": true}
+{"t": 1790156475721, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156475904, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2760, "min_free": 31120, "largest": 31744}
+{"t": 1790156475989, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156476255, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156476480, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156476673, "path": "web", "op": "write", "ms": 57}
+{"t": 1790156476725, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156476745, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156476905, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2765, "min_free": 31120, "largest": 31744}
+{"t": 1790156476968, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156477193, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156477423, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156477646, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156477776, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156477875, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156477945, "path": "web", "op": "read", "ms": 64, "relay": 0, "state": 1, "uptime": 2765, "min_free": 31120, "largest": 31744}
+{"t": 1790156478101, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156478323, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156478545, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156478771, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156478829, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156478912, "path": "web", "op": "read", "ms": 30, "relay": 0, "state": 1, "uptime": 2765, "min_free": 31120, "largest": 31744}
+{"t": 1790156478991, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156479217, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156479452, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156479675, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156479872, "path": "web", "op": "devices", "ms": 42, "online": true}
+{"t": 1790156479902, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156479924, "path": "web", "op": "read", "ms": 42, "relay": 0, "state": 1, "uptime": 2765, "min_free": 31120, "largest": 31744}
+{"t": 1790156480130, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156480357, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156480581, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156480802, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156480928, "path": "web", "op": "write", "ms": 56}
+{"t": 1790156480977, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156480978, "path": "web", "op": "read", "ms": 96, "relay": 0, "state": 1, "uptime": 2765, "min_free": 31120, "largest": 31744}
+{"t": 1790156481027, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156481253, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156481476, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156481699, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156481906, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2770, "min_free": 31120, "largest": 31744}
+{"t": 1790156481958, "path": "web", "op": "read", "ms": 59}
+{"t": 1790156482037, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156482184, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156482412, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156482633, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156482855, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156482968, "path": "web", "op": "read", "ms": 82, "relay": 0, "state": 1, "uptime": 2770, "min_free": 31120, "largest": 31744}
+{"t": 1790156483090, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156483115, "path": "web", "op": "read", "ms": 60}
+{"t": 1790156483339, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156483564, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156483791, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156483912, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2770, "min_free": 31120, "largest": 31744}
+{"t": 1790156484021, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156484156, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156484279, "path": "web", "op": "read", "ms": 58}
+{"t": 1790156484511, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156484738, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156484911, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2770, "min_free": 31120, "largest": 31744}
+{"t": 1790156485005, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156485208, "path": "web", "op": "write", "ms": 52}
+{"t": 1790156485263, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156485277, "path": "web", "op": "read", "ms": 71}
+{"t": 1790156485506, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156485732, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156485913, "path": "web", "op": "read", "ms": 26, "relay": 0, "state": 1, "uptime": 2770, "min_free": 31120, "largest": 31744}
+{"t": 1790156486013, "path": "web", "op": "read", "ms": 80}
+{"t": 1790156486239, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156486320, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156486480, "path": "web", "op": "read", "ms": 41}
+{"t": 1790156486702, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156486914, "path": "web", "op": "read", "ms": 26, "relay": 0, "state": 1, "uptime": 2775, "min_free": 31120, "largest": 31744}
+{"t": 1790156486934, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156487160, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156487380, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156487402, "path": "web", "op": "read", "ms": 41}
+{"t": 1790156487627, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156487888, "path": "web", "op": "read", "ms": 35}
+{"t": 1790156487956, "path": "web", "op": "read", "ms": 67, "relay": 0, "state": 1, "uptime": 2775, "min_free": 31120, "largest": 31744}
+{"t": 1790156488113, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156488337, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156488442, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156488558, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156488779, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156488913, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2775, "min_free": 31120, "largest": 31744}
+{"t": 1790156488999, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156489294, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156489492, "path": "web", "op": "write", "ms": 50}
+{"t": 1790156489546, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156489564, "path": "web", "op": "read", "ms": 70}
+{"t": 1790156489794, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156489912, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2775, "min_free": 31120, "largest": 31744}
+{"t": 1790156490013, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156490238, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156490457, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156490602, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156490678, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156490900, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156490916, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2775, "min_free": 31120, "largest": 31744}
+{"t": 1790156491123, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156491348, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156491571, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156491658, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156491793, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156491912, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2780, "min_free": 31120, "largest": 31744}
+{"t": 1790156492013, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156492238, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156492459, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156492718, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156492735, "path": "web", "op": "read", "ms": 74}
+{"t": 1790156492911, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 2780, "min_free": 31120, "largest": 31744}
+{"t": 1790156492999, "path": "web", "op": "read", "ms": 63}
+{"t": 1790156493221, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156493443, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156493669, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156493771, "path": "web", "op": "write", "ms": 50}
+{"t": 1790156493827, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156493892, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156493963, "path": "web", "op": "read", "ms": 73, "relay": 0, "state": 1, "uptime": 2780, "min_free": 31120, "largest": 31744}
+{"t": 1790156494112, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156494331, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156494556, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156494782, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156494883, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156494912, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2780, "min_free": 31120, "largest": 31744}
+{"t": 1790156495007, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156495230, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156495450, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156495670, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156495945, "path": "web", "op": "devices", "ms": 61, "online": true}
+{"t": 1790156495946, "path": "web", "op": "read", "ms": 75}
+{"t": 1790156495965, "path": "web", "op": "read", "ms": 75, "relay": 0, "state": 1, "uptime": 2780, "min_free": 31120, "largest": 31744}
+{"t": 1790156496165, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156496386, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156496609, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156496877, "path": "web", "op": "read", "ms": 68}
+{"t": 1790156497003, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156497003, "path": "web", "op": "read", "ms": 113, "relay": 0, "state": 1, "uptime": 2780, "min_free": 31120, "largest": 31744}
+{"t": 1790156497101, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156497322, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156497543, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156497765, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156497910, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 2785, "min_free": 31120, "largest": 31744}
+{"t": 1790156497984, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156498099, "path": "web", "op": "write", "ms": 95}
+{"t": 1790156498160, "path": "web", "op": "devices", "ms": 61, "online": true}
+{"t": 1790156498211, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156498435, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156498664, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156498894, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156498957, "path": "web", "op": "read", "ms": 65, "relay": 0, "state": 1, "uptime": 2785, "min_free": 31120, "largest": 31744}
+{"t": 1790156499120, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156499243, "path": "web", "op": "devices", "ms": 62, "online": true}
+{"t": 1790156499344, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156499567, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156499793, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156499919, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2785, "min_free": 31120, "largest": 31744}
+{"t": 1790156500018, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156500245, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156500303, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156500470, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156500697, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156500926, "path": "web", "op": "read", "ms": 34, "relay": 0, "state": 1, "uptime": 2785, "min_free": 31120, "largest": 31744}
+{"t": 1790156500945, "path": "web", "op": "read", "ms": 48}
+{"t": 1790156501165, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156501358, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156501392, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156501616, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156501840, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156501920, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2785, "min_free": 31120, "largest": 31744}
+{"t": 1790156502063, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156502287, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156502412, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156502469, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156502515, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156502740, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156502918, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2790, "min_free": 31120, "largest": 31744}
+{"t": 1790156503016, "path": "web", "op": "read", "ms": 76}
+{"t": 1790156503242, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156503469, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156503522, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156503693, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156503922, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156503939, "path": "web", "op": "read", "ms": 41, "relay": 0, "state": 1, "uptime": 2790, "min_free": 31120, "largest": 31744}
+{"t": 1790156504150, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156504376, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156504572, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156504605, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156504831, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156504918, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 2790, "min_free": 31120, "largest": 31744}
+{"t": 1790156505055, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156505306, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156505530, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156505628, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156505755, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156505922, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2790, "min_free": 31120, "largest": 31744}
+{"t": 1790156505981, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156506206, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156506438, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156506689, "path": "web", "op": "write", "ms": 58}
+{"t": 1790156506740, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156506741, "path": "web", "op": "read", "ms": 102}
+{"t": 1790156506923, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2790, "min_free": 31120, "largest": 31744}
+{"t": 1790156507009, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156507292, "path": "web", "op": "read", "ms": 83}
+{"t": 1790156507518, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156507794, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156507794, "path": "web", "op": "read", "ms": 76}
+{"t": 1790156507922, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2795, "min_free": 31120, "largest": 31744}
+{"t": 1790156508025, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156508249, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156508474, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156508703, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156508847, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156508927, "path": "web", "op": "read", "ms": 28, "relay": 0, "state": 1, "uptime": 2795, "min_free": 31120, "largest": 31744}
+{"t": 1790156508942, "path": "web", "op": "read", "ms": 39}
+{"t": 1790156509168, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156509394, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156509617, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156509840, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156509899, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156509928, "path": "web", "op": "read", "ms": 29, "relay": 0, "state": 1, "uptime": 2795, "min_free": 31120, "largest": 31744}
+{"t": 1790156510069, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156510296, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156510534, "path": "web", "op": "read", "ms": 38}
+{"t": 1790156510758, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156510947, "path": "web", "op": "read", "ms": 28, "relay": 1, "state": 2, "uptime": 2795, "min_free": 31120, "largest": 31744}
+{"t": 1790156511033, "path": "web", "op": "write", "ms": 114}
+{"t": 1790156511038, "path": "web", "op": "read", "ms": 80}
+{"t": 1790156511088, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156511262, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156511487, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156511712, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156511942, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156511961, "path": "web", "op": "read", "ms": 42, "relay": 1, "state": 2, "uptime": 2795, "min_free": 31120, "largest": 31744}
+{"t": 1790156512137, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156512163, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156512390, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156512617, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156512863, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156512946, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2800, "min_free": 31120, "largest": 31744}
+{"t": 1790156513086, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156513193, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156513313, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156513544, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156513773, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156513944, "path": "web", "op": "read", "ms": 24, "relay": 1, "state": 2, "uptime": 2800, "min_free": 31120, "largest": 31744}
+{"t": 1790156514039, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156514249, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156514268, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156514491, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156514717, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156514951, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156514967, "path": "web", "op": "read", "ms": 47, "relay": 1, "state": 2, "uptime": 2800, "min_free": 31120, "largest": 31744}
+{"t": 1790156515207, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156515304, "path": "web", "op": "write", "ms": 55}
+{"t": 1790156515354, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156515428, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156515648, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156515873, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156515942, "path": "web", "op": "read", "ms": 22, "relay": 1, "state": 2, "uptime": 2800, "min_free": 31120, "largest": 31744}
+{"t": 1790156516098, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156516323, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156516406, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156516550, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156516775, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156516946, "path": "web", "op": "read", "ms": 26, "relay": 1, "state": 2, "uptime": 2800, "min_free": 31120, "largest": 31744}
+{"t": 1790156517042, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156517265, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156517457, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156517540, "path": "web", "op": "read", "ms": 75}
+{"t": 1790156517767, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156517945, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2805, "min_free": 31120, "largest": 31744}
+{"t": 1790156518036, "path": "web", "op": "read", "ms": 69}
+{"t": 1790156518264, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156518507, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156518529, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156518751, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156518973, "path": "web", "op": "read", "ms": 33, "relay": 1, "state": 2, "uptime": 2805, "min_free": 31120, "largest": 31744}
+{"t": 1790156518983, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156519216, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156519443, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156519555, "path": "web", "op": "write", "ms": 48}
+{"t": 1790156519612, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156519670, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156519896, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156519964, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2805, "min_free": 31120, "largest": 31744}
+{"t": 1790156520119, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156520347, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156520579, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156520670, "path": "web", "op": "devices", "ms": 58, "online": true}
+{"t": 1790156520800, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156520967, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2805, "min_free": 31120, "largest": 31744}
+{"t": 1790156521024, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156521250, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156521473, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156521726, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156521746, "path": "web", "op": "read", "ms": 72}
+{"t": 1790156521969, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2805, "min_free": 31120, "largest": 31744}
+{"t": 1790156521987, "path": "web", "op": "read", "ms": 41}
+{"t": 1790156522219, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156522439, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156522659, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156522791, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156522909, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156523015, "path": "web", "op": "read", "ms": 73, "relay": 1, "state": 2, "uptime": 2810, "min_free": 31120, "largest": 31744}
+{"t": 1790156523133, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156523364, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156523590, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156523826, "path": "web", "op": "read", "ms": 36}
+{"t": 1790156523863, "path": "web", "op": "write", "ms": 72}
+{"t": 1790156523915, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156523969, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2810, "min_free": 31120, "largest": 31744}
+{"t": 1790156524047, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156524271, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156524494, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156524729, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156524965, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156524995, "path": "web", "op": "read", "ms": 66}
+{"t": 1790156525013, "path": "web", "op": "read", "ms": 71, "relay": 1, "state": 2, "uptime": 2810, "min_free": 31120, "largest": 31744}
+{"t": 1790156525220, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156525451, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156525681, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156525910, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156526022, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156526022, "path": "web", "op": "read", "ms": 79, "relay": 1, "state": 2, "uptime": 2810, "min_free": 31120, "largest": 31744}
+{"t": 1790156526135, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156526361, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156526586, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156526820, "path": "web", "op": "read", "ms": 34}
+{"t": 1790156526964, "path": "web", "op": "read", "ms": 21, "relay": 1, "state": 2, "uptime": 2810, "min_free": 31120, "largest": 31744}
+{"t": 1790156527084, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156527103, "path": "web", "op": "read", "ms": 74}
+{"t": 1790156527328, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156527555, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156527832, "path": "web", "op": "read", "ms": 69}
+{"t": 1790156527971, "path": "web", "op": "read", "ms": 27, "relay": 1, "state": 2, "uptime": 2815, "min_free": 31120, "largest": 31744}
+{"t": 1790156528055, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156528174, "path": "web", "op": "write", "ms": 89}
+{"t": 1790156528228, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156528276, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156528497, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156528717, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156528942, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156529006, "path": "web", "op": "read", "ms": 62, "relay": 1, "state": 2, "uptime": 2815, "min_free": 31120, "largest": 31744}
+{"t": 1790156529164, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156529280, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156529384, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156529604, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156529824, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156529964, "path": "web", "op": "read", "ms": 20, "relay": 1, "state": 2, "uptime": 2815, "min_free": 31120, "largest": 31744}
+{"t": 1790156530045, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156530270, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156530330, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156530493, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156530716, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156530937, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156531005, "path": "web", "op": "read", "ms": 61, "relay": 1, "state": 2, "uptime": 2815, "min_free": 31120, "largest": 31744}
+{"t": 1790156531156, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156531383, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156531400, "path": "web", "op": "read", "ms": 44}
+{"t": 1790156531623, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156531846, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156531966, "path": "web", "op": "read", "ms": 21, "relay": 1, "state": 2, "uptime": 2815, "min_free": 31120, "largest": 31744}
+{"t": 1790156532108, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156532332, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156532433, "path": "web", "op": "write", "ms": 49}
+{"t": 1790156532483, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156532553, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156532773, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156532979, "path": "web", "op": "read", "ms": 34, "relay": 1, "state": 2, "uptime": 2820, "min_free": 31120, "largest": 31744}
+{"t": 1790156533026, "path": "web", "op": "read", "ms": 53}
+{"t": 1790156533244, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156533466, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156533535, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156533685, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156533908, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156533968, "path": "web", "op": "read", "ms": 20, "relay": 1, "state": 2, "uptime": 2820, "min_free": 31120, "largest": 31744}
+{"t": 1790156534130, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156534355, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156534553, "path": "web", "op": "devices", "ms": 18, "online": true}
+{"t": 1790156534590, "path": "web", "op": "read", "ms": 35}
+{"t": 1790156534816, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156534973, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2820, "min_free": 31120, "largest": 31744}
+{"t": 1790156535043, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156535272, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156535492, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156535614, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156535715, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156535935, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156536011, "path": "web", "op": "read", "ms": 61, "relay": 1, "state": 2, "uptime": 2820, "min_free": 31120, "largest": 31744}
+{"t": 1790156536155, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156536386, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156536613, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156536706, "path": "web", "op": "write", "ms": 92}
+{"t": 1790156536750, "path": "web", "op": "devices", "ms": 45, "online": true}
+{"t": 1790156536838, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156536968, "path": "web", "op": "read", "ms": 19, "relay": 1, "state": 2, "uptime": 2820, "min_free": 31120, "largest": 31744}
+{"t": 1790156537062, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156537293, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156537519, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156537740, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156537807, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156537962, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156538026, "path": "web", "op": "read", "ms": 76, "relay": 1, "state": 2, "uptime": 2825, "min_free": 31120, "largest": 31744}
+{"t": 1790156538183, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156538404, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156538864, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156539922, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156539922, "path": "web", "op": "read", "ms": 1318}
+{"t": 1790156539922, "path": "web", "op": "read", "ms": 973, "relay": 1, "state": 2, "uptime": 2825, "min_free": 31120, "largest": 31744}
+{"t": 1790156539991, "path": "web", "op": "read", "ms": 39, "relay": 1, "state": 2, "uptime": 2825, "min_free": 31120, "largest": 31744}
+{"t": 1790156541408, "path": "web", "op": "read", "ms": 1286}
+{"t": 1790156541411, "path": "web", "op": "write", "ms": 489}
+{"t": 1790156541412, "path": "web", "op": "read", "ms": 460, "relay": 1, "state": 2, "uptime": 2825, "min_free": 31120, "largest": 31744}
+{"t": 1790156541462, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156541638, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156542524, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156542955, "path": "web", "op": "read", "ms": 1003, "relay": 1, "state": 2, "uptime": 2825, "min_free": 31120, "largest": 31744}
+{"t": 1790156542956, "path": "web", "op": "read", "ms": 1117}
+{"t": 1790156543046, "path": "web", "op": "read", "ms": 91, "relay": 1, "state": 2, "uptime": 2830, "min_free": 31120, "largest": 31744}
+{"t": 1790156543226, "path": "web", "op": "read", "ms": 70}
+{"t": 1790156543461, "path": "web", "op": "read", "ms": 36}
+{"t": 1790156543584, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156543708, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156543944, "path": "web", "op": "read", "ms": 36}
+{"t": 1790156544028, "path": "web", "op": "read", "ms": 72, "relay": 1, "state": 2, "uptime": 2830, "min_free": 31120, "largest": 31744}
+{"t": 1790156544188, "path": "web", "op": "read", "ms": 38}
+{"t": 1790156544467, "path": "web", "op": "read", "ms": 78}
+{"t": 1790156544643, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156544698, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156544924, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156544991, "path": "web", "op": "read", "ms": 31, "relay": 1, "state": 2, "uptime": 2830, "min_free": 31120, "largest": 31744}
+{"t": 1790156545152, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156545380, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156545609, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156545705, "path": "web", "op": "write", "ms": 61}
+{"t": 1790156545754, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156545837, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156545992, "path": "web", "op": "read", "ms": 32, "relay": 1, "state": 2, "uptime": 2830, "min_free": 31120, "largest": 31744}
+{"t": 1790156546068, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156546297, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156546523, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156546752, "path": "web", "op": "read", "ms": 29}
+{"t": 1790156546813, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156546998, "path": "web", "op": "read", "ms": 41}
+{"t": 1790156547023, "path": "web", "op": "read", "ms": 63, "relay": 1, "state": 2, "uptime": 2830, "min_free": 31120, "largest": 31744}
+{"t": 1790156547221, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156547452, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156547680, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156547861, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156547904, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156547984, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2835, "min_free": 31120, "largest": 31744}
+{"t": 1790156548126, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156548407, "path": "web", "op": "read", "ms": 70}
+{"t": 1790156548634, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156548856, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156548918, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156548985, "path": "web", "op": "read", "ms": 22, "relay": 1, "state": 2, "uptime": 2835, "min_free": 31120, "largest": 31744}
+{"t": 1790156549080, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156549303, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156549525, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156549747, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156549973, "path": "web", "op": "write", "ms": 53}
+{"t": 1790156550027, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156550028, "path": "web", "op": "read", "ms": 64, "relay": 1, "state": 2, "uptime": 2835, "min_free": 31120, "largest": 31744}
+{"t": 1790156550028, "path": "web", "op": "read", "ms": 81}
+{"t": 1790156550255, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156550485, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156550707, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156550929, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156550986, "path": "web", "op": "read", "ms": 22, "relay": 1, "state": 2, "uptime": 2835, "min_free": 31120, "largest": 31744}
+{"t": 1790156551083, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156551150, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156551375, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156552144, "path": "web", "op": "devices", "ms": 61, "online": true}
+{"t": 1790156552628, "path": "web", "op": "read", "ms": 1052}
+{"t": 1790156552628, "path": "web", "op": "read", "ms": 664, "relay": 1, "state": 2, "uptime": 2835, "min_free": 31120, "largest": 31744}
+{"t": 1790156552852, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156552987, "path": "web", "op": "read", "ms": 23, "relay": 1, "state": 2, "uptime": 2835, "min_free": 31120, "largest": 31744}
+{"t": 1790156553077, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156553210, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156553302, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156553528, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156553751, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156553974, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156553990, "path": "web", "op": "read", "ms": 25, "relay": 1, "state": 2, "uptime": 2840, "min_free": 31120, "largest": 31744}
+{"t": 1790156554196, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156554298, "path": "web", "op": "write", "ms": 88}
+{"t": 1790156554367, "path": "web", "op": "devices", "ms": 69, "online": true}
+{"t": 1790156554419, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156554641, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156554866, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156554990, "path": "web", "op": "read", "ms": 26, "relay": 1, "state": 2, "uptime": 2840, "min_free": 31120, "largest": 31744}
+{"t": 1790156555428, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156556191, "path": "web", "op": "read", "ms": 1125}
+{"t": 1790156556195, "path": "web", "op": "read", "ms": 230, "relay": 1, "state": 2, "uptime": 2840, "min_free": 31120, "largest": 31744}
+{"t": 1790156556413, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156556496, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156556639, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156556867, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156557547, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156558235, "path": "web", "op": "read", "ms": 1269, "relay": 1, "state": 2, "uptime": 2840, "min_free": 31120, "largest": 31744}
+{"t": 1790156558235, "path": "web", "op": "read", "ms": 1167}
+{"t": 1790156558306, "path": "web", "op": "read", "ms": 71, "relay": 0, "state": 1, "uptime": 2845, "min_free": 31120, "largest": 31744}
+{"t": 1790156558458, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156558648, "path": "web", "op": "write", "ms": 100}
+{"t": 1790156558707, "path": "web", "op": "devices", "ms": 59, "online": true}
+{"t": 1790156558730, "path": "web", "op": "read", "ms": 72}
+{"t": 1790156558951, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156559171, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156559264, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2845, "min_free": 31120, "largest": 31744}
+{"t": 1790156559393, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156559780, "path": "web", "op": "devices", "ms": 73, "online": true}
+{"t": 1790156560846, "path": "web", "op": "devices", "ms": 66, "online": true}
+{"t": 1790156560846, "path": "web", "op": "read", "ms": 605, "relay": 0, "state": 1, "uptime": 2845, "min_free": 31120, "largest": 31744}
+{"t": 1790156560847, "path": "web", "op": "read", "ms": 1254}
+{"t": 1790156561071, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156561268, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2845, "min_free": 31120, "largest": 31744}
+{"t": 1790156561337, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156561560, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156561781, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156561902, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156562007, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156562227, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156562303, "path": "web", "op": "read", "ms": 61, "relay": 0, "state": 1, "uptime": 2845, "min_free": 31120, "largest": 31744}
+{"t": 1790156562450, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156562676, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156562900, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156562991, "path": "web", "op": "write", "ms": 89}
+{"t": 1790156563044, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156563125, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156563268, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2845, "min_free": 31120, "largest": 31744}
+{"t": 1790156563346, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156563573, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156563796, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156564017, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156564097, "path": "web", "op": "devices", "ms": 52, "online": true}
+{"t": 1790156564236, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156564306, "path": "web", "op": "read", "ms": 64, "relay": 0, "state": 1, "uptime": 2850, "min_free": 31120, "largest": 31744}
+{"t": 1790156564456, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156564678, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156564901, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156565158, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156565176, "path": "web", "op": "read", "ms": 73}
+{"t": 1790156565262, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 2850, "min_free": 31120, "largest": 31744}
+{"t": 1790156565400, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156565627, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156565851, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156566076, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156566214, "path": "web", "op": "devices", "ms": 56, "online": true}
+{"t": 1790156566261, "path": "web", "op": "read", "ms": 19, "relay": 0, "state": 1, "uptime": 2850, "min_free": 31120, "largest": 31744}
+{"t": 1790156566338, "path": "web", "op": "read", "ms": 61}
+{"t": 1790156566560, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156566787, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156567009, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156567233, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156567319, "path": "web", "op": "write", "ms": 105}
+{"t": 1790156567320, "path": "web", "op": "read", "ms": 76, "relay": 0, "state": 1, "uptime": 2850, "min_free": 31120, "largest": 31744}
+{"t": 1790156567372, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156567457, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156567678, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156567902, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156568124, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156568267, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2850, "min_free": 31120, "largest": 31744}
+{"t": 1790156568345, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156568432, "path": "web", "op": "devices", "ms": 60, "online": true}
+{"t": 1790156568569, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156568792, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156569061, "path": "web", "op": "read", "ms": 69}
+{"t": 1790156569267, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2855, "min_free": 31120, "largest": 31744}
+{"t": 1790156569316, "path": "web", "op": "read", "ms": 55}
+{"t": 1790156569509, "path": "web", "op": "devices", "ms": 77, "online": true}
+{"t": 1790156569537, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156569760, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156569984, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156570206, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156570267, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2855, "min_free": 31120, "largest": 31744}
+{"t": 1790156570428, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156570563, "path": "web", "op": "devices", "ms": 54, "online": true}
+{"t": 1790156570653, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156570878, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156571099, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156571279, "path": "web", "op": "read", "ms": 29, "relay": 0, "state": 1, "uptime": 2855, "min_free": 31120, "largest": 31744}
+{"t": 1790156571408, "path": "web", "op": "read", "ms": 105}
+{"t": 1790156571612, "path": "web", "op": "write", "ms": 49}
+{"t": 1790156571666, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156571666, "path": "web", "op": "read", "ms": 58}
+{"t": 1790156571889, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156572115, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156572275, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2855, "min_free": 31120, "largest": 31744}
+{"t": 1790156572338, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156572561, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156572732, "path": "web", "op": "devices", "ms": 66, "online": true}
+{"t": 1790156572786, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156573010, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156573244, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156573320, "path": "web", "op": "read", "ms": 68, "relay": 0, "state": 1, "uptime": 2855, "min_free": 31120, "largest": 31744}
+{"t": 1790156573468, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156573697, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156573798, "path": "web", "op": "devices", "ms": 65, "online": true}
+{"t": 1790156573924, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156574148, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156574272, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 2860, "min_free": 31120, "largest": 31744}
+{"t": 1790156574368, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156574590, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156574855, "path": "web", "op": "devices", "ms": 57, "online": true}
+{"t": 1790156574856, "path": "web", "op": "read", "ms": 65}
+{"t": 1790156575104, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156575277, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2860, "min_free": 31120, "largest": 31744}
+{"t": 1790156575365, "path": "web", "op": "read", "ms": 59}
+{"t": 1790156575589, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156575816, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156575909, "path": "web", "op": "write", "ms": 54}
+{"t": 1790156575960, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156576051, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156576301, "path": "web", "op": "read", "ms": 50}
+{"t": 1790156576317, "path": "web", "op": "read", "ms": 63, "relay": 0, "state": 1, "uptime": 2860, "min_free": 31120, "largest": 31744}
+{"t": 1790156576520, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156576741, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156577008, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156577009, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156577228, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156577322, "path": "web", "op": "read", "ms": 68, "relay": 0, "state": 1, "uptime": 2860, "min_free": 31120, "largest": 31744}
+{"t": 1790156577452, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156577677, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156577900, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156578055, "path": "web", "op": "devices", "ms": 46, "online": true}
+{"t": 1790156578122, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156578278, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2860, "min_free": 31120, "largest": 31744}
+{"t": 1790156578346, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156578573, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156578796, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156579020, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156579109, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156579262, "path": "web", "op": "read", "ms": 42}
+{"t": 1790156579306, "path": "web", "op": "read", "ms": 51, "relay": 0, "state": 1, "uptime": 2865, "min_free": 31120, "largest": 31744}
+{"t": 1790156579483, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156579708, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156579935, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156580160, "path": "web", "op": "write", "ms": 51}
+{"t": 1790156580210, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156580211, "path": "web", "op": "read", "ms": 73}
+{"t": 1790156580275, "path": "web", "op": "read", "ms": 20, "relay": 0, "state": 1, "uptime": 2865, "min_free": 31120, "largest": 31744}
+{"t": 1790156580434, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156580658, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156580877, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156581098, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156581262, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156581280, "path": "web", "op": "read", "ms": 25, "relay": 0, "state": 1, "uptime": 2865, "min_free": 31120, "largest": 31744}
+{"t": 1790156581357, "path": "web", "op": "read", "ms": 59}
+{"t": 1790156581577, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156581796, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156582019, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156582239, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156582312, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156582348, "path": "web", "op": "read", "ms": 93, "relay": 0, "state": 1, "uptime": 2865, "min_free": 31120, "largest": 31744}
+{"t": 1790156582460, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156582692, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156582914, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156583135, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156583279, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2865, "min_free": 31120, "largest": 31744}
+{"t": 1790156583361, "path": "web", "op": "devices", "ms": 48, "online": true}
+{"t": 1790156583379, "path": "web", "op": "read", "ms": 44}
+{"t": 1790156583599, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156583820, "path": "web", "op": "read", "ms": 20}
+{"t": 1790156584045, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156584267, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156584283, "path": "web", "op": "read", "ms": 27, "relay": 0, "state": 1, "uptime": 2870, "min_free": 31120, "largest": 31744}
+{"t": 1790156584414, "path": "web", "op": "write", "ms": 49}
+{"t": 1790156584460, "path": "web", "op": "devices", "ms": 46, "online": true}
+{"t": 1790156584487, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156584711, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156584935, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156585156, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156585277, "path": "web", "op": "read", "ms": 21, "relay": 0, "state": 1, "uptime": 2870, "min_free": 31120, "largest": 31744}
+{"t": 1790156585377, "path": "web", "op": "read", "ms": 21}
+{"t": 1790156585509, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156585599, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156585818, "path": "web", "op": "read", "ms": 19}
+{"t": 1790156586043, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156586267, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156586327, "path": "web", "op": "read", "ms": 67, "relay": 0, "state": 1, "uptime": 2870, "min_free": 31120, "largest": 31744}
+{"t": 1790156586489, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156586558, "path": "web", "op": "devices", "ms": 50, "online": true}
+{"t": 1790156586713, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156586939, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156587168, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156587289, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2870, "min_free": 31120, "largest": 31744}
+{"t": 1790156587406, "path": "web", "op": "read", "ms": 37}
+{"t": 1790156587609, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156587629, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156587851, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156588113, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156588295, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2870, "min_free": 31120, "largest": 31744}
+{"t": 1790156588380, "path": "web", "op": "read", "ms": 67}
+{"t": 1790156588608, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156588707, "path": "web", "op": "write", "ms": 98}
+{"t": 1790156588754, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790156588832, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156589120, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156589299, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2875, "min_free": 31120, "largest": 31744}
+{"t": 1790156589390, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156589666, "path": "web", "op": "read", "ms": 76}
+{"t": 1790156589810, "path": "web", "op": "devices", "ms": 46, "online": true}
+{"t": 1790156589890, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156590126, "path": "web", "op": "read", "ms": 22}
+{"t": 1790156590315, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2875, "min_free": 31120, "largest": 31744}
+{"t": 1790156590406, "path": "web", "op": "read", "ms": 81}
+{"t": 1790156590635, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156590857, "path": "web", "op": "devices", "ms": 47, "online": true}
+{"t": 1790156590880, "path": "web", "op": "read", "ms": 44}
+{"t": 1790156591107, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156591317, "path": "web", "op": "read", "ms": 24, "relay": 0, "state": 1, "uptime": 2875, "min_free": 31120, "largest": 31744}
+{"t": 1790156591339, "path": "web", "op": "read", "ms": 31}
+{"t": 1790156591563, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156591788, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156591904, "path": "web", "op": "devices", "ms": 46, "online": true}
+{"t": 1790156592025, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156592267, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156592365, "path": "web", "op": "read", "ms": 71, "relay": 0, "state": 1, "uptime": 2875, "min_free": 31120, "largest": 31744}
+{"t": 1790156592498, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156592724, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156592959, "path": "web", "op": "write", "ms": 53}
+{"t": 1790156593005, "path": "web", "op": "devices", "ms": 45, "online": true}
+{"t": 1790156593005, "path": "web", "op": "read", "ms": 81}
+{"t": 1790156593230, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156593317, "path": "web", "op": "read", "ms": 22, "relay": 0, "state": 1, "uptime": 2875, "min_free": 31120, "largest": 31744}
+{"t": 1790156593455, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156593683, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156593912, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156594055, "path": "web", "op": "devices", "ms": 46, "online": true}
+{"t": 1790156594176, "path": "web", "op": "read", "ms": 64}
+{"t": 1790156594328, "path": "web", "op": "read", "ms": 28, "relay": 0, "state": 1, "uptime": 2880, "min_free": 31120, "largest": 31744}
+{"t": 1790156594403, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156594629, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156594864, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156595075, "path": "web", "op": "devices", "ms": 20, "online": true}
+{"t": 1790156595101, "path": "web", "op": "read", "ms": 37}
+{"t": 1790156595337, "path": "web", "op": "read", "ms": 35, "relay": 0, "state": 1, "uptime": 2880, "min_free": 31120, "largest": 31744}
+{"t": 1790156595348, "path": "web", "op": "read", "ms": 43}
+{"t": 1790156595573, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156595807, "path": "web", "op": "read", "ms": 33}
+{"t": 1790156596042, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156596106, "path": "web", "op": "devices", "ms": 30, "online": true}
+{"t": 1790156596265, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156596328, "path": "web", "op": "read", "ms": 26, "relay": 0, "state": 1, "uptime": 2880, "min_free": 31120, "largest": 31744}
+{"t": 1790156596493, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156596720, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156596947, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156597169, "path": "web", "op": "write", "ms": 60}
+{"t": 1790156597225, "path": "web", "op": "devices", "ms": 55, "online": true}
+{"t": 1790156597225, "path": "web", "op": "read", "ms": 78}
+{"t": 1790156597325, "path": "web", "op": "read", "ms": 23, "relay": 0, "state": 1, "uptime": 2880, "min_free": 31120, "largest": 31744}
+{"t": 1790156597453, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156597677, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156597905, "path": "web", "op": "read", "ms": 27}
+{"t": 1790156598129, "path": "web", "op": "read", "ms": 24}
+{"t": 1790156598275, "path": "web", "op": "devices", "ms": 49, "online": true}
+{"t": 1790156598338, "path": "web", "op": "read", "ms": 26, "relay": 0, "state": 1, "uptime": 2880, "min_free": 31120, "largest": 31744}
+{"t": 1790156598392, "path": "web", "op": "read", "ms": 63}
+{"t": 1790156598620, "path": "web", "op": "read", "ms": 28}
+{"t": 1790156598850, "path": "web", "op": "read", "ms": 30}
+{"t": 1790156599075, "path": "web", "op": "read", "ms": 25}
+{"t": 1790156599330, "path": "web", "op": "devices", "ms": 53, "online": true}
+{"t": 1790156599337, "path": "web", "op": "read", "ms": 59}
+{"t": 1790156599390, "path": "web", "op": "read", "ms": 77, "relay": 0, "state": 1, "uptime": 2885, "min_free": 31120, "largest": 31744}
+{"t": 1790156599560, "path": "web", "op": "read", "ms": 23}
+{"t": 1790156599807, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156600084, "path": "web", "op": "read", "ms": 75}
+{"t": 1790156600316, "path": "web", "op": "read", "ms": 32}
+{"t": 1790156600384, "path": "web", "op": "devices", "ms": 51, "online": true}
+{"t": 1790156600384, "path": "web", "op": "read", "ms": 70, "relay": 0, "state": 1, "uptime": 2885, "min_free": 31120, "largest": 31744}
+{"t": 1790156600542, "path": "web", "op": "read", "ms": 26}
+{"t": 1790156600771, "path": "web", "op": "read", "ms": 26}

@@ -1,0 +1,21 @@
+[10:35:29] Stresstest -> /home/vmheracles/SHARE/projects/workspace/fountainer_project/stresstest/results/2026-09-23_1035  (Geraet esp32-94a990ddc1a8)
+[10:35:30] Pi-Uhr-Offset: 1026070 ms (RTT 1017 ms)
+[10:35:30] P0 Baseline
+{ "Can_Bus_Errors": 0, "Can_Bus_Off_Count": 0, "Can_Emcy_Count": 7, "Can_Rx_Frames": 107437, "Can_Sdo_Count": 107424, "Can_Tx_Frames": 110599, "Fon_Current_State": 5, "Fon_Fault_Code": 4, "Fon_Pressure_Manual": true, "Fon_Relay_Output": false, "Log_Dropped": 206, "Net_Link_Score": 0, "System_Largest_Free_Block": 31744, "System_Min_Memory_Free": 31120, "System_Min_Stack_Free": 888, "System_Uptime": 2425}[10:35:31] Vorbereitung: Fon_Pressure_Manual=1, Fon_Pressure_Value=2.5, Dry_Run_Min_Rise=0, Fault_Ack, set_state Manual
+{ "Fon_Current_State": 1, "Fon_Fault_Code": 0, "Fon_Relay_Output": false}[10:35:37] P1 Web-Einzellast 60s
+[10:36:38] P1 rc=0
+[10:36:38] P2 C++-Einzellast 60s
+[10:37:42] P2 rc=0
+[10:37:42] P3 CAN-Einzellast 60s
+[10:38:45] P3 rc=0
+[10:38:46] P4 Volllast 270s mit Ausgangs-Fahrplan (Web 0:On,135:Off | C++ 45:off,180:on | CAN 90:on,225:off)
+[10:43:21] P4 web rc=0
+[10:43:21] P4 cpp rc=0
+[10:43:22] P4 can rc=0
+[10:43:24] P5 Churn 20x C++ connect/disconnect unter Web+CAN-Last (60s)
+[10:44:53] P5 churn rc=1
+[10:44:55] P6 Nachlauf
+{ "Can_Bus_Errors": 0, "Can_Bus_Off_Count": 0, "Can_Emcy_Count": 8, "Can_Rx_Frames": 411645, "Can_Sdo_Count": 411629, "Can_Tx_Frames": 416305, "Fon_Current_State": 1, "Fon_Fault_Code": 0, "Fon_Pressure_Manual": true, "Fon_Relay_Output": false, "Log_Dropped": 662, "Net_Link_Score": 0, "System_Largest_Free_Block": 31744, "System_Min_Memory_Free": 31120, "System_Min_Stack_Free": 888, "System_Uptime": 2980}Fon_Current_State            = 5
+Fon_Relay_Output             = 0
+Can_Bus_Errors               = 0
+[10:45:01] fertig: /home/vmheracles/SHARE/projects/workspace/fountainer_project/stresstest/results/2026-09-23_1035/analysis.md

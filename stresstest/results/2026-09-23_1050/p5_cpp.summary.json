@@ -1,0 +1,21 @@
+[churn  0] ok  3694 ms 
+[churn  1] ok  3817 ms 
+[churn  2] ok  3833 ms 
+[churn  3] ok  3834 ms 
+[churn  4] ok  3835 ms 
+[churn  5] ok  3803 ms 
+[churn  6] ok  3865 ms 
+[churn  7] ok  3839 ms 
+[churn  8] ok  3815 ms 
+[churn  9] ok  3826 ms 
+[churn 10] ok  3827 ms 
+[churn 11] ok  3829 ms 
+[churn 12] ok  3824 ms 
+[churn 13] ok  3793 ms 
+[churn 14] ok  3091 ms 
+[churn 15] ok  3075 ms 
+[churn 16] ok  3052 ms 
+[churn 17] ok  3063 ms 
+[churn 18] ok  3051 ms 
+[churn 19] ok  3067 ms 
+{"path":"cpp","mode":"churn","n":20,"ok":20,"failed":0,"cycle":{"min_ms":3050.8,"avg_ms":3591.6,"p95_ms":3838.9,"max_ms":3865.1}}

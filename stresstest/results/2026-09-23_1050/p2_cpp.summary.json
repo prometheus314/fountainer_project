@@ -1,0 +1,2 @@
+verbunden: esp32-94a990ddc1a8 fw=4.40.1
+{"path":"cpp","seconds":60,"reads":199,"reads_per_s":3.32,"writes":11,"errors":0,"disconnects":0,"reconnects":0,"read_latency":{"min_ms":14.2,"avg_ms":18.4,"p95_ms":22.7,"max_ms":222.5},"write_latency":{"min_ms":82.0,"avg_ms":88.5,"p95_ms":98.5,"max_ms":110.6}}

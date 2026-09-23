@@ -1,0 +1,4 @@
+[churn  0] ok  3926 ms 
+[churn  1] ok  3878 ms 
+[churn  2] ok  3827 ms 
+{"path":"cpp","mode":"churn","n":3,"ok":3,"failed":0,"cycle":{"min_ms":3826.5,"avg_ms":3876.8,"p95_ms":3877.5,"max_ms":3926.5}}

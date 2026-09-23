@@ -1,0 +1,3 @@
+[   0.1s] toggle On -> applied
+[ 135.1s] toggle Off -> applied
+{"path": "web", "seconds": 270.0, "counts": {"read": 1410, "write": 63, "devices": 250, "toggle": 2}, "errors": 0, "error_kinds": [], "latency": {"read": {"min_ms": 18, "avg_ms": 38, "p95_ms": 70, "max_ms": 4442}, "write": {"min_ms": 46, "avg_ms": 116, "p95_ms": 102, "max_ms": 3102}, "devices": {"min_ms": 16, "avg_ms": 52, "p95_ms": 63, "max_ms": 81}, "toggle": {"min_ms": 22, "avg_ms": 76, "p95_ms": 22, "max_ms": 129}}}

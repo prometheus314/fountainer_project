@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+# Build (C++-Builds laufen im Docker-Volume, CAN-Programm auf dem Pi)
+build/
+samples/canopen_cpp/canopen_sdo
+samples/canopen_cpp/od_cache.txt
+# nie Secrets/Zertifikate
+*.key
+*.pem
+*.hmac

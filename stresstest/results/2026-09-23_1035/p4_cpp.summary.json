@@ -1,0 +1,4 @@
+verbunden: esp32-94a990ddc1a8 fw=4.40.0
+[  45.2s] toggle off -> applied
+[ 180.2s] toggle on -> applied
+{"path":"cpp","seconds":270,"reads":880,"reads_per_s":3.26,"writes":52,"errors":0,"disconnects":0,"reconnects":0,"read_latency":{"min_ms":17.0,"avg_ms":33.2,"p95_ms":49.3,"max_ms":1465.7},"write_latency":{"min_ms":88.8,"avg_ms":101.7,"p95_ms":125.1,"max_ms":135.4}}

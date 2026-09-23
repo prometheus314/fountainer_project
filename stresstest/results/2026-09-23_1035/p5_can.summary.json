@@ -1,0 +1,1 @@
+{"path":"can","seconds":60,"reads":46556,"reads_per_s":775.9,"writes":11,"errors":0,"pdo_frames":60,"emcy":0,"read_latency":{"min_ms":1.09,"avg_ms":1.27,"p95_ms":1.55,"max_ms":20.07},"write_latency":{"min_ms":26.60,"avg_ms":27.80,"p95_ms":28.05,"max_ms":34.50},"tx":46568,"rx":46749}

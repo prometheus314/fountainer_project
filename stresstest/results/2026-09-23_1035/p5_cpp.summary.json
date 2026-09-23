@@ -1,0 +1,21 @@
+[churn  0] ok  3798 ms 
+[churn  1] ok  3832 ms 
+[churn  2] ok  3817 ms 
+[churn  3] ok  3827 ms 
+[churn  4] ok  3573 ms 
+[churn  5] ok  3583 ms 
+[churn  6] ERR 10010 ms tls/tls_handshake_failed: TLS handshake failed: The socket was closed due to a timeout
+[churn  7] ok  3772 ms 
+[churn  8] ok  3831 ms 
+[churn  9] ok  3802 ms 
+[churn 10] ok  3856 ms 
+[churn 11] ok  3828 ms 
+[churn 12] ok  3549 ms 
+[churn 13] ok  3071 ms 
+[churn 14] ok  3068 ms 
+[churn 15] ok  3060 ms 
+[churn 16] ok  3068 ms 
+[churn 17] ok  3073 ms 
+[churn 18] ok  3064 ms 
+[churn 19] ok  3067 ms 
+{"path":"cpp","mode":"churn","n":20,"ok":19,"failed":1,"cycle":{"min_ms":3060.3,"avg_ms":3502.0,"p95_ms":3832.0,"max_ms":3855.6}}

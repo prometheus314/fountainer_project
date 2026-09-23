@@ -1,0 +1,11 @@
+{
+ "v": 2,
+ "type": "dp_write_result",
+ "ts": 1790155991000,
+ "serial": "00464E5400000003",
+ "in_reply_to": "s-40",
+ "status": "applied",
+ "readback": {
+  "Fon_Fault_Ack": 1
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "v": 2,
+ "type": "dp_write_result",
+ "ts": 1790154688000,
+ "serial": "00464E5400000003",
+ "in_reply_to": "s-616",
+ "status": "applied",
+ "readback": {
+  "Fon_Pressure_Manual": false
+ }
+}

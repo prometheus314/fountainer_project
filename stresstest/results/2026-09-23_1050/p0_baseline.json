@@ -1,0 +1,18 @@
+{
+ "Can_Bus_Errors": 0,
+ "Can_Bus_Off_Count": 0,
+ "Can_Emcy_Count": 1,
+ "Can_Rx_Frames": 0,
+ "Can_Sdo_Count": 0,
+ "Can_Tx_Frames": 104,
+ "Fon_Current_State": 5,
+ "Fon_Fault_Code": 1,
+ "Fon_Pressure_Manual": false,
+ "Fon_Relay_Output": false,
+ "Log_Dropped": 0,
+ "Net_Link_Score": 11,
+ "System_Largest_Free_Block": 34816,
+ "System_Min_Memory_Free": 39104,
+ "System_Min_Stack_Free": 888,
+ "System_Uptime": 100
+}

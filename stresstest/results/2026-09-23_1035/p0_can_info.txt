@@ -1,0 +1,8 @@
+node 3 on can0
+  name       Fountainer
+  hw/sw      HW2.0 / 4.40.0
+  product    0x464E5400
+  revision   0x00042800
+  serial     3
+  heartbeat  1000 ms
+  datapoints 126

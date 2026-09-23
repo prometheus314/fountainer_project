@@ -1,0 +1,3 @@
+[  90.0s] toggle on -> applied
+[ 225.0s] toggle off -> applied
+{"path":"can","seconds":270,"reads":207369,"reads_per_s":768.0,"writes":53,"errors":0,"pdo_frames":273,"emcy":0,"read_latency":{"min_ms":1.09,"avg_ms":1.28,"p95_ms":1.59,"max_ms":35.43},"write_latency":{"min_ms":26.10,"avg_ms":28.06,"p95_ms":31.20,"max_ms":45.02},"tx":207425,"rx":208326}

@@ -1,0 +1,1 @@
+{"path": "web", "seconds": 60.0, "counts": {"read": 323, "write": 15, "devices": 57, "toggle": 0}, "errors": 0, "error_kinds": [], "latency": {"read": {"min_ms": 17, "avg_ms": 30, "p95_ms": 66, "max_ms": 112}, "write": {"min_ms": 46, "avg_ms": 64, "p95_ms": 93, "max_ms": 99}, "devices": {"min_ms": 25, "avg_ms": 53, "p95_ms": 63, "max_ms": 100}}}

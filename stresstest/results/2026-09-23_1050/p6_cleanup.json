@@ -1,0 +1,12 @@
+{
+ "v": 2,
+ "type": "dp_write_result",
+ "ts": 1790156540000,
+ "serial": "00464E5400000003",
+ "in_reply_to": "s-2149",
+ "status": "applied",
+ "readback": {
+  "Fon_Pressure_Manual": false,
+  "Fon_Dry_Run_Min_Rise": 100
+ }
+}

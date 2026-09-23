@@ -1,0 +1,9 @@
+{
+ "v": 2,
+ "type": "command_result",
+ "ts": 1790155992000,
+ "serial": "00464E5400000003",
+ "in_reply_to": "s-41",
+ "status": "applied",
+ "command": "set_state"
+}
