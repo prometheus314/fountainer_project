@@ -23,6 +23,7 @@ fountainer_project/
                             build_docker.sh, run_docker.sh       (C++ auf dem Client-Framework, lokaler WSS-Server)
     canopen_cpp/            canopen_sdo.cpp                      (C++ CANopen-Master mit rohem SocketCAN)
   doku/                     CAN_Signale.md + img/: Oszilloskop-Aufnahmen der CAN-Frames, bitgenau dekodiert
+  resources/                Fotos und Renderings der Hardware (Abbildungen dieser README)
   stresstest/
     PLAN.md                 Testplan
     run_stress.sh           Orchestrierung aller Phasen
@@ -37,6 +38,47 @@ auf 192.168.1.12 (`fountain_server`, Docker); CAN-Master Raspberry Pi 3B
 `raspberrypi3` (192.168.1.81, MCP2515-HAT, `can0` 250 kbit/s). Die
 Produktionspumpe `esp32-a1b2c3d4e5f6` (192.168.1.51) wird von keinem
 Werkzeug dieses Projekts angesprochen.
+
+---
+
+## Vom Entwurf zum Prototyp
+
+Das Geraet unter Test ist die Steuerplatine **Fountainer 24V** (v1.0 Rev 1,
+`../fountainer_hw_24v`): eine sechslagige Leiterplatte um ein
+ESP32-S3-WROOM-1U, die vollstaendig mit 24 V DC (SELV) arbeitet und die Pumpe
+ueber ein externes SSR schaltet. Entworfen in KiCad, extern gefertigt und im
+eigenen Haus per Reflow-Loetung bestueckt.
+
+![KiCad-Layout](resources/planing0.png)
+
+*Abbildung 1: KiCad-Layout der sechslagigen Platine. Umriss, Befestigungslaschen
+und Ausschnitte folgen dem Hutschienengehaeuse Phoenix Contact BC 71,6; 24
+vergoldete Testpunkte und ein unbestuecktes JTAG-Padfeld sind fuer einen
+Nadelbett-Adapter vorgesehen.*
+
+![KiCad-3D-Ansicht](resources/planing1.png)
+
+*Abbildung 2: 3D-Ansicht desselben Entwurfs: ESP32-S3-Modul (U1) mit
+u.FL-Antennenbuchse, 24-V- und SSR-Klemmen, 0-5-V-Drucksensoreingang,
+CAN-Klemme mit 120-R-Terminierungsschalter, USB-C fuer Programmierung und
+Diagnose.*
+
+![Leerplatinen](resources/boards_ordered.jpg)
+
+*Abbildung 3: Die Leerplatinen wie vom Leiterplattenhersteller geliefert,
+Vorder- und Rueckseite.*
+
+![Vor dem Reflow](resources/before_reflow.jpg)
+
+*Abbildung 4: Rueckseite mit Lotpaste und aufgesetzten Bauteilen auf dem
+Tablett des eigenen Reflow-Ofens, vor dem Loeten ueber das definierte
+Temperaturprofil.*
+
+![Nach dem Reflow](resources/after_reflow.jpg)
+
+*Abbildung 5: Vorderseite nach der Reflow-Loetung: ESP32-S3-Modul,
+Spannungswandler, CAN-Sektion und Klemmen. Diese Platine wurde zum Prototyp
+FNT-000003, der in allen folgenden Messungen verwendet wird.*
 
 ---
 
@@ -385,6 +427,14 @@ auf dem Bus aussehen (Heartbeat, TPDO1/3, SDO-Request/-Response bitgenau
 dekodiert, Pegel CAN_H/CAN_L, 4-µs-Bits): [`doku/CAN_Signale.md`](doku/CAN_Signale.md)
 mit Oszilloskop-Aufnahmen vom 2026-09-23.
 
+![SDO-Anfrage auf dem Bus](resources/osci_messure.png)
+
+*Abbildung 6: Oszilloskop-Aufnahme einer SDO-Upload-Anfrage des Masters an
+Node 3 (Objekt 0x200B): Pegel CAN_H/CAN_L gegen GND, Differenzsignal und
+bitgenaue Dekodierung des Frames bei 4 µs Bitzeit (250 kbit/s). Tektronix
+MSO2002B, Prototyp mit TJA1051-Transceiver, Raspberry Pi mit MCP2515/MCP2562
+als Master.*
+
 ---
 
 ## 5. Stresstest: alle Wege gleichzeitig, Ausgang bleibt steuerbar
@@ -430,6 +480,13 @@ auf 4.40.1 nach dem Fix), Details und Rohdaten in
 - `Fon_Pressure_Manual`/`Fon_Pressure_Value` sind volatil: nach Reboot laeuft wieder der echte Sensor; ohne Sensor (Prototyp am Pruefstand) latcht Fehler 1 und `Fon_Fault_Ack` wirkt nur bei gesundem (oder simuliertem) Sensor.
 - Min-On/Min-Off-Zeit (Default 30 s) gilt auf allen Wegen: ein `set_state Off` innerhalb der Min-On-Zeit wird angenommen und als Deadline vorgemerkt (Relais faellt nach Ablauf ab); ein `On` innerhalb der Min-Off-Zeit, im Fehlerzustand oder ueber `Fon_Max_Pressure` wird mit `not_permitted` abgelehnt.
 - Der CIFS-Share verliert Exec-Bits: Skripte mit `bash script.sh` starten; C++-Builds im Docker-Volume.
+
+![Testlauf](resources/09_Testrun.jpg)
+
+*Abbildung 7: Testlauf am Labortisch: der Prototyp wird mit 24 V versorgt, der
+SSR-Ausgang treibt eine Test-LED, die CAN-Klemme ist mit dem Raspberry-Pi-Master
+verbunden, Oszilloskop-Tastkoepfe liegen an CAN_H/CAN_L, USB-C dient zum
+Flashen und als serielle Konsole.*
 
 ## License
 
