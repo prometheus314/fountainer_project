@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Startet ein gebautes Programm im Client-Image mit Testbed-PKI und HMAC-Keys.
+# Runs a built program in the client image with testbed PKI and HMAC keys.
 #   bash run_docker.sh local_access /proj/samples/cpp_local/client.fnt-000003.json [on|off]
 #   bash run_docker.sh stress_local /proj/samples/cpp_local/client.fnt-000003.json 60 --jsonl /proj/stresstest/results/cpp.jsonl
 set -euo pipefail

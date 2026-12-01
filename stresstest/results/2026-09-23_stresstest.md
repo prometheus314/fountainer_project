@@ -1,35 +1,35 @@
-# Stresstest 2026-09-23 — Ergebnisse
+# Stress test 2026-09-23 — results
 
-Geraet FNT-000003 (`esp32-94a990ddc1a8`, HW2.0), Cloud-Server 192.168.1.12,
-CAN-Master Raspberry Pi 192.168.1.81. Plan: [`../PLAN.md`](../PLAN.md).
-Rohdaten und automatische Auswertung (`analysis.md`) je Lauf in den
-Unterordnern.
+Device FNT-000003 (`esp32-94a990ddc1a8`, HW2.0), cloud server 192.168.1.12,
+CAN master Raspberry Pi 192.168.1.81. Plan: [`../PLAN.md`](../PLAN.md).
+Raw data and automatic analysis (`analysis.md`) per run in the
+subdirectories.
 
-| Lauf | Firmware | Umfang | Ordner |
+| Run | Firmware | Scope | Directory |
 |---|---|---|---|
-| 1 (Smoke) | 4.40.0 | `--quick`: P1-P3 je 15 s, P4 60 s (3 Toggles), P5 3x | `2026-09-23_1025/` |
-| 2 (Voll) | 4.40.0 | P1-P3 je 60 s, P4 270 s (6 Toggles), P5 20x + 60 s | `2026-09-23_1035/` |
-| 3 (Voll, nach Fix) | **4.40.1** | wie Lauf 2 | `2026-09-23_1050/` |
+| 1 (smoke) | 4.40.0 | `--quick`: P1-P3 15 s each, P4 60 s (3 toggles), P5 3x | `2026-09-23_1025/` |
+| 2 (full) | 4.40.0 | P1-P3 60 s each, P4 270 s (6 toggles), P5 20x + 60 s | `2026-09-23_1035/` |
+| 3 (full, after fix) | **4.40.1** | as run 2 | `2026-09-23_1050/` |
 
-## 1. Durchsatz und Latenz je Zugriffsweg (Lauf 2, Firmware 4.40.0)
+## 1. Throughput and latency per access path (run 2, firmware 4.40.0)
 
-| Phase | Web (Server-REST -> WSS) | C++ lokal (WSS 4443) | CAN (SDO) |
+| Phase | Web (server REST -> WSS) | C++ local (WSS 4443) | CAN (SDO) |
 |---|---|---|---|
-| Einzellast 60 s | 323 Reads, 15 Writes, 57 devices; Read avg 30 / p95 66 / max 112 ms; **0 Fehler** | 200 Reads (3,3/s), 11 Writes; Read avg 21 / p95 26 / max 258 ms; Write avg 88 ms; 0 Fehler | 50 191 Reads (**836/s**), 11 Writes; Read avg 1,18 / p95 1,23 / max 10,7 ms; Write avg 26,8 ms; 0 Fehler |
-| Volllast 270 s (alle drei parallel) | 1402 Reads, 63 Writes, 252 devices, 2 Toggles; Read avg 41 / p95 73 / max 1318 ms; 0 Fehler | 880 Reads, 52 Writes, 2 Toggles; Read avg 33 / p95 49 / max 1466 ms; Write avg 102 ms; 0 Fehler, 0 Disconnects | 207 369 Reads (**768/s**), 53 Writes, 2 Toggles; Read avg 1,28 / p95 1,59 / max 35 ms; 0 Fehler; 273 TPDO1 |
-| Churn (20x C++ connect/read/disconnect unter Web+CAN-Last) | 321 Reads, 0 Fehler | **19/20 ok**, Zyklus avg 3,5 s (mTLS-Handshake auf dem ESP32); 1x `tls_handshake_failed` (Socket-Timeout 10 s), naechster Versuch ok | 46 556 Reads (776/s), 0 Fehler |
+| Single load 60 s | 323 reads, 15 writes, 57 devices; read avg 30 / p95 66 / max 112 ms; **0 errors** | 200 reads (3,3/s), 11 writes; read avg 21 / p95 26 / max 258 ms; write avg 88 ms; 0 errors | 50 191 reads (**836/s**), 11 writes; read avg 1,18 / p95 1,23 / max 10,7 ms; write avg 26,8 ms; 0 errors |
+| Full load 270 s (all three in parallel) | 1402 reads, 63 writes, 252 devices, 2 toggles; read avg 41 / p95 73 / max 1318 ms; 0 errors | 880 reads, 52 writes, 2 toggles; read avg 33 / p95 49 / max 1466 ms; write avg 102 ms; 0 errors, 0 disconnects | 207 369 reads (**768/s**), 53 writes, 2 toggles; read avg 1,28 / p95 1,59 / max 35 ms; 0 errors; 273 TPDO1 |
+| Churn (20x C++ connect/read/disconnect under web+CAN load) | 321 reads, 0 errors | **19/20 ok**, cycle avg 3,5 s (mTLS handshake on the ESP32); 1x `tls_handshake_failed` (socket timeout 10 s), next attempt ok | 46 556 reads (776/s), 0 errors |
 
-Unter Volllast kostet der CAN-Pfad ca. 8 % Durchsatz (836 -> 768 Reads/s),
-die WSS-Pfade werden im Mittel ~10 ms langsamer; Ausreisser bis 1,5 s
-stammen vom WLAN (Link-Score des Prototyps 0-13).
+Under full load the CAN path loses approx. 8 % throughput (836 -> 768 reads/s),
+the WSS paths become ~10 ms slower on average; outliers of up to 1,5 s
+come from the WLAN (link score of the prototype 0-13).
 
-## 2. Ausgang (Relais) unter Volllast
+## 2. Output (relay) under full load
 
-Schaltfolge alle 45 s, jeweils von einem anderen Weg ausgeloest; Sichtbarkeit
-des neuen `Fon_Relay_Output`-Werts auf den anderen Wegen (Web-Beobachter
-1 Read/s, C++ 3 Reads/s, CAN TPDO1 ereignisgesteuert + SDO):
+Switching sequence every 45 s, each triggered by a different path; visibility
+of the new `Fon_Relay_Output` value on the other paths (web observer
+1 read/s, C++ 3 reads/s, CAN TPDO1 event-driven + SDO):
 
-| Ausgeloest von | Aktion | Web sieht nach | C++ sieht nach | CAN sieht nach |
+| Triggered by | Action | Web sees after | C++ sees after | CAN sees after |
 |---|---|---|---|---|
 | Web `set_state On` | On | 0,9 s | 0,2 s | 0,0 s |
 | C++ `set_state(Off)` | Off | 0,8 s | 0,2 s | 0,0 s |
@@ -38,107 +38,106 @@ des neuen `Fon_Relay_Output`-Werts auf den anderen Wegen (Web-Beobachter
 | C++ `set_state(On)` | On | 1,0 s | 0,2 s | 0,0 s |
 | CAN `Fon_Pump_Command=2` | Off | 1,7 s | 1,6 s | 0,2 s |
 
-Alle 6 Schaltvorgaenge wurden angenommen (`applied`) und auf allen drei
-Wegen innerhalb von 1,7 s sichtbar (Kriterium: 10 s). Die CAN-Zeitstempel
-wurden ueber die Relais-Flanken nachkalibriert, weil die VM-Uhr gegen den Pi
-mit ~1,2 s/min driftet (per SSH gemessener Offset allein reicht nicht).
+All 6 switching operations were accepted (`applied`) and became visible on
+all three paths within 1,7 s (criterion: 10 s). The CAN timestamps were
+recalibrated via the relay edges because the VM clock drifts against the Pi
+by ~1,2 s/min (the offset measured via SSH alone is not sufficient).
 
-Geraet: `System_Uptime` monoton (kein Reboot), `System_Min_Memory_Free`
-konstant 31 120 B, `System_Largest_Free_Block` 31 744 B (keine
-Fragmentierung), `Can_Bus_Errors` 0, `Can_Bus_Off_Count` 0.
+Device: `System_Uptime` monotonic (no reboot), `System_Min_Memory_Free`
+constant 31 120 B, `System_Largest_Free_Block` 31 744 B (no
+fragmentation), `Can_Bus_Errors` 0, `Can_Bus_Off_Count` 0.
 
-## 3. Befunde
+## 3. Findings
 
-### B1 — Firmware: `set_state On` latcht sofort Fehler 3 (Max-Runtime) — BEHOBEN
+### B1 — Firmware: `set_state On` immediately latches fault 3 (max runtime) — FIXED
 
-Im Smoke-Lauf (Lauf 1) fuehrte das Web-`set_state On` bei Zustand Off
-direkt zu `Fon_Current_State=5`, `Fon_Fault_Code=3`, EMCY 0xFF03, ohne
-dass das Relais je einschaltete (Geraetelog: `pump state 1 -> 7`,
-`pump fault [3]` im selben Zyklus). Der Befehl selbst meldete `applied`.
-Ueber CAN (`Fon_Pump_Command`) trat das nie auf.
+In the smoke run (run 1) the web `set_state On` in state Off led
+directly to `Fon_Current_State=5`, `Fon_Fault_Code=3`, EMCY 0xFF03, without
+the relay ever switching on (device log: `pump state 1 -> 7`,
+`pump fault [3]` in the same cycle). The command itself reported `applied`.
+Via CAN (`Fon_Pump_Command`) this never occurred.
 
-Ursache (`src/device/pump_task.c` / `pump_manager.c`): der Pumpenzyklus
-zieht `ullNow` am Zyklusanfang, nimmt die Sperre aber erst nach ADC-Messung
-und Filtern. Ein Remote-Request (`pump_request_on` aus dem Cloud-/Lokal-
-Kommando-Kontext) in diesem Fenster stempelt `pump_start_ms` mit einem
-**juengeren** `now_ms()`. `pm_update` rechnet dann `ullNow - pump_start_ms`
-vorzeichenlos -> ~2^64 ms >= `max_on_ms` -> `PM_FAULT_MAX_RUNTIME`. Der
-CAN-Pfad (`poll_command_dps`) laeuft im Zyklus mit demselben `ullNow` und
-ist deshalb nicht betroffen. Trefferwahrscheinlichkeit = Anteil des
-Fensters am Zyklus (im Volllauf 2 traf es bei 3 Web-/C++-Einschaltungen
-nicht, im Smoke-Lauf beim ersten Versuch).
+Cause (`src/device/pump_task.c` / `pump_manager.c`): the pump cycle
+takes `ullNow` at the start of the cycle but acquires the lock only after
+ADC measurement and filtering. A remote request (`pump_request_on` from the
+cloud/local command context) in this window stamps `pump_start_ms` with a
+**more recent** `now_ms()`. `pm_update` then computes `ullNow - pump_start_ms`
+unsigned -> ~2^64 ms >= `max_on_ms` -> `PM_FAULT_MAX_RUNTIME`. The
+CAN path (`poll_command_dps`) runs within the cycle with the same `ullNow`
+and is therefore not affected. Hit probability = share of the window in the
+cycle (in full run 2 it did not hit in 3 web/C++ switch-ons, in the smoke
+run it hit on the first attempt).
 
-Fix (Firmware 4.40.1, nicht committet): `run_ms()`-Helfer in
-`pump_manager.c` (Laufzeit ohne Unterlauf, an allen drei Stellen) und
-`ullNow = now_ms()` erst unter der Sperre in `pump_task.c`.
-Host-Regressionstest `test_request_newer_than_cycle_time` in
-`test/host/test_pump_manager.c` (alter Code: 3 FAIL, neuer: PASS; `bash
-test/host/run.sh` komplett gruen). Per OTA auf FNT-000003 ausgerollt
-(10:48, Download+Apply 35 s); Verifikation: Lauf 3.
+Fix (firmware 4.40.1, not committed): `run_ms()` helper in
+`pump_manager.c` (runtime without underflow, in all three places) and
+`ullNow = now_ms()` only under the lock in `pump_task.c`.
+Host regression test `test_request_newer_than_cycle_time` in
+`test/host/test_pump_manager.c` (old code: 3 FAIL, new: PASS; `bash
+test/host/run.sh` completely green). Rolled out to FNT-000003 via OTA
+(10:48, download+apply 35 s); verification: run 3.
 
-### B2 — Client-Framework: Datenpunktkatalog veraltet — BEHOBEN
+### B2 — Client framework: datapoint catalog outdated — FIXED
 
 `fountainer_client_framework/include/fountainer/datapoints/generated.hpp`
-kannte 104 Datenpunkte (Firmware 4.40.0: 126; `Fon_Pump_Command`, alle
-`Can_*` fehlten; `generate_datapoints.py --check` schlug an). Neu generiert
-(Schema-Hash `0ed6ba7b…`), nicht committet.
+knew 104 datapoints (firmware 4.40.0: 126; `Fon_Pump_Command`, all
+`Can_*` were missing; `generate_datapoints.py --check` flagged it).
+Regenerated (schema hash `0ed6ba7b…`), not committed.
 
-### B3 — CAN-Sample: U64 ueber `double` dekodiert — BEHOBEN
+### B3 — CAN sample: U64 decoded via `double` — FIXED
 
-`Device_Serial_Number` (0x00464E5400000003) kam als `…0004` an: 64-Bit-
-Werte > 2^53 runden in `double`. Eigener `to_u64`-Pfad in
-`canopen_sdo.cpp`; gegen `fcm read` und den Web-Pfad verifiziert.
+`Device_Serial_Number` (0x00464E5400000003) arrived as `…0004`: 64-bit
+values > 2^53 are rounded in `double`. Dedicated `to_u64` path in
+`canopen_sdo.cpp`; verified against `fcm read` and the web path.
 
-### B4 — Cloud-Pfad: sporadische HTTP 504 (Geraet antwortet nicht in 5 s) — OFFEN (Umgebung)
+### B4 — Cloud path: sporadic HTTP 504 (device does not respond within 5 s) — OPEN (environment)
 
-Im Smoke-Lauf 2 von 85 Web-Operationen (dp_read, dp_write) mit 504 nach
-5 s; in den 60-s-/270-s-Phasen der Vollaeufe 0 Fehler. `Net_Link_Score`
-des Prototyps lag bei 0-13 (WLAN-Alert `link_poor`). Kein Firmware- oder
-Serverfehler erkennbar; Empfehlung: Aufruf wiederholen (Client-Retry) und
-WLAN-Position des Prototyps verbessern.
+In the smoke run 2 of 85 web operations (dp_read, dp_write) ended with 504
+after 5 s; in the 60-s/270-s phases of the full runs 0 errors.
+`Net_Link_Score` of the prototype was 0-13 (WLAN alert `link_poor`). No
+firmware or server fault discernible; recommendation: repeat the call
+(client retry) and improve the WLAN position of the prototype.
 
-### B5 — Lokaler Pfad: mTLS-Handshake-Timeout unter Last (1/20 Churn) — OFFEN (bekannt)
+### B5 — Local path: mTLS handshake timeout under load (1/20 churn) — OPEN (known)
 
-Beim 7. von 20 Verbindungsaufbauten unter gleichzeitiger Web+CAN-Last
-brach der TLS-Handshake nach 10 s ab (`tls/tls_handshake_failed`); der
-naechste Aufbau 4 s spaeter gelang. Passt zum bekannten Verhalten
-"Latecomer-mTLS-Handshake scheitert unter Last" (SESSION.md Firmware);
-Handshake-Dauer auf dem ESP32 ~3-3,8 s. Kein Slot-Leak (alle folgenden
-Verbindungen ok).
+On the 7th of 20 connection setups under simultaneous web+CAN load
+the TLS handshake aborted after 10 s (`tls/tls_handshake_failed`); the
+next setup 4 s later succeeded. Matches the known behaviour
+"latecomer mTLS handshake fails under load" (firmware notes);
+handshake duration on the ESP32 ~3-3,8 s. No slot leak (all subsequent
+connections ok).
 
-### B6 — Beobachtungen ohne Handlungsbedarf
+### B6 — Observations requiring no action
 
-- `Log_Dropped` stieg waehrend der Laeufe (0 -> 662): Ueberschreibungen im
-  RAM-Logring, weil der 60-s-Log-Poller des Servers bei schwachem WLAN nicht
-  nachkam; kein Verlust von Fehlerinformation fuer den Test.
-- `System_Min_Stack_Free` 888 B (unveraendert vor/nach Test).
-- Konstanter Simulationsdruck loest nach `Fon_Dry_Run_Detect_Time` (30 s)
-  korrekt den Trockenlauf-Schutz (Fehler 4) aus — fuer den Test wurde
-  `Fon_Dry_Run_Min_Rise=0` gesetzt und danach auf 100 zurueckgesetzt.
-- Ein `set_state Off` innerhalb `Fon_Min_On_Time` wird als Deadline
-  vorgemerkt (nicht abgelehnt); der Fahrplan mit 45 s Abstand haelt die
-  Mindestzeiten ein.
+- `Log_Dropped` rose during the runs (0 -> 662): overwrites in the
+  RAM log ring because the server's 60-s log poller could not keep up on
+  weak WLAN; no loss of fault information for the test.
+- `System_Min_Stack_Free` 888 B (unchanged before/after the test).
+- Constant simulated pressure correctly triggers the dry-run protection
+  (fault 4) after `Fon_Dry_Run_Detect_Time` (30 s) — for the test
+  `Fon_Dry_Run_Min_Rise=0` was set and afterwards reset to 100.
+- A `set_state Off` within `Fon_Min_On_Time` is noted as a deadline
+  (not rejected); the schedule with 45 s spacing complies with the
+  minimum times.
 
-## 4. Lauf 3 (Firmware 4.40.1)
+## 4. Run 3 (firmware 4.40.1)
 
-Gleicher Ablauf wie Lauf 2, ~2 min nach dem OTA-Reboot gestartet (Uptime 105 s).
+Same procedure as run 2, started ~2 min after the OTA reboot (uptime 105 s).
 
-| Phase | Web | C++ lokal | CAN |
+| Phase | Web | C++ local | CAN |
 |---|---|---|---|
-| Einzellast 60 s | 265 Reads, 12 Writes; **5x HTTP 504** (Burst um 10:51:04, ~70 s nach dem Reboot: WLAN-Link noch im Aufbau, Link-Score 0); Read avg 35 ms | 199 Reads, avg 18 / p95 23 ms, 0 Fehler | 50 295 Reads (838/s), avg 1,18 ms, 0 Fehler |
-| Volllast 270 s | 1410 Reads, 63 Writes, 2 Toggles, **0 Fehler**; avg 38 / p95 70 / max 4442 ms | 873 Reads, 52 Writes, 2 Toggles, 0 Fehler, 0 Disconnects; avg 33 / p95 45 / max 4288 ms | 207 896 Reads (770/s), 53 Writes, 2 Toggles, 0 Fehler, 0 EMCY |
-| Churn 20x | 322 Reads, 0 Fehler | **20/20 ok**, Zyklus 3,05-3,87 s | 46 654 Reads (778/s), 0 Fehler |
+| Single load 60 s | 265 reads, 12 writes; **5x HTTP 504** (burst around 10:51:04, ~70 s after the reboot: WLAN link still coming up, link score 0); read avg 35 ms | 199 reads, avg 18 / p95 23 ms, 0 errors | 50 295 reads (838/s), avg 1,18 ms, 0 errors |
+| Full load 270 s | 1410 reads, 63 writes, 2 toggles, **0 errors**; avg 38 / p95 70 / max 4442 ms | 873 reads, 52 writes, 2 toggles, 0 errors, 0 disconnects; avg 33 / p95 45 / max 4288 ms | 207 896 reads (770/s), 53 writes, 2 toggles, 0 errors, 0 EMCY |
+| Churn 20x | 322 reads, 0 errors | **20/20 ok**, cycle 3,05-3,87 s | 46 654 reads (778/s), 0 errors |
 
-Ausgang: alle 6 Schaltvorgaenge `applied`, Sichtbarkeit Web 0,1-1,1 s,
-C++ 0,1-0,4 s, CAN 0,0-0,3 s — **keine Max-Runtime-Fehlauslösung mehr**,
-kein EMCY, `Fon_Fault_Code` blieb 0 (Lauf 1 auf 4.40.0: Fehler 3 beim
-ersten Web-`On`). Geraet: kein Reboot (Uptime 105 -> 627 s), Min-Free-Heap
-39 104 -> 31 120 B (Tiefstand waehrend der mTLS-Handshakes des Churn-Tests,
-wie in Lauf 2), groesster freier Block einmal transient 29 696 B, danach
-wieder 31 744 B; `Can_Bus_Errors` 0.
+Output: all 6 switching operations `applied`, visibility web 0,1-1,1 s,
+C++ 0,1-0,4 s, CAN 0,0-0,3 s — **no more false max-runtime trips**,
+no EMCY, `Fon_Fault_Code` stayed 0 (run 1 on 4.40.0: fault 3 on the
+first web `On`). Device: no reboot (uptime 105 -> 627 s), min free heap
+39 104 -> 31 120 B (low point during the mTLS handshakes of the churn test,
+as in run 2), largest free block once transiently 29 696 B, then
+31 744 B again; `Can_Bus_Errors` 0.
 
-Gesamtergebnis: **bestanden** auf 4.40.1 (Kriterien aus PLAN.md §4). Offen
-bleiben nur die umgebungsbedingten Web-Timeouts bei schwachem WLAN (B4) und
-der bekannte Handshake-Ausreisser unter Last (B5, in Lauf 3 nicht
-aufgetreten).
+Overall result: **passed** on 4.40.1 (criteria from PLAN.md §4). Only the
+environment-related web timeouts on weak WLAN (B4) and the known handshake
+outlier under load (B5, did not occur in run 3) remain open.
 

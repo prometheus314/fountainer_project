@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Baut local_access + stress_local im Docker-Image des Client-Frameworks
-# (fountainer_client: Boost/OpenSSL/nlohmann vorhanden). Build-Ordner ist das
-# Named Volume fproj_build (CIFS-Share verliert Exec-Bits).
+# Builds local_access + stress_local in the Docker image of the client framework
+# (fountainer_client: Boost/OpenSSL/nlohmann available). The build directory is the
+# named volume fproj_build (CIFS share loses exec bits).
 #   bash build_docker.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

@@ -1,10 +1,10 @@
-# Auswertung results/2026-09-23_1025
+# Analysis results/2026-09-23_1025
 
-Datensaetze: 31300  (Pi-Uhr-Offset 1015108 ms per SSH; Nachkalibrierung ueber 1 Relais-Flanken: Korrektur [11183] ms, Drift +0 ms/min)
+Records: 31300  (Pi clock offset 1015108 ms via SSH; recalibration over 1 relay edges: correction [11183] ms, drift +0 ms/min)
 
-## Operationen je Protokolldatei
+## Operations per log file
 
-| Datei | Pfad | Reads ok | Read-Latenz | Writes ok | Fehler | Fehlerarten |
+| File | Path | Reads ok | Read latency | Writes ok | Errors | Error kinds |
 |---|---|---|---|---|---|---|
 | can_p3.jsonl | can | 5478 | min 1 / avg 1 / p95 1 / max 3 ms | 0 | 0 |  |
 | can_p4.jsonl | can | 19914 | min 1 / avg 1 / p95 2 / max 15 ms | 0 | 0 |  |
@@ -16,7 +16,7 @@ Datensaetze: 31300  (Pi-Uhr-Offset 1015108 ms per SSH; Nachkalibrierung ueber 1 
 | web_p4.jsonl | web | 323 | min 18 / avg 30 / p95 68 / max 113 ms | 15 | 0 |  |
 | web_p5.jsonl | web | 82 | min 19 / avg 31 / p95 68 / max 82 ms | 4 | 0 |  |
 
-## Verbindungs-/Sonderereignisse
+## Connection/special events
 
 - t=1790155583743 cpp_p2.jsonl: conn state=1 cause=
 - t=1790155586558 cpp_p2.jsonl: conn state=5 cause=
@@ -31,23 +31,23 @@ Datensaetze: 31300  (Pi-Uhr-Offset 1015108 ms per SSH; Nachkalibrierung ueber 1 
 - t=1790155696886 cpp_p5.jsonl: churn i=1 ok=True ms=3878 error=
 - t=1790155701213 cpp_p5.jsonl: churn i=2 ok=True ms=3827 error=
 
-## Ausgang (Fon_Relay_Output): Sichtbarkeit je Pfad nach jedem Schaltvorgang
+## Output (Fon_Relay_Output): visibility per path after each switching operation
 
-| t (ms) | ausgeloest von | Aktion | Status | Web sieht nach | C++ sieht nach | CAN sieht nach |
+| t (ms) | triggered by | Action | Status | Web sees after | C++ sees after | CAN sees after |
 |---|---|---|---|---|---|---|
 | 1790155624004 | web | On |  | >60 s | - | >60 s |
 | 1790155633374 | cpp | off | applied | 0.6 s | 0.1 s | 0.0 s |
 | 1790155650003 | can | on | applied | - | - | >60 s |
 
-## Geraet
+## Device
 
-- System_Uptime (web): 1865 s -> 2000 s, KEIN Reboot
-- System_Uptime (cpp): 1891 s -> 1985 s, KEIN Reboot
-- System_Uptime (can): 1905 s -> 2005 s, KEIN Reboot
-- System_Min_Memory_Free: erster Wert 38432, Minimum 31120, letzter 31120 B
-- System_Largest_Free_Block: erster Wert 31744, Minimum 31744, letzter 31744 B
+- System_Uptime (web): 1865 s -> 2000 s, NO reboot
+- System_Uptime (cpp): 1891 s -> 1985 s, NO reboot
+- System_Uptime (can): 1905 s -> 2005 s, NO reboot
+- System_Min_Memory_Free: first value 38432, minimum 31120, last 31120 B
+- System_Largest_Free_Block: first value 31744, minimum 31744, last 31744 B
 
-## Zusammenfassungen der Werkzeuge
+## Tool summaries
 
 - `p1_web.summary.json`: `{"path": "web", "seconds": 15.0, "counts": {"read": 70, "write": 3, "devices": 12, "toggle": 0}, "errors": 2, "error_kinds": ["/api/dp_read: HTTP 504 timeout (no response)", "/api/dp_write: HTTP 504 timeout (no response)"], "latency": {"read": {"min_ms": 18, "avg_ms": 118, "p95_ms": 65, "max_ms": 4386}, "write": {"min_ms": 45, "avg_ms": 51, "p95_ms": 47, "max_ms": 62}, "devices": {"min_ms": 16, "a`
 - `p2_cpp.summary.json`: `{"path":"cpp","seconds":15,"reads":50,"reads_per_s":3.33,"writes":2,"errors":0,"disconnects":0,"reconnects":0,"read_latency":{"min_ms":15.1,"avg_ms":21.2,"p95_ms":25.5,"max_ms":94.8},"write_latency":{"min_ms":82.7,"avg_ms":83.3,"p95_ms":82.7,"max_ms":83.8}}`

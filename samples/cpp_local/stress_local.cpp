@@ -2,16 +2,16 @@
 // Copyright (c) 2026 Melowsyne Unipessoal Lda
 // Author: Sascha G. Eurich <se@melowsyne.com>
 //
-// stress_local — Dauerlast auf dem lokalen WSS-Pfad (fountainer_client_framework)
-// fuer den Stresstest. Liest im Takt knapp unter dem Rate-Limit der Firmware
-// (5 Frames/s), schreibt alle 5 s einen Konfig-Datenpunkt, schaltet den
-// Ausgang nach Fahrplan und protokolliert alles als JSONL (Epoch-ms).
+// stress_local — continuous load on the local WSS path (fountainer_client_framework)
+// for the stress test. Reads at a rate just below the rate limit of the firmware
+// (5 frames/s), writes a config datapoint every 5 s, switches the
+// output according to a schedule and logs everything as JSONL (epoch ms).
 //
-//   ./stress_local <config.json> <sekunden> [--jsonl DATEI] [--toggle T:on,T:off,...]
+//   ./stress_local <config.json> <seconds> [--jsonl FILE] [--toggle T:on,T:off,...]
 //                  [--rate-ms 300] [--churn N]
 //
-// --churn N: statt Dauerlast N-mal connect -> read -> disconnect (Slot-
-// Freigabe und Handshake unter Last), ebenfalls protokolliert.
+// --churn N: instead of continuous load, N times connect -> read -> disconnect (slot
+// release and handshake under load), logged as well.
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -124,7 +124,7 @@ int run_churn(const Config& cfg, int n, Log& log)
                       static_cast<long long>(epoch_ms()), i, err.empty() ? "true" : "false", ms, err.c_str());
         log.line(b);
         std::printf("[churn %2d] %s %.0f ms %s\n", i, err.empty() ? "ok " : "ERR", ms, err.c_str());
-        std::this_thread::sleep_for(500ms);        // Slot-Freigabe der Firmware abwarten
+        std::this_thread::sleep_for(500ms);        // wait for the firmware to release the slot
     }
     std::printf("{\"path\":\"cpp\",\"mode\":\"churn\",\"n\":%d,\"ok\":%d,\"failed\":%d,\"cycle\":%s}\n",
                 n, ok, failed, stats(lat).c_str());
@@ -136,7 +136,7 @@ int run_churn(const Config& cfg, int n, Log& log)
 int main(int argc, char** argv)
 {
     if (argc < 3) {
-        std::cerr << "usage: " << argv[0] << " <config.json> <sekunden> [--jsonl F] [--toggle SPEC] [--rate-ms N] [--churn N]\n";
+        std::cerr << "usage: " << argv[0] << " <config.json> <seconds> [--jsonl F] [--toggle SPEC] [--rate-ms N] [--churn N]\n";
         return 2;
     }
     log::set_level("warn");
@@ -172,8 +172,8 @@ int main(int argc, char** argv)
 
     auto conn = client.connect();
     if (!conn) { std::cerr << "connect: " << conn.error().to_string() << '\n'; return 1; }
-    reconnects = 0;                                  // erster Aufbau zaehlt nicht
-    std::printf("verbunden: %s fw=%s\n", conn->device_id.c_str(), conn->firmware_version.c_str());
+    reconnects = 0;                                  // first connect does not count
+    std::printf("connected: %s fw=%s\n", conn->device_id.c_str(), conn->firmware_version.c_str());
 
     auto toggles = parse_toggles(toggle_spec);
     std::size_t next_toggle = 0;
@@ -185,7 +185,7 @@ int main(int argc, char** argv)
 
     while (elapsed() < seconds) {
         auto tick = Clock::now();
-        // ---- Read (ein dp_read mit 5 Namen) ----
+        // ---- Read (one dp_read with 5 names) ----
         auto t0 = Clock::now();
         auto snap = client.datapoints().read(dp::Fon_Relay_Output, dp::Fon_Current_State, dp::System_Uptime,
                                              dp::System_Min_Memory_Free, dp::System_Largest_Free_Block);
@@ -205,7 +205,7 @@ int main(int argc, char** argv)
         }
         log.line(b);
 
-        // ---- Write alle 5 s (signiert, NVS-Pfad der Firmware) ----
+        // ---- Write every 5 s (signed, NVS path of the firmware) ----
         if (Clock::now() - last_write > 5s) {
             last_write = Clock::now();
             auto w0 = Clock::now();
@@ -220,7 +220,7 @@ int main(int argc, char** argv)
             }
         }
 
-        // ---- Ausgang schalten nach Fahrplan (signiertes command) ----
+        // ---- Switch the output according to schedule (signed command) ----
         if (next_toggle < toggles.size() && elapsed() >= toggles[next_toggle].at_s) {
             const Toggle& tg = toggles[next_toggle++];
             FountainState st = tg.action == "on" ? FountainState::On : tg.action == "off" ? FountainState::Off :

@@ -2,22 +2,22 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Melowsyne Unipessoal Lda
 # Author: Sascha G. Eurich <se@melowsyne.com>
-"""stress_web.py — Last und Ausgangsbeobachtung ueber den Web-Pfad
-(REST-API des Cloud-Servers -> signierte WSS-Session -> Geraet).
+"""stress_web.py — load and output observation via the web path
+(REST API of the cloud server -> signed WSS session -> device).
 
     python3 stress_web.py --seconds 60 --workers 3 --jsonl results/web.jsonl \
         [--toggle 0:On,45:Off,...] [--url http://localhost:8010] [--device ID]
 
-Worker-Mix (jeder Worker laeuft seine Schleife bis zum Ende):
+Worker mix (each worker runs its loop until the end):
   worker 0: dp_read [Fon_Relay_Output, Fon_Current_State, System_Uptime,
-            System_Min_Memory_Free] im 1-s-Takt (Ausgangsbeobachter)
-  worker 1: dp_write Fon_Event_Label alle 5 s + GET /api/devices dazwischen
-  worker 2+: dp_read verschiedener Namen ohne Pause (soviel der Pfad hergibt)
-Toggles (set_state) laufen im Hauptthread nach Fahrplan.
+            System_Min_Memory_Free] at 1-s intervals (output observer)
+  worker 1: dp_write Fon_Event_Label every 5 s + GET /api/devices in between
+  worker 2+: dp_read of various names without pause (as much as the path allows)
+Toggles (set_state) run in the main thread according to the schedule.
 
-Jede Operation wird als JSONL-Zeile protokolliert: t (Epoch ms), path=web,
-op, ms, ok/error, und bei Reads relay/state/uptime. Am Ende steht eine
-Zusammenfassung als JSON auf stdout.
+Each operation is logged as a JSONL line: t (epoch ms), path=web,
+op, ms, ok/error, and for reads relay/state/uptime. At the end a
+summary is written as JSON to stdout.
 """
 import argparse
 import json
@@ -69,7 +69,7 @@ def timed(rec, op, fn, **extra):
         r = fn()
         rec.log(op, (time.perf_counter() - t0) * 1e3, True, **extra, **(r or {}))
         return True
-    except Exception as exc:  # noqa: BLE001 — jeder Fehler ist ein Messwert
+    except Exception as exc:  # noqa: BLE001 — every error is a measurement
         rec.log(op, (time.perf_counter() - t0) * 1e3, False, error=str(exc)[:120], **extra)
         return False
 
@@ -141,11 +141,11 @@ def main():
     ap.add_argument("--seconds", type=float, default=60)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--jsonl", default="")
-    ap.add_argument("--toggle", default="", help="z. B. 0:On,45:Off (set_state nach Fahrplan)")
+    ap.add_argument("--toggle", default="", help="e.g. 0:On,45:Off (set_state according to schedule)")
     args = ap.parse_args()
 
     if args.device == "esp32-a1b2c3d4e5f6":
-        sys.exit("Produktionspumpe ist tabu")
+        sys.exit("Production pump is off limits")
     c = FountainerWebClient(args.url, timeout=20)
     rec = Recorder(args.jsonl)
     stop = threading.Event()
@@ -166,7 +166,7 @@ def main():
         if toggles and time.monotonic() - t_start >= toggles[0][0]:
             _, st = toggles.pop(0)
             ok = timed(rec, "toggle", lambda: _toggle(c, args.device, st), action=st)
-            print(f"[{time.monotonic() - t_start:6.1f}s] toggle {st} -> {'applied' if ok else 'FEHLER'}",
+            print(f"[{time.monotonic() - t_start:6.1f}s] toggle {st} -> {'applied' if ok else 'ERROR'}",
                   flush=True)
         time.sleep(0.2)
     stop.set()

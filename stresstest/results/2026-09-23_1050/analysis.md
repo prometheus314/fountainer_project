@@ -1,10 +1,10 @@
-# Auswertung results/2026-09-23_1050
+# Analysis results/2026-09-23_1050
 
-Datensaetze: 134216  (Pi-Uhr-Offset 1043238 ms per SSH; Nachkalibrierung ueber 4 Relais-Flanken: Korrektur [4255, 5130, 6828, 7706] ms, Drift +1170 ms/min)
+Records: 134216  (Pi clock offset 1043238 ms via SSH; recalibration over 4 relay edges: correction [4255, 5130, 6828, 7706] ms, drift +1170 ms/min)
 
-## Operationen je Protokolldatei
+## Operations per log file
 
-| Datei | Pfad | Reads ok | Read-Latenz | Writes ok | Fehler | Fehlerarten |
+| File | Path | Reads ok | Read latency | Writes ok | Errors | Error kinds |
 |---|---|---|---|---|---|---|
 | can_p3.jsonl | can | 21555 | min 1 / avg 1 / p95 1 / max 4 ms | 0 | 0 |  |
 | can_p4.jsonl | can | 89100 | min 1 / avg 1 / p95 2 / max 20 ms | 0 | 0 |  |
@@ -16,7 +16,7 @@ Datensaetze: 134216  (Pi-Uhr-Offset 1043238 ms per SSH; Nachkalibrierung ueber 4
 | web_p4.jsonl | web | 1410 | min 18 / avg 38 / p95 70 / max 4442 ms | 63 | 0 |  |
 | web_p5.jsonl | web | 322 | min 18 / avg 30 / p95 68 / max 111 ms | 15 | 0 |  |
 
-## Verbindungs-/Sonderereignisse
+## Connection/special events
 
 - t=1790157101108 cpp_p2.jsonl: conn state=1 cause=
 - t=1790157103919 cpp_p2.jsonl: conn state=5 cause=
@@ -47,9 +47,9 @@ Datensaetze: 134216  (Pi-Uhr-Offset 1043238 ms per SSH; Nachkalibrierung ueber 4
 - t=1790157586447 cpp_p5.jsonl: churn i=18 ok=True ms=3051 error=
 - t=1790157590014 cpp_p5.jsonl: churn i=19 ok=True ms=3067 error=
 
-## Ausgang (Fon_Relay_Output): Sichtbarkeit je Pfad nach jedem Schaltvorgang
+## Output (Fon_Relay_Output): visibility per path after each switching operation
 
-| t (ms) | ausgeloest von | Aktion | Status | Web sieht nach | C++ sieht nach | CAN sieht nach |
+| t (ms) | triggered by | Action | Status | Web sees after | C++ sees after | CAN sees after |
 |---|---|---|---|---|---|---|
 | 1790157232415 | web | On | applied | 0.9 s | 0.4 s | 0.0 s |
 | 1790157276687 | cpp | off | applied | 0.9 s | 0.2 s | 0.0 s |
@@ -58,15 +58,15 @@ Datensaetze: 134216  (Pi-Uhr-Offset 1043238 ms per SSH; Nachkalibrierung ueber 4
 | 1790157411864 | cpp | on | applied | 0.1 s | 0.2 s | 0.0 s |
 | 1790157458301 | can | off | applied | 0.9 s | 0.4 s | 0.3 s |
 
-## Geraet
+## Device
 
-- System_Uptime (web): 105 s -> 620 s, KEIN Reboot
-- System_Uptime (cpp): 170 s -> 560 s, KEIN Reboot
-- System_Uptime (can): 230 s -> 627 s, KEIN Reboot
-- System_Min_Memory_Free: erster Wert 39104, Minimum 31120, letzter 31120 B
-- System_Largest_Free_Block: erster Wert 31744, Minimum 29696, letzter 31744 B
+- System_Uptime (web): 105 s -> 620 s, NO reboot
+- System_Uptime (cpp): 170 s -> 560 s, NO reboot
+- System_Uptime (can): 230 s -> 627 s, NO reboot
+- System_Min_Memory_Free: first value 39104, minimum 31120, last 31120 B
+- System_Largest_Free_Block: first value 31744, minimum 29696, last 31744 B
 
-## Zusammenfassungen der Werkzeuge
+## Tool summaries
 
 - `p1_web.summary.json`: `{"path": "web", "seconds": 60.0, "counts": {"read": 265, "write": 12, "devices": 52, "toggle": 0}, "errors": 5, "error_kinds": ["/api/dp_read: HTTP 504 timeout (no response)", "/api/dp_write: HTTP 504 timeout (no response)"], "latency": {"read": {"min_ms": 17, "avg_ms": 35, "p95_ms": 64, "max_ms": 1349}, "write": {"min_ms": 46, "avg_ms": 86, "p95_ms": 89, "max_ms": 421}, "devices": {"min_ms": 18, `
 - `p2_cpp.summary.json`: `{"path":"cpp","seconds":60,"reads":199,"reads_per_s":3.32,"writes":11,"errors":0,"disconnects":0,"reconnects":0,"read_latency":{"min_ms":14.2,"avg_ms":18.4,"p95_ms":22.7,"max_ms":222.5},"write_latency":{"min_ms":82.0,"avg_ms":88.5,"p95_ms":98.5,"max_ms":110.6}}`

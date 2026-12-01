@@ -2,20 +2,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Melowsyne Unipessoal Lda
 # Author: Sascha G. Eurich <se@melowsyne.com>
-"""web_api_client.py — Zugriff auf einen Fountainer ueber die REST-API des
-Cloud-Servers (fountainer_server, Admin-Web auf Port 8010).
+"""web_api_client.py — access to a Fountainer via the REST API of the
+cloud server (fountainer_server, admin web on port 8010).
 
-Der Server haelt die signierte WSS-Session zum Geraet; die REST-API loest
-genau die Protokoll-RPCs aus, die auch die Buttons der Web-UI benutzen:
+The server holds the signed WSS session to the device; the REST API triggers
+exactly the protocol RPCs that the buttons of the web UI use as well:
 
-    GET  /api/devices              Geraeteliste + Schattenzustand (dp, Alerts, Events)
+    GET  /api/devices              device list + shadow state (dp, alerts, events)
     POST /api/dp_read  {device_id, names[]}          -> dp_report
-    POST /api/dp_write {device_id, dp{name: wert}}   -> dp_write_result (signiert)
+    POST /api/dp_write {device_id, dp{name: value}}  -> dp_write_result (signed)
     POST /api/command  {device_id, command, target_state?, duration_steps?}
-                                                     -> command_result (signiert)
+                                                     -> command_result (signed)
 
-Login: Formular-POST /login (admin/admin im Testbed) setzt das Cookie
-"session"; alle /api/-Aufrufe brauchen es (sonst 401).
+Login: form POST /login (admin/admin in the testbed) sets the cookie
+"session"; all /api/ calls need it (otherwise 401).
 
     python3 web_api_client.py --device esp32-94a990ddc1a8 devices
     python3 web_api_client.py --device esp32-94a990ddc1a8 read Fon_Current_State Fon_Relay_Output
@@ -30,7 +30,7 @@ import requests
 
 
 class FountainerWebClient:
-    """Duenner Wrapper um die Server-REST-API (eine Session = ein Login)."""
+    """Thin wrapper around the server REST API (one session = one login)."""
 
     def __init__(self, base_url="http://192.168.1.12:8010", user="admin",
                  password="admin", timeout=30.0):
@@ -40,13 +40,13 @@ class FountainerWebClient:
         r = self.http.post(f"{self.base}/login",
                            data={"username": user, "password": password},
                            allow_redirects=False, timeout=timeout)
-        # Erfolg = Redirect auf "/" mit Session-Cookie; Fehler = Redirect auf /login?error=1
+        # Success = redirect to "/" with session cookie; failure = redirect to /login?error=1
         if r.status_code != 302 or "session" not in self.http.cookies:
-            raise RuntimeError(f"Login fehlgeschlagen ({r.status_code})")
+            raise RuntimeError(f"Login failed ({r.status_code})")
 
-    # ---- Lesen ------------------------------------------------------------
+    # ---- Read -------------------------------------------------------------
     def devices(self):
-        """Alle registrierten Geraete inkl. online-Flag und dp-Schatten."""
+        """All registered devices incl. online flag and dp shadow."""
         r = self.http.get(f"{self.base}/api/devices", timeout=self.timeout)
         r.raise_for_status()
         return r.json()["devices"]
@@ -58,20 +58,20 @@ class FountainerWebClient:
         raise KeyError(device_id)
 
     def dp_read(self, device_id, names):
-        """Frischer dp_read am Geraet (nicht der Schatten). Leere Liste =
-        Voll-Snapshot. Liefert {name: wert}."""
+        """Fresh dp_read on the device (not the shadow). Empty list =
+        full snapshot. Returns {name: value}."""
         return self._post("/api/dp_read", {"device_id": device_id,
                                            "names": list(names)})["dp"]
 
-    # ---- Schreiben / Steuern (server-signiert, scope=control) ------------
+    # ---- Write / control (server-signed, scope=control) ------------------
     def dp_write(self, device_id, **values):
-        """Konfig-Datenpunkte schreiben, atomarer Batch. Ergebnis enthaelt
-        status ("applied"/"rejected"), errors{} und readback{}."""
+        """Write config datapoints, atomic batch. Result contains
+        status ("applied"/"rejected"), errors{} and readback{}."""
         return self._post("/api/dp_write", {"device_id": device_id, "dp": values})
 
     def command(self, device_id, command, target_state=None, duration_steps=None):
-        """set_state On|Off|Auto|Manual, turn_on_duration (30-s-Schritte),
-        restart, reboot. Ergebnis: status applied/rejected (+ error)."""
+        """set_state On|Off|Auto|Manual, turn_on_duration (30 s steps),
+        restart, reboot. Result: status applied/rejected (+ error)."""
         body = {"device_id": device_id, "command": command}
         if target_state is not None:
             body["target_state"] = target_state
@@ -82,11 +82,11 @@ class FountainerWebClient:
     def set_state(self, device_id, state):
         return self.command(device_id, "set_state", target_state=state)
 
-    # ---- intern -----------------------------------------------------------
+    # ---- internal ---------------------------------------------------------
     def _post(self, path, body):
         r = self.http.post(f"{self.base}{path}", json=body, timeout=self.timeout)
-        # 409 = Geraet nicht verbunden, 504 = Geraet hat nicht geantwortet,
-        # 400 = Parameterfehler. Der Body ist immer JSON mit "error".
+        # 409 = device not connected, 504 = device did not respond,
+        # 400 = parameter error. The body is always JSON with "error".
         data = r.json()
         if r.status_code != 200 or not data.get("ok", False):
             raise RuntimeError(f"{path}: HTTP {r.status_code} {data.get('error')}")
@@ -109,9 +109,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("devices")
     p = sub.add_parser("read"); p.add_argument("names", nargs="*")
-    p = sub.add_parser("write"); p.add_argument("assign", nargs="+", metavar="NAME=WERT")
+    p = sub.add_parser("write"); p.add_argument("assign", nargs="+", metavar="NAME=VALUE")
     p = sub.add_parser("command"); p.add_argument("command")
-    p.add_argument("arg", nargs="?", help="target_state bzw. duration_steps")
+    p.add_argument("arg", nargs="?", help="target_state or duration_steps")
     args = ap.parse_args()
 
     c = FountainerWebClient(args.url, args.user, args.password)

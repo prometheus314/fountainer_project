@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Melowsyne Unipessoal Lda
 # Author: Sascha G. Eurich <se@melowsyne.com>
-"""analyze.py — wertet die JSONL-Protokolle eines Stresstest-Laufs aus.
+"""analyze.py — analyzes the JSONL logs of a stress test run.
 
     python3 analyze.py <results-dir>
 
-Erwartet im Ordner: web_*.jsonl, cpp_*.jsonl, can_*.jsonl (beliebig viele),
-optional pi_offset_ms (Datei mit VM-Uhr minus Pi-Uhr in ms, wird auf can_*
-angewendet), *.summary.json (stdout-Zusammenfassungen der Werkzeuge).
-Ausgabe: Markdown auf stdout (Zaehler je Pfad, Ausgangs-Latenzen je
-Schaltvorgang, Uptime-/Heap-Verlauf).
+Expects in the directory: web_*.jsonl, cpp_*.jsonl, can_*.jsonl (any number),
+optionally pi_offset_ms (file with VM clock minus Pi clock in ms, applied to
+can_*), *.summary.json (stdout summaries of the tools).
+Output: Markdown on stdout (counters per path, output latencies per
+switching operation, uptime/heap history).
 """
 import glob
 import json
@@ -53,11 +53,11 @@ def main():
     for p in sorted(glob.glob(os.path.join(d, "*.jsonl"))):
         recs += load(p, offset if os.path.basename(p).startswith("can_") else 0)
     recs.sort(key=lambda r: r["t"])
-    # Pi-Uhr nachkalibrieren: die TPDO1-Flanke (ereignisgesteuert, < 200 ms nach
-    # dem Schalten) muss mit den Web-/C++-Toggles zusammenfallen; der per SSH
-    # gemessene Offset ist nur auf ~1 s genau und die VM-Uhr driftet.
+    # Recalibrate the Pi clock: the TPDO1 edge (event-driven, < 200 ms after
+    # switching) must coincide with the web/C++ toggles; the offset measured
+    # via SSH is only accurate to ~1 s and the VM clock drifts.
     edges = [r for r in recs if r.get("path") == "can" and r.get("op") == "tpdo1"]
-    pairs = []                                  # (t_can, diff) je Flanke
+    pairs = []                                  # (t_can, diff) per edge
     for tg in recs:
         if tg.get("op") != "toggle" or tg.get("path") == "can":
             continue
@@ -66,8 +66,8 @@ def main():
         if cands:
             e = min(cands, key=lambda e: abs(e["t"] - tg["t"]))
             pairs.append((e["t"], tg["t"] - e["t"]))
-    # Offset UND Drift (die VM-Uhr laeuft ~1 s/min gegen den Pi): lineare
-    # Regression ueber alle Flanken, bei nur einer Flanke konstanter Offset.
+    # Offset AND drift (the VM clock runs ~1 s/min against the Pi): linear
+    # regression over all edges, constant offset if there is only one edge.
     a = b = 0.0
     if len(pairs) >= 2:
         xs = [x for x, _ in pairs]; ys = [y for _, y in pairs]
@@ -81,14 +81,14 @@ def main():
         if r.get("path") == "can":
             r["t"] = int(r["t"] + a + b * r["t"])
     recs.sort(key=lambda r: r["t"])
-    print(f"# Auswertung {d}\n")
-    print(f"Datensaetze: {len(recs)}  (Pi-Uhr-Offset {offset} ms per SSH; Nachkalibrierung ueber "
-          f"{len(pairs)} Relais-Flanken: Korrektur {[round(y) for _, y in pairs]} ms, "
-          f"Drift {b * 60000:+.0f} ms/min)\n")
+    print(f"# Analysis {d}\n")
+    print(f"Records: {len(recs)}  (Pi clock offset {offset} ms via SSH; recalibration over "
+          f"{len(pairs)} relay edges: correction {[round(y) for _, y in pairs]} ms, "
+          f"drift {b * 60000:+.0f} ms/min)\n")
 
-    # ---- Zaehler je Datei/Pfad ---------------------------------------------------------------
-    print("## Operationen je Protokolldatei\n")
-    print("| Datei | Pfad | Reads ok | Read-Latenz | Writes ok | Fehler | Fehlerarten |")
+    # ---- Counters per file/path --------------------------------------------------------------
+    print("## Operations per log file\n")
+    print("| File | Path | Reads ok | Read latency | Writes ok | Errors | Error kinds |")
     print("|---|---|---|---|---|---|---|")
     by_file = defaultdict(list)
     for r in recs:
@@ -101,21 +101,21 @@ def main():
         print(f"| {f} | {rs[0].get('path')} | {len(reads)} | {st([r['ms'] for r in reads if 'ms' in r])} | "
               f"{len(writes)} | {len(errs)} | {'; '.join(kinds)[:120]} |")
 
-    # ---- Verbindungsereignisse -----------------------------------------------------------------
+    # ---- Connection events ---------------------------------------------------------------------
     conn = [r for r in recs if r.get("op") in ("conn", "churn", "emcy")]
     if conn:
-        print("\n## Verbindungs-/Sonderereignisse\n")
+        print("\n## Connection/special events\n")
         for r in conn[:60]:
             print(f"- t={r['t']} {r['_file']}: {r['op']} " +
                   " ".join(f"{k}={v}" for k, v in r.items() if k not in ("t", "_file", "op", "path")))
         if len(conn) > 60:
-            print(f"- ... {len(conn) - 60} weitere")
+            print(f"- ... {len(conn) - 60} more")
 
-    # ---- Ausgang: Sichtbarkeits-Latenz je Schaltvorgang -------------------------------------
+    # ---- Output: visibility latency per switching operation ---------------------------------
     toggles = [r for r in recs if r.get("op") == "toggle"]
     if toggles:
-        print("\n## Ausgang (Fon_Relay_Output): Sichtbarkeit je Pfad nach jedem Schaltvorgang\n")
-        print("| t (ms) | ausgeloest von | Aktion | Status | Web sieht nach | C++ sieht nach | CAN sieht nach |")
+        print("\n## Output (Fon_Relay_Output): visibility per path after each switching operation\n")
+        print("| t (ms) | triggered by | Action | Status | Web sees after | C++ sees after | CAN sees after |")
         print("|---|---|---|---|---|---|---|")
         observers = {
             "web": [r for r in recs if r.get("path") == "web" and r.get("op") == "read" and "relay" in r],
@@ -143,9 +143,9 @@ def main():
             print(f"| {tg['t']} | {tg.get('path')} | {tg.get('action')} | {tg.get('status', '')[:40]} | " + " | ".join(cells) + " |")
 
     # ---- Uptime / Heap -----------------------------------------------------------------------------
-    # Uptime je Pfad pruefen (die Pfade lesen unterschiedlich frische Werte:
-    # dp_read refresht System_*, SDO liest den bis zu 5 s alten Speicherwert).
-    print("\n## Geraet\n")
+    # Check uptime per path (the paths read values of different freshness:
+    # dp_read refreshes System_*, SDO reads the stored value, up to 5 s old).
+    print("\n## Device\n")
     for p in ("web", "cpp", "can"):
         ups = [(r["t"], r["uptime"]) for r in recs if r.get("path") == p and r.get("uptime") not in (None, -1)]
         ups += [(r["t"], r["value"]) for r in recs if r.get("path") == p and r.get("op") == "read"
@@ -154,18 +154,18 @@ def main():
         if ups:
             resets = [(a, b) for a, b in zip(ups, ups[1:]) if b[1] < a[1] - 5]
             print(f"- System_Uptime ({p}): {ups[0][1]:.0f} s -> {ups[-1][1]:.0f} s, "
-                  f"{'KEIN Reboot' if not resets else f'{len(resets)} REBOOT(S): {resets[:3]}'}")
+                  f"{'NO reboot' if not resets else f'{len(resets)} REBOOT(S): {resets[:3]}'}")
     mf = [r["min_free"] for r in recs if r.get("min_free") not in (None, -1)]
     lg = [r["largest"] for r in recs if r.get("largest") not in (None, -1)]
     if mf:
-        print(f"- System_Min_Memory_Free: erster Wert {mf[0]:.0f}, Minimum {min(mf):.0f}, letzter {mf[-1]:.0f} B")
+        print(f"- System_Min_Memory_Free: first value {mf[0]:.0f}, minimum {min(mf):.0f}, last {mf[-1]:.0f} B")
     if lg:
-        print(f"- System_Largest_Free_Block: erster Wert {lg[0]:.0f}, Minimum {min(lg):.0f}, letzter {lg[-1]:.0f} B")
+        print(f"- System_Largest_Free_Block: first value {lg[0]:.0f}, minimum {min(lg):.0f}, last {lg[-1]:.0f} B")
 
-    # ---- Werkzeug-Zusammenfassungen ---------------------------------------------------------------
+    # ---- Tool summaries ---------------------------------------------------------------------------
     sums = sorted(glob.glob(os.path.join(d, "*.summary.json")))
     if sums:
-        print("\n## Zusammenfassungen der Werkzeuge\n")
+        print("\n## Tool summaries\n")
         for p in sums:
             txt = open(p).read().strip()
             for line in txt.splitlines():

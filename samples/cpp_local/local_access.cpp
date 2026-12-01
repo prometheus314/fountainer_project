@@ -2,15 +2,15 @@
 // Copyright (c) 2026 Melowsyne Unipessoal Lda
 // Author: Sascha G. Eurich <se@melowsyne.com>
 //
-// local_access — Zugriff auf einen Fountainer ueber die C++-API des
-// fountainer_client_framework: direkt auf den lokalen WSS-Server des
-// Geraets (Port 4443, mTLS, HMAC-signierte Steuerung), ohne Cloud-Server.
+// local_access — access to a Fountainer via the C++ API of the
+// fountainer_client_framework: directly to the local WSS server of the
+// device (port 4443, mTLS, HMAC-signed control), without a cloud server.
 //
 //   ./local_access <config.json> [on|off|auto|manual]
 //
-// Die JSON-Config ist das Format des Frameworks (device/tls/fountain), siehe
-// client.fnt-000003.json daneben. Der optionale Zustand wird als signiertes
-// set_state-Kommando geschickt; ohne Argument wird nur gelesen/geschrieben.
+// The JSON config is the format of the framework (device/tls/fountain), see
+// client.fnt-000003.json next to it. The optional state is sent as a signed
+// set_state command; without an argument only reads/writes are done.
 #include <chrono>
 #include <iostream>
 #include <string>
@@ -27,19 +27,19 @@ using namespace std::chrono_literals;
 
 namespace {
 
-// Beliebigen Datenpunktwert (Variant) ausgeben.
+// Print an arbitrary datapoint value (variant).
 std::string to_text(const DatapointValue& v)
 {
     return std::visit([](const auto& x) -> std::string {
         using T = std::decay_t<decltype(x)>;
         if constexpr (std::is_same_v<T, std::string>) return x;
         else if constexpr (std::is_same_v<T, bool>) return x ? "true" : "false";
-        else return std::to_string(+x);        // +x: uint8_t als Zahl, nicht als Zeichen
+        else return std::to_string(+x);        // +x: uint8_t as a number, not as a character
     }, v);
 }
 
-// Config-Datei -> Client: mTLS gegen die Testbed-CA (Geraete-IP ist DHCP,
-// darum Kettenpruefung ohne Hostname), HMAC-Key aus Datei, erwartete Identitaet.
+// Config file -> client: mTLS against the testbed CA (device IP is DHCP,
+// hence chain verification without hostname), HMAC key from file, expected identity.
 Result<Client> make_client(const Config& cfg)
 {
     auto hmac = HmacCredentials::from_file(cfg.fountain.kid, cfg.fountain.hmac_key_file);
@@ -63,7 +63,7 @@ int main(int argc, char** argv)
         std::cerr << "usage: " << argv[0] << " <config.json> [on|off|auto|manual]\n";
         return 2;
     }
-    log::set_level("warn");                    // Library-Logging leise halten
+    log::set_level("warn");                    // keep library logging quiet
 
     Config cfg;
     try {
@@ -77,19 +77,19 @@ int main(int argc, char** argv)
     if (!built) { std::cerr << built.error().to_string() << '\n'; return 1; }
     Client client = std::move(*built);
 
-    // 1) Verbinden: Erfolg bedeutet Fountain-Session RUNNING (Handshake,
-    //    Session-Proof des Geraets verifiziert, ota_none gesendet).
+    // 1) Connect: success means Fountain session RUNNING (handshake,
+    //    session proof of the device verified, ota_none sent).
     auto conn = client.connect();
     if (!conn) { std::cerr << "connect: " << conn.error().to_string() << '\n'; return 1; }
-    std::cout << "verbunden: " << conn->device_id << " fw=" << conn->firmware_version << '\n';
+    std::cout << "connected: " << conn->device_id << " fw=" << conn->firmware_version << '\n';
 
-    // 2) Typisierter Einzel-Read (Result<float>) ...
+    // 2) Typed single read (Result<float>) ...
     if (auto p = client.datapoints().read(dp::Fon_Current_Pressure))
         std::cout << "Fon_Current_Pressure = " << *p << " bar\n";
     else
         std::cerr << "read: " << p.error().to_string() << '\n';
 
-    // ... und ein Multi-Read als Snapshot (eine dp_read-Nachricht).
+    // ... and a multi-read as a snapshot (one dp_read message).
     auto snap = client.datapoints().read(dp::Fon_Current_State, dp::Fon_Relay_Output,
                                          dp::Fon_Fault_Code, dp::System_Uptime);
     if (snap) {
@@ -97,22 +97,22 @@ int main(int argc, char** argv)
             std::cout << "  " << name << " = " << to_text(value) << '\n';
     }
 
-    // 3) Dynamischer Read ueber den Namen (z. B. aus einer Konfiguration).
+    // 3) Dynamic read by name (e.g. from a configuration).
     if (auto v = client.datapoints().read("Can_State"))
         std::cout << "  Can_State = " << to_text(*v) << '\n';
 
-    // 4) Signierter Write. Ein RO-Datenpunkt waere ein Compile-Fehler; eine
-    //    Ablehnung durch die Firmware ist ein Ergebnis (applied()==false).
+    // 4) Signed write. An RO datapoint would be a compile error; a
+    //    rejection by the firmware is a result (applied()==false).
     auto wr = client.datapoints().write(dp::Fon_Event_Label, std::uint8_t{2});
     if (!wr) {
         std::cerr << "write: " << wr.error().to_string() << '\n';
     } else if (!wr->applied()) {
-        for (const auto& e : wr->errors) std::cerr << "  abgelehnt " << e.datapoint << ": " << e.reason << '\n';
+        for (const auto& e : wr->errors) std::cerr << "  rejected " << e.datapoint << ": " << e.reason << '\n';
     } else {
-        std::cout << "Fon_Event_Label geschrieben, readback ok\n";
+        std::cout << "Fon_Event_Label written, readback ok\n";
     }
 
-    // 5) Pumpe steuern (signiertes command set_state).
+    // 5) Control the pump (signed command set_state).
     if (argc > 2) {
         std::string s = argv[2];
         FountainState st = s == "on" ? FountainState::On : s == "off" ? FountainState::Off :
@@ -123,10 +123,10 @@ int main(int argc, char** argv)
                        << (cr->applied() ? "applied" : "rejected: " + cr->error.value_or("")) << '\n';
     }
 
-    // 6) Beobachten: Subscription auf Aenderungen + Poll-Scheduler (1 s).
+    // 6) Observe: subscription to changes + poll scheduler (1 s).
     auto sub = client.datapoints().subscribe(dp::Fon_Relay_Output,
         [](const DatapointChange<bool>& c) {
-            std::cout << "  Relais -> " << (c.value ? "EIN" : "AUS") << '\n';
+            std::cout << "  Relay -> " << (c.value ? "ON" : "OFF") << '\n';
         });
     client.polling().every(1s, dp::Fon_Relay_Output, dp::Fon_Current_State);
     client.polling().start();

@@ -1,5 +1,5 @@
 {
-  "_comment": "Prototyp FNT-000003 / esp32-94a990ddc1a8 (HW2.0, Serial 00464E5400000003). DHCP-IP pruefen! NIE 192.168.1.51 (Produktionspumpe).",
+  "_comment": "Prototype FNT-000003 / esp32-94a990ddc1a8 (HW2.0, serial 00464E5400000003). Check the DHCP IP! NEVER 192.168.1.51 (production pump).",
   "device": {
     "host": "192.168.1.50",
     "port": 4443,

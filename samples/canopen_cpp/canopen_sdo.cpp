@@ -2,34 +2,34 @@
 // Copyright (c) 2026 Melowsyne Unipessoal Lda
 // Author: Sascha G. Eurich <se@melowsyne.com>
 //
-// canopen_sdo — CANopen-Zugriff auf den Fountainer-Slave (CiA 301) mit rohem
-// SocketCAN, ohne Fremdbibliothek. Zeigt, wie ein Master das Geraet liest,
-// schreibt und steuert:
+// canopen_sdo — CANopen access to the Fountainer slave (CiA 301) using raw
+// SocketCAN, without any third-party library. Shows how a master reads,
+// writes and controls the device:
 //
-//   - Objektverzeichnis vom Geraet selbst lernen (Descriptor-Records
-//     0x3000+i: Name / Typcode / Zugriff) -> kein EDS noetig
-//   - SDO Upload (expedited + segmentiert), SDO Download (expedited)
-//   - NMT-Kommandos, Heartbeat, TPDO1-Dekodierung, EMCY
-//   - bench: Dauerlast fuer den Stresstest (Reads round-robin, Writes,
-//     Ausgang schalten ueber Fon_Pump_Command, JSONL-Protokoll)
+//   - learn the object dictionary from the device itself (descriptor records
+//     0x3000+i: name / type code / access) -> no EDS needed
+//   - SDO upload (expedited + segmented), SDO download (expedited)
+//   - NMT commands, heartbeat, TPDO1 decoding, EMCY
+//   - bench: continuous load for the stress test (round-robin reads, writes,
+//     switching the output via Fon_Pump_Command, JSONL log)
 //
 //   g++ -O2 -std=c++17 -o canopen_sdo canopen_sdo.cpp
-//   ./canopen_sdo [--if can0] [--node 3] [--od od_cache.txt] KOMMANDO ...
+//   ./canopen_sdo [--if can0] [--node 3] [--od od_cache.txt] COMMAND ...
 //
-//   info                         Identitaet 0x1018, Name, SW-Version, Heartbeat
-//   list                         Datenpunkt-Katalog (Index, Typ, Zugriff)
-//   read NAME...                 SDO-Upload, typisiert
-//   write NAME WERT              SDO-Download (Slave validiert: Bereich, NVS)
+//   info                         identity 0x1018, name, SW version, heartbeat
+//   list                         datapoint catalogue (index, type, access)
+//   read NAME...                 SDO upload, typed
+//   write NAME VALUE             SDO download (slave validates: range, NVS)
 //   pump on|off|auto|manual|restart    Fon_Pump_Command = 1..5
 //   nmt start|stop|preop|reset|reset-comm
-//   monitor SEK                  Heartbeat, TPDO1..4 und EMCY mitlesen
-//   bench SEK [--jsonl DATEI] [--toggle T:on,T:off,...]   Stresslast
-//   demo                         konkrete Beispiele: Drucksensor, CPU-Temperatur,
-//                                Systemwerte, Konfig schreiben, TPDO1 mithoeren
+//   monitor SEC                  listen to heartbeat, TPDO1..4 and EMCY
+//   bench SEC [--jsonl FILE] [--toggle T:on,T:off,...]    stress load
+//   demo                         concrete examples: pressure sensor, CPU temperature,
+//                                system values, writing config, listening to TPDO1
 //
-// Objektverzeichnis (Firmware DOKU/CANopen.md): Datenpunkt i = 0x2000+i sub0,
-// Anzahl 0x2FFF, Descriptor 0x3000+i (sub1 Name, sub2 Typcode, sub3 Zugriff).
-// Typcodes (dp_type_t): 0 BOOL 1 U8 2 U16 3 U32 4 U64 5 I8 6 I16 8 F32 9 ENUM 10 STR.
+// Object dictionary (firmware docs/CANopen.md): datapoint i = 0x2000+i sub0,
+// count 0x2FFF, descriptor 0x3000+i (sub1 name, sub2 type code, sub3 access).
+// Type codes (dp_type_t): 0 BOOL 1 U8 2 U16 3 U32 4 U64 5 I8 6 I16 8 F32 9 ENUM 10 STR.
 #include <linux/can.h>
 #include <linux/can/raw.h>
 #include <net/if.h>
@@ -62,7 +62,7 @@ std::int64_t epoch_ms()
                std::chrono::system_clock::now().time_since_epoch()).count();
 }
 
-// ---- Objektverzeichnis --------------------------------------------------------
+// ---- Object dictionary --------------------------------------------------------
 enum TypeCode { T_BOOL = 0, T_U8 = 1, T_U16 = 2, T_U32 = 3, T_U64 = 4, T_I8 = 5,
                 T_I16 = 6, T_F32 = 8, T_ENUM = 9, T_STR = 10 };
 
@@ -91,11 +91,11 @@ std::size_t type_size(int t)
     case T_U16: case T_I16: return 2;
     case T_U32: case T_F32: return 4;
     case T_U64: return 8;
-    default: return 0;           // STR: variabel
+    default: return 0;           // STR: variable
     }
 }
 
-// ---- SDO-Fehler ----------------------------------------------------------------
+// ---- SDO errors ----------------------------------------------------------------
 struct SdoError : std::runtime_error {
     std::uint32_t abort;
     SdoError(std::uint32_t code, const std::string& what)
@@ -120,27 +120,27 @@ const char* abort_text(std::uint32_t code)
     }
 }
 
-// ---- CANopen-Master ueber SocketCAN ------------------------------------------------
+// ---- CANopen master over SocketCAN ------------------------------------------------
 class CanopenMaster {
 public:
-    // Asynchrone Frames (TPDO, Heartbeat, EMCY) werden waehrend des Wartens
-    // auf SDO-Antworten an diesen Handler durchgereicht.
+    // Asynchronous frames (TPDO, heartbeat, EMCY) are passed on to this
+    // handler while waiting for SDO responses.
     std::function<void(const can_frame&)> on_async;
 
     CanopenMaster(const std::string& ifname, int node) : node_(node)
     {
         fd_ = socket(PF_CAN, SOCK_RAW, CAN_RAW);
-        if (fd_ < 0) throw std::runtime_error("socket(PF_CAN) fehlgeschlagen");
+        if (fd_ < 0) throw std::runtime_error("socket(PF_CAN) failed");
         ifreq ifr{};
         std::strncpy(ifr.ifr_name, ifname.c_str(), IFNAMSIZ - 1);
         if (ioctl(fd_, SIOCGIFINDEX, &ifr) < 0)
-            throw std::runtime_error("Interface " + ifname + " nicht gefunden");
+            throw std::runtime_error("Interface " + ifname + " not found");
         sockaddr_can addr{};
         addr.can_family = AF_CAN;
         addr.can_ifindex = ifr.ifr_ifindex;
         if (bind(fd_, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0)
-            throw std::runtime_error("bind(can) fehlgeschlagen");
-        // Nur Frames dieses Knotens: SDO-Antwort, TPDO1-4, Heartbeat, EMCY
+            throw std::runtime_error("bind(can) failed");
+        // Only frames of this node: SDO response, TPDO1-4, heartbeat, EMCY
         std::vector<can_filter> f;
         for (std::uint32_t base : {0x580u, 0x180u, 0x280u, 0x380u, 0x480u, 0x700u, 0x080u})
             f.push_back({base + static_cast<std::uint32_t>(node_), CAN_SFF_MASK});
@@ -151,7 +151,7 @@ public:
 
     int node() const { return node_; }
 
-    // ---- Rohes Senden / Empfangen --------------------------------------------------
+    // ---- Raw send / receive --------------------------------------------------
     void send(std::uint32_t id, const std::uint8_t* data, std::uint8_t len)
     {
         can_frame fr{};
@@ -159,11 +159,11 @@ public:
         fr.can_dlc = len;
         std::memcpy(fr.data, data, len);
         if (::write(fd_, &fr, sizeof(fr)) != static_cast<ssize_t>(sizeof(fr)))
-            throw std::runtime_error("CAN write fehlgeschlagen (Bus offline?)");
+            throw std::runtime_error("CAN write failed (bus offline?)");
         ++tx_frames;
     }
 
-    // Wartet bis timeout_ms auf einen Frame; asynchrone Frames werden dispatcht.
+    // Waits up to timeout_ms for a frame; asynchronous frames are dispatched.
     bool recv(can_frame& fr, int timeout_ms)
     {
         pollfd p{fd_, POLLIN, 0};
@@ -174,7 +174,7 @@ public:
         return true;
     }
 
-    // Verarbeitet alle anliegenden asynchronen Frames (nicht blockierend).
+    // Processes all pending asynchronous frames (non-blocking).
     void pump(int timeout_ms = 0)
     {
         can_frame fr{};
@@ -185,14 +185,14 @@ public:
     }
 
     // ---- SDO (Service Data Objects, CiA 301 §7.2.4) ------------------------------------
-    // CANopen benennt die Richtung aus Sicht des SLAVES: "Upload" = der Slave
-    // laedt Daten zum Master hoch (Master LIEST), "Download" = der Master
-    // schreibt in den Slave. Der Master sendet Requests auf 0x600+Node und
-    // erhaelt Antworten auf 0x580+Node; jeder Zugriff adressiert
-    // Index:Subindex des Objektverzeichnisses. "transmit/receive" ist die
-    // Ebene der CAN-Frames (SocketCAN write/read), fuer PDOs gilt: TPDO =
-    // Transmit-PDO des Slaves (Slave sendet zyklisch/bei Aenderung), RPDO =
-    // Receive-PDO (Slave empfaengt Prozessdaten vom Master).
+    // CANopen names the direction from the SLAVE's point of view: "upload" = the
+    // slave uploads data to the master (master READS), "download" = the master
+    // writes to the slave. The master sends requests on 0x600+node and
+    // receives responses on 0x580+node; every access addresses
+    // index:subindex of the object dictionary. "transmit/receive" is the
+    // CAN frame level (SocketCAN write/read); for PDOs: TPDO =
+    // transmit PDO of the slave (slave sends cyclically/on change), RPDO =
+    // receive PDO (slave receives process data from the master).
     std::vector<std::uint8_t> sdo_upload(std::uint16_t index, std::uint8_t sub)
     {
         std::uint8_t req[8] = {0x40, static_cast<std::uint8_t>(index & 0xFF),
@@ -200,12 +200,12 @@ public:
         send(0x600 + node_, req, 8);
         can_frame fr = wait_sdo(index, sub);
         std::uint8_t cs = fr.data[0];
-        if ((cs & 0xE0) == 0x40) {                     // Antwort auf Upload-Init
+        if ((cs & 0xE0) == 0x40) {                     // response to upload init
             if (cs & 0x02) {                            // expedited
                 std::size_t n = (cs & 0x01) ? 4 - ((cs >> 2) & 0x03) : 4;
                 return {fr.data + 4, fr.data + 4 + n};
             }
-            // segmentiert: Groesse in Bytes 4..7, dann Segmente abholen
+            // segmented: size in bytes 4..7, then fetch the segments
             std::uint32_t total = fr.data[4] | (fr.data[5] << 8) | (fr.data[6] << 16) |
                                   (static_cast<std::uint32_t>(fr.data[7]) << 24);
             std::vector<std::uint8_t> out;
@@ -219,26 +219,26 @@ public:
                     throw SdoError(0x05030000, "SDO toggle bit mismatch");
                 std::size_t n = 7 - ((scs >> 1) & 0x07);
                 out.insert(out.end(), sf.data + 1, sf.data + 1 + n);
-                if (scs & 0x01) break;                  // letztes Segment
+                if (scs & 0x01) break;                  // last segment
                 toggle ^= 0x10;
             }
             if (total && out.size() > total) out.resize(total);
             return out;
         }
-        throw SdoError(0x08000000, "unerwartete SDO-Antwort");
+        throw SdoError(0x08000000, "unexpected SDO response");
     }
 
     void sdo_download(std::uint16_t index, std::uint8_t sub, const std::uint8_t* data,
                       std::size_t n)
     {
-        if (n < 1 || n > 4) throw std::runtime_error("expedited SDO download: 1..4 Bytes");
+        if (n < 1 || n > 4) throw std::runtime_error("expedited SDO download: 1..4 bytes");
         std::uint8_t req[8] = {static_cast<std::uint8_t>(0x23 | ((4 - n) << 2)),
                                static_cast<std::uint8_t>(index & 0xFF),
                                static_cast<std::uint8_t>(index >> 8), sub, 0, 0, 0, 0};
         std::memcpy(req + 4, data, n);
         send(0x600 + node_, req, 8);
         can_frame fr = wait_sdo(index, sub);
-        if (fr.data[0] != 0x60) throw SdoError(0x08000000, "unerwartete SDO-Antwort");
+        if (fr.data[0] != 0x60) throw SdoError(0x08000000, "unexpected SDO response");
     }
 
     // ---- NMT --------------------------------------------------------------------------
@@ -248,9 +248,9 @@ public:
         send(0x000, d, 2);
     }
 
-    // ---- Objektverzeichnis ---------------------------------------------------------------
-    // Lernt den Katalog vom Geraet (0x2FFF + Descriptor-Records) oder laedt ihn
-    // aus der Cache-Datei; Cache wird nach dem Discover geschrieben.
+    // ---- Object dictionary ---------------------------------------------------------------
+    // Learns the catalogue from the device (0x2FFF + descriptor records) or loads it
+    // from the cache file; the cache is written after discovery.
     void load_od(const std::string& cache)
     {
         if (!cache.empty()) {
@@ -283,12 +283,12 @@ public:
     const Entry& entry(const std::string& name) const
     {
         auto it = od_.find(name);
-        if (it == od_.end()) throw std::runtime_error("unbekannter Datenpunkt: " + name);
+        if (it == od_.end()) throw std::runtime_error("unknown datapoint: " + name);
         return it->second;
     }
     const std::map<std::string, Entry>& od() const { return od_; }
 
-    // ---- Typisierter Zugriff ------------------------------------------------------------------
+    // ---- Typed access ------------------------------------------------------------------
     std::string read(const std::string& name)
     {
         const Entry& e = entry(name);
@@ -302,19 +302,19 @@ public:
         return to_number(e.type, raw);
     }
 
-    // Typisierte Leser fuer die haeufigsten Faelle (Typ wird gegen den
-    // Katalog geprueft, damit z. B. ein F32 nicht als U32 gedeutet wird).
+    // Typed readers for the most common cases (the type is checked against the
+    // catalogue so that e.g. an F32 is not interpreted as a U32).
     float read_f32(const std::string& name)
     {
         const Entry& e = entry(name);
-        if (e.type != T_F32) throw std::runtime_error(name + " ist kein F32");
+        if (e.type != T_F32) throw std::runtime_error(name + " is not an F32");
         float f; auto raw = sdo_upload(e.index, 0); std::memcpy(&f, raw.data(), 4); return f;
     }
     std::uint32_t read_u32(const std::string& name)
     {
         const Entry& e = entry(name);
         if (e.type != T_U32 && e.type != T_U16 && e.type != T_U8 && e.type != T_BOOL && e.type != T_ENUM)
-            throw std::runtime_error(name + " ist kein vorzeichenloser Ganzzahltyp");
+            throw std::runtime_error(name + " is not an unsigned integer type");
         return static_cast<std::uint32_t>(to_u64(sdo_upload(e.index, 0), type_size(e.type)));
     }
     std::int32_t read_i32(const std::string& name)
@@ -323,12 +323,12 @@ public:
         auto raw = sdo_upload(e.index, 0);
         if (e.type == T_I8)  return static_cast<std::int8_t>(raw[0]);
         if (e.type == T_I16) return static_cast<std::int16_t>(to_u64(raw, 2));
-        throw std::runtime_error(name + " ist kein vorzeichenbehafteter Typ");
+        throw std::runtime_error(name + " is not a signed type");
     }
     std::string read_str(const std::string& name)
     {
         const Entry& e = entry(name);
-        if (e.type != T_STR) throw std::runtime_error(name + " ist kein String");
+        if (e.type != T_STR) throw std::runtime_error(name + " is not a string");
         auto raw = sdo_upload(e.index, 0); return std::string(raw.begin(), raw.end());
     }
 
@@ -338,7 +338,7 @@ public:
         std::uint8_t buf[8] = {0};
         std::size_t n = type_size(e.type);
         if (e.type == T_STR || n == 0 || n > 4)
-            throw std::runtime_error("write: nur numerische Typen bis 4 Byte (" + name + ")");
+            throw std::runtime_error("write: only numeric types up to 4 bytes (" + name + ")");
         if (e.type == T_F32) {
             float f = std::stof(text);
             std::memcpy(buf, &f, 4);
@@ -349,7 +349,7 @@ public:
         sdo_download(e.index, 0, buf, n);
     }
 
-    // Little-Endian-Rohbytes -> Ganzzahl (U64 NICHT ueber double: > 2^53 rundet)
+    // Little-endian raw bytes -> integer (U64 NOT via double: > 2^53 rounds)
     static std::uint64_t to_u64(const std::vector<std::uint8_t>& d, std::size_t n)
     {
         std::uint64_t v = 0;
@@ -403,10 +403,10 @@ private:
                 std::snprintf(msg, sizeof msg, "SDO abort 0x%08X %s (0x%04X:%u)", code, abort_text(code), ri, fr.data[3]);
                 throw SdoError(code, msg);
             }
-            if (ri != index || fr.data[3] != sub) continue;   // veraltete Antwort
+            if (ri != index || fr.data[3] != sub) continue;   // stale response
             return fr;
         }
-        throw SdoError(0x05040000, "SDO timeout (keine Antwort in 500 ms)");
+        throw SdoError(0x05040000, "SDO timeout (no response within 500 ms)");
     }
 
     can_frame wait_sdo_segment()
@@ -416,7 +416,7 @@ private:
         while (Clock::now() < deadline) {
             if (!recv(fr, 50)) continue;
             if (fr.can_id != static_cast<canid_t>(0x580 + node_)) { dispatch_async(fr); continue; }
-            if (fr.data[0] == 0x80) throw SdoError(0x08000000, "SDO abort im Segment");
+            if (fr.data[0] == 0x80) throw SdoError(0x08000000, "SDO abort in segment");
             return fr;
         }
         throw SdoError(0x05040000, "SDO segment timeout");
@@ -429,7 +429,7 @@ private:
     std::map<std::string, Entry> od_;
 };
 
-// ---- Dekodierung asynchroner Frames ----------------------------------------------------------
+// ---- Decoding of asynchronous frames ----------------------------------------------------------
 struct Tpdo1 { float pressure; std::uint8_t state, relay, fault; };
 
 bool decode_tpdo1(const can_frame& fr, int node, Tpdo1& out)
@@ -460,7 +460,7 @@ void print_async(const can_frame& fr, int node)
     }
 }
 
-// ---- bench: Stresslast + Ausgangs-Beobachtung --------------------------------------------------------
+// ---- bench: stress load + output monitoring --------------------------------------------------------
 struct Toggle { double at_s; std::string action; };
 
 int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
@@ -470,7 +470,7 @@ int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
     if (!jsonl.empty()) log.open(jsonl, std::ios::app);
     auto emit = [&](const std::string& line) { if (log) log << line << '\n'; };
 
-    // TPDO1 mitlesen: jeder Relais-/Zustandswechsel wird protokolliert
+    // Listen to TPDO1: every relay/state change is logged
     unsigned long pdo_frames = 0, emcy = 0;
     int last_relay = -1, last_state = -1;
     m.on_async = [&](const can_frame& fr) {
@@ -492,7 +492,7 @@ int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
             emit(b);
         }
     };
-    m.nmt(0x01);                                     // OPERATIONAL -> TPDOs laufen
+    m.nmt(0x01);                                     // OPERATIONAL -> TPDOs running
 
     const std::vector<std::string> names = {"Fon_Relay_Output", "Fon_Current_State", "System_Uptime",
                                             "Fon_Current_Pressure", "System_Min_Memory_Free",
@@ -525,7 +525,7 @@ int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
                           static_cast<long long>(epoch_ms()), name.c_str(), ex.what());
             emit(b);
         }
-        // alle 5 s ein validierter Write (NVS-Pfad)
+        // a validated write every 5 s (NVS path)
         if (Clock::now() - last_write > std::chrono::seconds(5)) {
             last_write = Clock::now();
             auto w0 = Clock::now();
@@ -541,7 +541,7 @@ int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
                 emit(b);
             }
         }
-        // Ausgang schalten nach Fahrplan
+        // switch the output according to schedule
         if (next_toggle < toggles.size() && elapsed() >= toggles[next_toggle].at_s) {
             const Toggle& tg = toggles[next_toggle++];
             const char* cmd = tg.action == "on" ? "1" : tg.action == "off" ? "2" : tg.action == "auto" ? "3" :
@@ -574,53 +574,53 @@ int run_bench(CanopenMaster& m, double seconds, const std::string& jsonl,
 }
 
 
-// ---- demo: konkrete Lesebeispiele -----------------------------------------------------------
-// Jeder Wert ist ein SDO-Upload (Master liest) des Objekts 0x2000+i, Sub 0;
-// die Typen stammen aus dem Descriptor-Record 0x3000+i des Geraets.
+// ---- demo: concrete read examples -----------------------------------------------------------
+// Every value is an SDO upload (master reads) of object 0x2000+i, sub 0;
+// the types come from the device's descriptor record 0x3000+i.
 int run_demo(CanopenMaster& m)
 {
-    // 1) Drucksensor: Rohwert in bar (F32) + Sensorspannung (U32 mV) + gefilterter Druck
+    // 1) Pressure sensor: raw value in bar (F32) + sensor voltage (U32 mV) + filtered pressure
     float bar  = m.read_f32("Fon_Current_Pressure");
     float filt = m.read_f32("Fon_Pressure_Filtered");
     std::uint32_t mv = m.read_u32("Fon_Sensor_Voltage_mV");
     bool sim = m.read_u32("Fon_Pressure_Manual") != 0;
-    std::printf("Druck            %.2f bar (gefiltert %.2f bar, Sensor %u mV%s)\n", bar, filt, mv,
-                sim ? ", SIMULATION aktiv" : "");
+    std::printf("Pressure         %.2f bar (filtered %.2f bar, sensor %u mV%s)\n", bar, filt, mv,
+                sim ? ", SIMULATION active" : "");
 
-    // 2) CPU-Temperatur des ESP32-S3 (F32 Grad C) und Auslastung (U8 %)
-    std::printf("CPU-Temperatur   %.1f C, Auslastung %u %%\n",
+    // 2) CPU temperature of the ESP32-S3 (F32 deg C) and utilization (U8 %)
+    std::printf("CPU temperature  %.1f C, utilization %u %%\n",
                 m.read_f32("System_Temperature"), m.read_u32("System_Utilization"));
 
-    // 3) Systemwerte: Uptime (U32 s), freier Heap (U32 B), WLAN-RSSI (I8 dBm)
+    // 3) System values: uptime (U32 s), free heap (U32 B), Wi-Fi RSSI (I8 dBm)
     std::uint32_t up = m.read_u32("System_Uptime");
     std::printf("Uptime           %u s (%u h %02u min)\n", up, up / 3600, (up % 3600) / 60);
-    std::printf("Heap frei        %u B (Minimum %u B, groesster Block %u B)\n",
+    std::printf("Free heap        %u B (minimum %u B, largest block %u B)\n",
                 m.read_u32("System_Memory_Free"), m.read_u32("System_Min_Memory_Free"),
                 m.read_u32("System_Largest_Free_Block"));
-    std::printf("WLAN             RSSI %d dBm, Link-Score %u\n",
+    std::printf("Wi-Fi            RSSI %d dBm, link score %u\n",
                 m.read_i32("System_RSSI"), m.read_u32("Net_Link_Score"));
 
-    // 4) Pumpe: Zustand (ENUM: 1 Off 2 On 3 Auto 4 Manual 5 Fehler), Relais, Fehlercode
-    static const char* kState[] = {"Init", "Off", "On", "Auto", "Manual", "Fehler"};
+    // 4) Pump: state (ENUM: 1 Off 2 On 3 Auto 4 Manual 5 Fault), relay, fault code
+    static const char* kState[] = {"Init", "Off", "On", "Auto", "Manual", "Fault"};
     std::uint32_t st = m.read_u32("Fon_Current_State");
-    std::printf("Pumpe            Zustand %u (%s), Relais %s, Fehlercode %u\n", st,
-                st < 6 ? kState[st] : "?", m.read_u32("Fon_Relay_Output") ? "EIN" : "aus",
+    std::printf("Pump             state %u (%s), relay %s, fault code %u\n", st,
+                st < 6 ? kState[st] : "?", m.read_u32("Fon_Relay_Output") ? "ON" : "off",
                 m.read_u32("Fon_Fault_Code"));
 
-    // 5) Identitaet (Strings kommen segmentiert, U64 als 8 Byte)
-    std::printf("Geraet           %s, HW %s, Serial %s\n", m.read_str("Device_SW_Version").c_str(),
+    // 5) Identity (strings arrive segmented, U64 as 8 bytes)
+    std::printf("Device           %s, HW %s, Serial %s\n", m.read_str("Device_SW_Version").c_str(),
                 m.read_str("Device_HW_Version").c_str(), m.read("Device_Serial_Number").c_str());
 
-    // 6) Konfiguration schreiben = SDO-Download; der Slave validiert (Bereich,
-    //    Cross-Field-Regeln) und persistiert in NVS. Hier ein harmloser Punkt:
+    // 6) Writing configuration = SDO download; the slave validates (range,
+    //    cross-field rules) and persists to NVS. Here a harmless datapoint:
     m.write("Fon_Event_Label", "3");
-    std::printf("Fon_Event_Label  geschrieben, Readback %s\n", m.read("Fon_Event_Label").c_str());
+    std::printf("Fon_Event_Label  written, readback %s\n", m.read("Fon_Event_Label").c_str());
     try { m.write("Fon_Max_Pressure", "99"); }
-    catch (const SdoError& e) { std::printf("Fon_Max_Pressure=99 -> abgelehnt: %s\n", e.what()); }
+    catch (const SdoError& e) { std::printf("Fon_Max_Pressure=99 -> rejected: %s\n", e.what()); }
 
-    // 7) Prozessdaten ohne Polling: NMT Operational, dann liefert TPDO1
-    //    (0x180+Node) Druck/Zustand/Relais/Fehler bei Aenderung und mind. 1x/s.
-    std::printf("TPDO1 3 s mithoeren (NMT start):\n");
+    // 7) Process data without polling: NMT Operational, then TPDO1
+    //    (0x180+node) delivers pressure/state/relay/fault on change and at least 1x/s.
+    std::printf("Listening to TPDO1 for 3 s (NMT start):\n");
     m.on_async = [&](const can_frame& fr) {
         Tpdo1 t{};
         if (decode_tpdo1(fr, m.node(), t))
@@ -629,7 +629,7 @@ int run_demo(CanopenMaster& m)
     m.nmt(0x01);
     auto end = Clock::now() + std::chrono::seconds(3);
     while (Clock::now() < end) m.pump(200);
-    m.nmt(0x80);                                     // zurueck nach Pre-Operational
+    m.nmt(0x80);                                     // back to Pre-Operational
     return 0;
 }
 
@@ -660,7 +660,7 @@ int main(int argc, char** argv)
         else if (a == "--od" && i + 1 < argc) od_cache = argv[++i];
         else args.push_back(a);
     }
-    if (args.empty()) { std::cerr << "usage: siehe Kopf der Datei\n"; return 2; }
+    if (args.empty()) { std::cerr << "usage: see file header\n"; return 2; }
 
     try {
         CanopenMaster m(ifname, node);
@@ -697,7 +697,7 @@ int main(int argc, char** argv)
             return 0;
         }
 
-        m.load_od(od_cache);                     // ab hier: Zugriff per Name
+        m.load_od(od_cache);                     // from here on: access by name
 
         if (cmd == "list") {
             std::vector<const Entry*> v;
@@ -721,7 +721,7 @@ int main(int argc, char** argv)
             const char* v = a == "on" ? "1" : a == "off" ? "2" : a == "auto" ? "3" : a == "manual" ? "4" : a == "restart" ? "5" : nullptr;
             if (!v) { std::cerr << "pump on|off|auto|manual|restart\n"; return 2; }
             m.write("Fon_Pump_Command", v);
-            usleep(300 * 1000);                  // pump_task pollt das Kommando
+            usleep(300 * 1000);                  // pump_task polls the command
             std::printf("Fon_Pump_Command=%s -> state=%s relay=%s\n", v,
                         m.read("Fon_Current_State").c_str(), m.read("Fon_Relay_Output").c_str());
             return 0;
@@ -736,10 +736,10 @@ int main(int argc, char** argv)
             }
             return run_bench(m, sec, jsonl, parse_toggles(toggles));
         }
-        std::cerr << "unbekanntes Kommando: " << cmd << '\n';
+        std::cerr << "unknown command: " << cmd << '\n';
         return 2;
     } catch (const std::exception& ex) {
-        std::cerr << "FEHLER: " << ex.what() << '\n';
+        std::cerr << "ERROR: " << ex.what() << '\n';
         return 1;
     }
 }

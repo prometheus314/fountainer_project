@@ -161,25 +161,25 @@ def decode(t, diff, t_sof, thr=0.9):
 def describe(fr):
     idf = fr.get("id"); d = fr.get("data", [])
     if idf is None:
-        return "nicht dekodierbar"
+        return "not decodable"
     node = idf & 0x7F; fc = idf & 0x780
     if fc == 0x700:
         st = {0x00: "Boot-up", 0x04: "Stopped", 0x05: "Operational", 0x7F: "Pre-operational"}.get(d[0] if d else -1, "?")
-        return f"Heartbeat Node {node}: Zustand 0x{d[0]:02X} = {st}"
+        return f"Heartbeat node {node}: state 0x{d[0]:02X} = {st}"
     if fc == 0x180 and len(d) >= 7:
         p = struct.unpack("<f", bytes(d[0:4]))[0]
         st = {1: "Off", 2: "On", 3: "Auto", 5: "Fault"}.get(d[4], str(d[4]))
-        return f"TPDO1 Node {node}: Druck {p:.2f} bar, Zustand {st}, Relais {'ein' if d[5] else 'aus'}, Fehlercode {d[6]}"
+        return f"TPDO1 node {node}: pressure {p:.2f} bar, state {st}, relay {'on' if d[5] else 'off'}, error code {d[6]}"
     if fc == 0x280 and len(d) >= 8:
-        a, b = struct.unpack("<ff", bytes(d[0:8])); return f"TPDO2 Node {node}: gefilterter Druck {a:.2f} bar, Steigung {b:.3f} bar/s"
+        a, b = struct.unpack("<ff", bytes(d[0:8])); return f"TPDO2 node {node}: filtered pressure {a:.2f} bar, slope {b:.3f} bar/s"
     if fc == 0x380 and len(d) >= 8:
-        a, b = struct.unpack("<II", bytes(d[0:8])); return f"TPDO3 Node {node}: Uptime {a} s, Pumpenlaufzeit {b} s"
+        a, b = struct.unpack("<II", bytes(d[0:8])); return f"TPDO3 node {node}: uptime {a} s, pump runtime {b} s"
     if fc == 0x480 and len(d) >= 8:
-        tmp = struct.unpack("<f", bytes(d[0:4]))[0]; return f"TPDO4 Node {node}: Temperatur {tmp:.1f} °C, Link-Score {d[4]}, Demand {d[5]}, Starts/h {d[6]}, Power-Mode {d[7]}"
+        tmp = struct.unpack("<f", bytes(d[0:4]))[0]; return f"TPDO4 node {node}: temperature {tmp:.1f} °C, link score {d[4]}, demand {d[5]}, starts/h {d[6]}, power mode {d[7]}"
     if fc == 0x600 and len(d) >= 4:
         idx = d[1] | (d[2] << 8); cs = d[0]
-        kind = "SDO-Anfrage (Upload/Lesen)" if cs & 0xE0 == 0x40 else ("SDO-Anfrage (Download/Schreiben)" if cs & 0xE0 == 0x20 else f"SDO-Anfrage cs=0x{cs:02X}")
-        return f"{kind} an Node {node}: Objekt 0x{idx:04X} Sub {d[3]}"
+        kind = "SDO request (upload/read)" if cs & 0xE0 == 0x40 else ("SDO request (download/write)" if cs & 0xE0 == 0x20 else f"SDO request cs=0x{cs:02X}")
+        return f"{kind} to node {node}: object 0x{idx:04X} sub {d[3]}"
     if fc == 0x580 and len(d) >= 4:
         idx = d[1] | (d[2] << 8); cs = d[0]
         if cs & 0xE0 == 0x40:
@@ -190,16 +190,16 @@ def describe(fr):
                 extra = f" = {struct.unpack('<f', bytes(val))[0]:.2f} bar (Fon_Current_Pressure)"
             elif idx == 0x200B and nb == 4:
                 extra = f" = {struct.unpack('<I', bytes(val))[0]} s (System_Uptime)"
-            return f"SDO-Antwort von Node {node}: Objekt 0x{idx:04X} Sub {d[3]}, Daten {' '.join(f'{x:02X}' for x in val)}{extra}"
+            return f"SDO response from node {node}: object 0x{idx:04X} sub {d[3]}, data {' '.join(f'{x:02X}' for x in val)}{extra}"
         if cs == 0x60:
-            return f"SDO-Antwort von Node {node}: Schreiben 0x{idx:04X} bestätigt"
+            return f"SDO response from node {node}: write 0x{idx:04X} confirmed"
         if cs == 0x80:
-            return f"SDO-Abort von Node {node}: 0x{idx:04X}"
-        return f"SDO-Antwort von Node {node}: cs 0x{cs:02X}"
+            return f"SDO abort from node {node}: 0x{idx:04X}"
+        return f"SDO response from node {node}: cs 0x{cs:02X}"
     if fc == 0x080 and idf != 0x80:
-        return f"EMCY Node {node}: Fehlercode 0x{(d[1] << 8) | d[0]:04X}, Fehlerregister 0x{d[2]:02X}"
+        return f"EMCY node {node}: error code 0x{(d[1] << 8) | d[0]:04X}, error register 0x{d[2]:02X}"
     if idf == 0:
-        return "NMT-Kommando"
+        return "NMT command"
     return f"COB-ID 0x{idf:03X}"
 
 
@@ -225,19 +225,19 @@ def draw_frame(cap, fr, fname, title, zoom=None):
     ax = axs[0]
     ax.plot(tt, h[m] * 1000, color=C_H, lw=1.1, label="CAN_H (CH2)")
     ax.plot(tt, l[m] * 1000, color=C_L, lw=1.1, label="CAN_L (CH1)")
-    for y, c, txt, va in ((lv["H_dom"], C_H, f"CAN_H dominant {lv['H_dom']} mV", "center"), (lv["H_rec"], C_H, f"CAN_H rezessiv {lv['H_rec']} mV", "bottom"),
-                          (lv["L_rec"], C_L, f"CAN_L rezessiv {lv['L_rec']} mV", "top"), (lv["L_dom"], C_L, f"CAN_L dominant {lv['L_dom']} mV", "center")):
+    for y, c, txt, va in ((lv["H_dom"], C_H, f"CAN_H dominant {lv['H_dom']} mV", "center"), (lv["H_rec"], C_H, f"CAN_H recessive {lv['H_rec']} mV", "bottom"),
+                          (lv["L_rec"], C_L, f"CAN_L recessive {lv['L_rec']} mV", "top"), (lv["L_dom"], C_L, f"CAN_L dominant {lv['L_dom']} mV", "center")):
         ax.axhline(y, color=c, ls=":", lw=0.8, alpha=0.7)
         ax.text(b, y, " " + txt, color=c, va=va, ha="left", fontsize=8)
-    ax.set_ylabel("Spannung gegen GND [mV]"); ax.grid(alpha=0.3); ax.legend(loc="upper left", fontsize=8)
+    ax.set_ylabel("Voltage to GND [mV]"); ax.grid(alpha=0.3); ax.legend(loc="upper left", fontsize=8)
     ax.set_title(title, loc="left", fontweight="bold")
     ax.set_xlim(a, b + 0.32 * (b - a))
     ax = axs[1]
     ax.plot(tt, d[m] * 1000, color=C_D, lw=1.1, label="V_diff = CAN_H − CAN_L")
-    ax.axhline(lv["D_dom"], color=C_D, ls=":", lw=0.8); ax.text(b, lv["D_dom"], f" dominant {lv['D_dom']} mV (logisch 0)", color=C_D, va="center", fontsize=8)
-    ax.axhline(lv["D_rec"], color=C_D, ls=":", lw=0.8); ax.text(b, lv["D_rec"], f" rezessiv {lv['D_rec']} mV (logisch 1)", color=C_D, va="center", fontsize=8)
-    ax.axhline(900, color="gray", ls="--", lw=0.6); ax.text(a, 950, "Schwelle 900 mV", color="gray", fontsize=7)
-    ax.set_ylabel("Differenz [mV]"); ax.grid(alpha=0.3); ax.legend(loc="upper left", fontsize=8)
+    ax.axhline(lv["D_dom"], color=C_D, ls=":", lw=0.8); ax.text(b, lv["D_dom"], f" dominant {lv['D_dom']} mV (logic 0)", color=C_D, va="center", fontsize=8)
+    ax.axhline(lv["D_rec"], color=C_D, ls=":", lw=0.8); ax.text(b, lv["D_rec"], f" recessive {lv['D_rec']} mV (logic 1)", color=C_D, va="center", fontsize=8)
+    ax.axhline(900, color="gray", ls="--", lw=0.6); ax.text(a, 950, "Threshold 900 mV", color="gray", fontsize=7)
+    ax.set_ylabel("Differential [mV]"); ax.grid(alpha=0.3); ax.legend(loc="upper left", fontsize=8)
     # bit ruler
     ax = axs[2]; ax.set_ylim(0, 1); ax.set_yticks([])
     raw = fr["raw_bits"]; stuffed = set(fr.get("stuffed", []))
@@ -272,9 +272,9 @@ def draw_frame(cap, fr, fname, title, zoom=None):
                 elif name == "CRC": val = f" = 0x{fr['crc']:04X} {'✓' if fr['crc_ok'] else '✗'}"
                 elif name == "ACK": val = " ✓" if fr["ack"] else " –"
                 ax.text((x0 + x1) / 2, 0.22, name + val, ha="center", va="center", fontsize=7.5, rotation=0 if (x1 - x0) > 0.04 * (b - a) else 90)
-    ax.text(a, 0.95, f"Bitzeit {bu:.2f} µs = {1000 / bu:.0f} kbit/s   gelb = Stuff-Bit   blau = dominant (0)   grau = rezessiv (1)", fontsize=8, va="top")
-    ax.set_xlabel("Zeit ab SOF [µs]")
-    fig.text(0.01, 0.01, f"Fountainer Rev.1 (FNT-000003, TJA1051T/3) ↔ Raspberry Pi (MCP2515/MCP2562), 250 kbit/s, Tektronix MSO2002B, {len(t)} Samples @ {(t[1]-t[0])*1000:.0f} ns", fontsize=7, color="gray")
+    ax.text(a, 0.95, f"Bit time {bu:.2f} µs = {1000 / bu:.0f} kbit/s   yellow = stuff bit   blue = dominant (0)   grey = recessive (1)", fontsize=8, va="top")
+    ax.set_xlabel("Time from SOF [µs]")
+    fig.text(0.01, 0.01, f"Fountainer Rev.1 (FNT-000003, TJA1051T/3) ↔ Raspberry Pi (MCP2515/MCP2562), 250 kbit/s, Tektronix MSO2002B, {len(t)} samples @ {(t[1]-t[0])*1000:.0f} ns", fontsize=7, color="gray")
     fig.tight_layout(rect=(0, 0.02, 1, 1))
     fig.savefig(os.path.join(OUT, fname), dpi=150); plt.close(fig)
     print("wrote", fname)
@@ -286,11 +286,11 @@ def draw_overview(cap, frames, fname, title):
     fig, axs = plt.subplots(2, 1, figsize=(13, 7.2), sharex=True, gridspec_kw={"height_ratios": [2.6, 1.4]})
     ax = axs[0]
     ax.plot(t, h * 1000, color=C_H, lw=0.7, label="CAN_H"); ax.plot(t, l * 1000, color=C_L, lw=0.7, label="CAN_L")
-    ax.set_ylabel("Spannung [mV]"); ax.grid(alpha=0.3); ax.legend(loc="upper right", fontsize=8)
+    ax.set_ylabel("Voltage [mV]"); ax.grid(alpha=0.3); ax.legend(loc="upper right", fontsize=8)
     ax.set_title(title, loc="left", fontweight="bold")
     ax.set_ylim(lv["L_dom"] - 1300, lv["H_dom"] + 1300)
     ax = axs[1]
-    ax.plot(t, d * 1000, color=C_D, lw=0.7); ax.set_ylabel("V_diff [mV]"); ax.grid(alpha=0.3); ax.set_xlabel("Zeit [µs]")
+    ax.plot(t, d * 1000, color=C_D, lw=0.7); ax.set_ylabel("V_diff [mV]"); ax.grid(alpha=0.3); ax.set_xlabel("Time [µs]")
     prev_end = None
     for i, fr in enumerate(frames):
         dur = fr["nbits_raw"] * fr["bit_us"] if "nbits_raw" in fr else 200
@@ -305,10 +305,10 @@ def draw_overview(cap, frames, fname, title):
         if prev_end is not None:
             gap = x0 - prev_end
             axs[1].annotate("", xy=(x0, lv["D_dom"] * 0.5), xytext=(prev_end, lv["D_dom"] * 0.5), arrowprops=dict(arrowstyle="<->", color="purple", lw=0.9))
-            axs[1].text((x0 + prev_end) / 2, lv["D_dom"] * 0.55, f"Antwortzeit {gap:.0f} µs" if is_req is False else f"{gap:.0f} µs", ha="center", va="bottom", color="purple", fontsize=8)
+            axs[1].text((x0 + prev_end) / 2, lv["D_dom"] * 0.55, f"Response time {gap:.0f} µs" if is_req is False else f"{gap:.0f} µs", ha="center", va="bottom", color="purple", fontsize=8)
         prev_end = x0 + dur
-    fig.text(0.01, 0.025, f"Pegel: CAN_H rezessiv {lv['H_rec']} mV / dominant {lv['H_dom']} mV, CAN_L rezessiv {lv['L_rec']} mV / dominant {lv['L_dom']} mV, V_diff dominant {lv['D_dom']} mV, rezessiv {lv['D_rec']} mV", fontsize=8)
-    fig.text(0.01, 0.005, "Fountainer Rev.1 (TJA1051T/3) ↔ Raspberry Pi (MCP2515/MCP2562), 250 kbit/s, Tektronix MSO2002B; gelb = SDO-Anfrage des Masters, grün = Antwort/Heartbeat/PDO des Slaves", fontsize=7, color="gray")
+    fig.text(0.01, 0.025, f"Levels: CAN_H recessive {lv['H_rec']} mV / dominant {lv['H_dom']} mV, CAN_L recessive {lv['L_rec']} mV / dominant {lv['L_dom']} mV, V_diff dominant {lv['D_dom']} mV, recessive {lv['D_rec']} mV", fontsize=8)
+    fig.text(0.01, 0.005, "Fountainer Rev.1 (TJA1051T/3) ↔ Raspberry Pi (MCP2515/MCP2562), 250 kbit/s, Tektronix MSO2002B; yellow = SDO request from the master, green = response/heartbeat/PDO from the slave", fontsize=7, color="gray")
     fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(os.path.join(OUT, fname), dpi=150); plt.close(fig); print("wrote", fname)
 
 
@@ -326,11 +326,11 @@ for ci, fr in decoded:
         seen.setdefault(fr["id"] & 0x780, (ci, fr))
 if 0x700 in seen:
     ci, fr = seen[0x700]
-    draw_frame(idle[ci], fr, "can_01_heartbeat_frame.png", f"CAN-Frame komplett — {describe(fr)}")
-    draw_frame(idle[ci], fr, "can_02_bit_level_sof_identifier.png", f"Bit-Ebene: SOF + Identifier — {describe(fr)}", zoom=(-1.5 * fr["bit_us"], 20 * fr["bit_us"]))
+    draw_frame(idle[ci], fr, "can_01_heartbeat_frame.png", f"Complete CAN frame — {describe(fr)}")
+    draw_frame(idle[ci], fr, "can_02_bit_level_sof_identifier.png", f"Bit level: SOF + identifier — {describe(fr)}", zoom=(-1.5 * fr["bit_us"], 20 * fr["bit_us"]))
 for fc, name in ((0x180, "can_03_tpdo1_frame.png"), (0x280, "can_03b_tpdo2_frame.png"), (0x380, "can_03c_tpdo3_frame.png"), (0x480, "can_03d_tpdo4_frame.png")):
     if fc in seen:
-        ci, fr = seen[fc]; draw_frame(idle[ci], fr, name, f"Prozessdaten — {describe(fr)}")
+        ci, fr = seen[fc]; draw_frame(idle[ci], fr, name, f"Process data — {describe(fr)}")
 # load captures: overview with SDO pairs
 best = None
 for ci, cap in enumerate(loadc):
@@ -343,9 +343,9 @@ for ci, cap in enumerate(loadc):
         best = (ci, ok)
 if best and best[1]:
     ci, frs = best
-    draw_overview(loadc[ci], frs, "can_04_sdo_request_response.png", "SDO-Verkehr unter Last (fcm bench): Anfragen des Masters und Antworten des Slaves")
+    draw_overview(loadc[ci], frs, "can_04_sdo_request_response.png", "SDO traffic under load (fcm bench): requests from the master and responses from the slave")
     req = [f for f in frs if f["id"] & 0x780 == 0x600]; rsp = [f for f in frs if f["id"] & 0x780 == 0x580]
     if req:
-        draw_frame(loadc[ci], req[0], "can_05_sdo_request_frame.png", f"SDO-Anfrage des Masters — {describe(req[0])}")
+        draw_frame(loadc[ci], req[0], "can_05_sdo_request_frame.png", f"SDO request from the master — {describe(req[0])}")
     if rsp:
-        draw_frame(loadc[ci], rsp[0], "can_06_sdo_response_frame.png", f"SDO-Antwort des Slaves — {describe(rsp[0])}")
+        draw_frame(loadc[ci], rsp[0], "can_06_sdo_response_frame.png", f"SDO response from the slave — {describe(rsp[0])}")
