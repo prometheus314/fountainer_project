@@ -7,9 +7,9 @@ das Geraet, wenn alle Wege gleichzeitig benutzt werden (Stresstest).
 
 | Repo | Inhalt |
 |---|---|
-| `../fountainer_firmware` | ESP32-S3-Firmware (Cloud-Client, lokaler WSS-Server, CANopen-Slave); Doku unter `DOKU/` |
-| `../fountainer_server` | Cloud-Server (Python): WSS-Endpunkt fuer Geraete, Admin-Web-UI + REST-API, OTA, Log-/Historien-Poller |
-| `../fountainer_client_framework` | C++20-Framework fuer den lokalen mTLS-Zugriff (Boost.Beast, OpenSSL, nlohmann-json) |
+| `../fountainer_firmware` | ESP32-S3-Firmware 4.45.2 fuer die 24-V-Platine (HW2.x, einzige unterstuetzte Hardware): Cloud-Client, lokaler WSS-Server, CANopen-Slave, signiertes OTA; Host-Tests, Simulator, On-Target-Selbsttest und Fertigungswerkzeuge; Doku unter `docs/`. Apache-2.0, CI auf GitHub Actions. Branch `main` ohne Scripting, `feature/javascript` mit Duktape-Skripten und lokaler Web-UI |
+| `../fountainer_server` | Cloud-Server (Python >= 3.12, websockets + aiohttp): WSS-Endpunkt fuer Geraete (:8443), Firmware-Server fuer OTA (:8080), Admin-Web-UI + REST-API (:8010), Log-/Historien-Poller, geraetespezifische OTA-Sperre (`ota_hold`), Robustheitstests (`tests/robustness/`); Doku unter `docs/`. Apache-2.0, CI auf GitHub Actions |
+| `../fountainer_client_framework` | C++23-Bibliothek 0.2.0 fuer den lokalen mTLS-Zugriff (Boost.Beast, OpenSSL, nlohmann-json; GCC >= 14) mit `fountainer-cli`, Beispielen, Install-Regeln und CMake-Paket `fountainer`; Doku unter `docs/`. Apache-2.0, CI auf GitHub Actions |
 | `../fountainer_can_master_linux` | CANopen-Master in Python (python-canopen/SocketCAN), CLI `fcm` |
 | **dieses Projekt** | Zugriffsdoku mit Quellcode-Samples (`samples/`), Stresstest-Plan/-Werkzeuge/-Ergebnisse (`stresstest/`) |
 
@@ -39,6 +39,13 @@ auf 192.168.1.12 (`fountain_server`, Docker); CAN-Master Raspberry Pi 3B
 Produktionspumpe `esp32-a1b2c3d4e5f6` (192.168.1.51) wird von keinem
 Werkzeug dieses Projekts angesprochen.
 
+Stand der Repos (2026-12-01): Firmware **4.45.2** mit **124 Datenpunkten**
+(4.40.1: 126; die Klimasensor-Punkte `Ambient_Temperature`/
+`Ambient_Humidity` sind mit dem AM2302-Treiber entfallen), Client-Framework 0.2.0
+mit dazu passendem Katalog. Die Messwerte, Programmausgaben und
+Bus-Mitschnitte in dieser Doku stammen vom 2026-09-23 (Firmware 4.40.0/4.40.1)
+und sind als solche gekennzeichnet.
+
 ---
 
 ## Vom Entwurf zum Prototyp
@@ -49,52 +56,73 @@ ESP32-S3-WROOM-1U, die vollstaendig mit 24 V DC (SELV) arbeitet und die Pumpe
 ueber ein externes SSR schaltet. Entworfen in KiCad, extern gefertigt und im
 eigenen Haus per Reflow-Loetung bestueckt.
 
-![KiCad-Layout](resources/planing0.png)
+Vor der eigenen Platine stand ein modularer Testaufbau aus handelsueblichen
+Baugruppen: ESP32-S3-Modul, ADS1115-Modul als A/D-Wandler, 5-V-
+Hutschienennetzteil und SSR, dazu ein Temperatur-/Feuchtefuehler fuer die
+Elektrobox. Mit ihm liefen die Vorabtests an der 1-kW-Tiefbrunnenpumpe und
+die erste Steuerung in C einschliesslich OTA-Update ueber WLAN; aus den dabei
+gewonnenen Anforderungen entstand die Schaltung der Platine.
 
-*Abbildung 1: KiCad-Layout der sechslagigen Platine. Umriss, Befestigungslaschen
+<p align="center"><img src="resources/testaufbau.jpg" alt="Testaufbau" width="70%"></p>
+
+*Abbildung 1: Modularer Testaufbau vor der Fertigung der Platine, in einem
+3D-gedruckten Gehaeuse mit eigenen Hutschienenhalterungen: ESP32-S3-Modul mit
+Antenne, A/D-Wandler, Hutschienennetzteil, SSR und Reihenklemmen.*
+
+<p align="center"><img src="resources/layout.png" alt="KiCad-Layout" width="70%"></p>
+
+*Abbildung 2: KiCad-Layout der sechslagigen Platine. Umriss, Befestigungslaschen
 und Ausschnitte folgen dem Hutschienengehaeuse Phoenix Contact BC 71,6; 24
 vergoldete Testpunkte und ein unbestuecktes JTAG-Padfeld sind fuer einen
 Nadelbett-Adapter vorgesehen.*
 
-![KiCad-3D-Ansicht](resources/planing1.png)
+<p align="center"><img src="resources/rendering.png" alt="KiCad-3D-Ansicht" width="70%"></p>
 
-*Abbildung 2: 3D-Ansicht desselben Entwurfs: ESP32-S3-Modul (U1) mit
+*Abbildung 3: 3D-Ansicht desselben Entwurfs: ESP32-S3-Modul (U1) mit
 u.FL-Antennenbuchse, 24-V- und SSR-Klemmen, 0-5-V-Drucksensoreingang,
 CAN-Klemme mit 120-R-Terminierungsschalter, USB-C fuer Programmierung und
 Diagnose.*
 
-![Leerplatinen](resources/boards_ordered.jpg)
+<p align="center"><img src="resources/leerplatinen.jpg" alt="Leerplatinen" width="70%"></p>
 
-*Abbildung 3: Die Leerplatinen wie vom Leiterplattenhersteller geliefert,
+*Abbildung 4: Die Leerplatinen wie vom Leiterplattenhersteller geliefert,
 Vorder- und Rueckseite.*
 
-![Vor dem Reflow](resources/before_reflow.jpg)
+<p align="center"><img src="resources/bestueckung.jpg" alt="Vor dem Reflow" width="70%"></p>
 
-*Abbildung 4: Rueckseite mit Lotpaste und aufgesetzten Bauteilen auf dem
+*Abbildung 5: Rueckseite mit Lotpaste und aufgesetzten Bauteilen auf dem
 Tablett des eigenen Reflow-Ofens, vor dem Loeten ueber das definierte
 Temperaturprofil.*
 
-![Nach dem Reflow](resources/after_reflow.jpg)
+<p align="center"><img src="resources/platine.jpg" alt="Nach dem Reflow" width="70%"></p>
 
-*Abbildung 5: Vorderseite nach der Reflow-Loetung: ESP32-S3-Modul,
+*Abbildung 6: Vorderseite nach der Reflow-Loetung: ESP32-S3-Modul,
 Spannungswandler, CAN-Sektion und Klemmen. Diese Platine wurde zum Prototyp
 FNT-000003, der in allen folgenden Messungen verwendet wird.*
+
+<p align="center"><img src="resources/gehaeuse.jpg" alt="Gehaeuse" width="70%"></p>
+
+*Abbildung 7: Die bestueckte Platine im Hutschienengehaeuse Phoenix Contact
+BC 71,6: sie sitzt wie geplant, die Anschluesse (USB-C, Sensor-, CAN- und
+Versorgungsklemmen) liegen in den Gehaeuseoeffnungen; ueber die obere
+Aussparung lassen sich Taster, LEDs und Antenne herausfuehren.*
 
 ---
 
 ## 1. Die drei Zugriffswege im Ueberblick
 
-```
-                 +-----------------------------+
-  Browser/HTTP   |  Cloud-Server 192.168.1.12  |   WSS 8443, mTLS, HMAC-signiert
-  REST :8010 --->|  fountain_server (Python)   |------------------------------+
-                 +-----------------------------+                              |
-                                                                              v
-  C++-App (fountainer_client_framework)   WSS 4443, mTLS, HMAC     +---------------------+
-  ------------------------------------------------------------->   |  Fountainer ESP32   |
-                                                                   |  FNT-000003         |
-  CANopen-Master (Pi, SocketCAN can0)      CiA 301 SDO/PDO/NMT     |  Node 3 @ 250 kbit  |
-  ------------------------------------------------------------->   +---------------------+
+```mermaid
+flowchart LR
+    web["Browser / HTTP-Client"]
+    app["C++-App<br/>fountainer_client_framework"]
+    can["CANopen-Master<br/>Raspberry Pi, SocketCAN can0"]
+    srv["Cloud-Server 192.168.1.12<br/>fountain_server (Python)"]
+    dev["Fountainer ESP32-S3<br/>FNT-000003<br/>Node 3 @ 250 kbit/s"]
+
+    web -- "REST :8010" --> srv
+    srv -- "WSS 8443, mTLS, HMAC-signiert" --> dev
+    app -- "WSS 4443, mTLS, HMAC" --> dev
+    can -- "CiA 301 SDO/PDO/NMT" --> dev
 ```
 
 | | Web (Server-REST) | C++ lokal (Framework) | CANopen |
@@ -102,10 +130,10 @@ FNT-000003, der in allen folgenden Messungen verwendet wird.*
 | Transport | HTTP zum Server, Server haelt WSS zum Geraet | WSS direkt zum Geraet, Port 4443 | CAN-Bus, SocketCAN |
 | Auth | Web-Login (Cookie); Server signiert Steuer-RPCs (HMAC-SHA256, scope `control`) | mTLS-Client-Zertifikat + HMAC-Key des Geraets (kid) | keine (Bus unauthentifiziert; Passwoerter write-only) |
 | Reichweite | ueberall, wo der Server erreichbar ist | gleiches LAN/WLAN wie das Geraet | Bus-Verkabelung (J3 CANH/CANL) |
-| Lesen | `dp_read` (alle 126 Datenpunkte) | `dp_read` typisiert / dynamisch, Polling, Subscriptions | SDO-Upload je Datenpunkt (`0x2000+i`), TPDO1-4 zyklisch/ereignisgesteuert |
+| Lesen | `dp_read` (alle 124 Datenpunkte) | `dp_read` typisiert / dynamisch, Polling, Subscriptions | SDO-Upload je Datenpunkt (`0x2000+i`), TPDO1-4 zyklisch/ereignisgesteuert |
 | Schreiben | `dp_write` (Batch, validiert, NVS) | `dp_write` (Compile-Zeit-Typpruefung) | SDO-Download (gleicher validierter Pfad), RPDO |
 | Pumpe steuern | `command set_state/turn_on_duration/restart/reboot` | `commands().set_state(...)` usw. | `Fon_Pump_Command` = 1 On, 2 Off, 3 Auto, 4 Manual, 5 Restart |
-| Grenzen | Latenz haengt am WLAN-Link des Geraets; ein Timeout = HTTP 504 | 1 Client-Slot, 5 Frames/s (Burst 20), TX-Frame <= 4 KB, Idle 300 s | SDO ~1-2 ms; Writes ~30 ms (NVS); 1 Master pro Bus sinnvoll |
+| Grenzen | Latenz haengt am WLAN-Link des Geraets; ein Timeout = HTTP 504 | 1 Client-Slot, 5 Frames/s (Burst 20, 3 Verstoesse in 10 s = Trennung), Frame <= 2048 B, Idle 300 s | SDO ~1-2 ms; Writes ~30 ms (NVS); 1 Master pro Bus sinnvoll |
 | Gemessen (Stresstest) | ~5-6 Reads/s, avg 30-60 ms | 3,3 Reads/s (Budget 4/s), avg ~20 ms | 850 Reads/s, avg 1,2 ms |
 
 Alle drei Wege enden im Geraet im **selben** validierten Datenpunkt-Pfad
@@ -120,7 +148,11 @@ Zeiten und Fehler-Latch gelten ueberall gleich.
 Der Server (`fountainer_server`) haelt zu jedem Geraet die Fountain-v2.2-
 Session (WSS 8443, mTLS, HMAC). Die Admin-Weboberflaeche auf **Port 8010**
 bietet dieselben Funktionen als REST-API; die Buttons der UI rufen genau
-diese Endpunkte.
+diese Endpunkte. Device-Server, Firmware-Server (OTA-Download, Port 8080) und
+Admin-Web laufen in einem Prozess im Docker-Container `fountain_server`. Die
+Geraete-Registry `devices.json` (Bearer-Token, Auth-Keys, `ota_hold`) liegt
+nicht mehr im Repository; Vorlage ist `devices.example.json`
+(`fountainer_server/docs/INSTALL.md`).
 
 | Endpunkt | Methode | Body / Query | Antwort |
 |---|---|---|---|
@@ -130,6 +162,8 @@ diese Endpunkte.
 | `/api/dp_write` | POST | `{device_id, dp:{name:wert,...}}` | `{ok, result:{status:"applied"/"rejected", errors{}, readback{}}}` |
 | `/api/command` | POST | `{device_id, command, target_state?, duration_steps?}` | `{ok, result:{status:"applied"/"rejected", error?}}` |
 | `/api/history` | GET | `?device_id=&since_i=` | 1-Hz-Druckhistorie |
+| `/api/ota_cancel` | POST | `{device_id, reason?}` | `{ok, result:{status:"sent"}}` (bricht ein laufendes OTA ab) |
+| `/logout` | GET | – | Abmelden |
 | `/health` | GET | – | `{status, devices_online}` (ohne Login) |
 
 Fehlerbilder: **401** ohne Login, **409** Geraet nicht verbunden, **504**
@@ -175,7 +209,8 @@ Was dabei auf der Leitung passiert (Server -> Geraet): `dp_read` unsigniert,
 `dp_write`/`command` als HMAC-signierte Control-Nachricht mit fortlaufender
 `seq` (Anti-Replay); das Geraet antwortet mit `dp_report` /
 `dp_write_result` / `command_result` (`in_reply_to`). Details:
-`fountainer_firmware/DOKU/Protocol_Reference.md`.
+`fountainer_firmware/docs/Protocol_Reference.md` (Geraeteseite) und
+`fountainer_server/docs/PROTOCOL.md` (Serverseite, Admin-Web-API).
 
 ---
 
@@ -185,7 +220,11 @@ Das Geraet betreibt einen lokalen WSS-Server (Port **4443**, Pfad `/ws`,
 Subprotocol `fountain`, **mTLS Pflicht**, 1 Client-Slot). Das C++-Framework
 uebernimmt Transport, Handshake (`hello` -> `hello_ack` -> signierter
 `ota_check`-Proof -> `ota_none`), HMAC-Signierung der Steuer-Nachrichten,
-Rate-Budget (4/s unter den 5/s der Firmware), Keepalive und Reconnect.
+Rate-Budget (4/s, Burst 8, hoechstens 4 offene Requests — unter den 5/s der
+Firmware), Keepalive und Reconnect. Lange `dp_read`-Namenslisten (`read_all()`,
+Poller) teilt es auf mehrere Frames auf, damit das 2048-B-Frame-Limit des
+Geraets eingehalten wird. Jeder Aufruf liefert `Result<T>`; Exceptions wirft
+nur `load_config()`.
 
 Benoetigt werden: Root-CA der Testbed-PKI, ein Client-Zertifikat/-Key
 (`service-laptop-01`), der HMAC-Key des Geraets (`hmac.key`, kid "1") und
@@ -212,6 +251,7 @@ auto built = Client::builder(Endpoint{cfg.device.host, cfg.device.port})
     .with_expected_device(cfg.fountain.device_id)
     .build();                                  // Result<Client>: Konfigfehler kommen hier
 Client client = std::move(*built);
+// Kurzform seit Framework 0.2.0: auto built = make_client(cfg);   (wertet auch tls.use_mtls aus)
 
 auto conn = client.connect();                  // Erfolg == Fountain-Session RUNNING
 std::cout << conn->device_id << " fw=" << conn->firmware_version << '\n';
@@ -242,7 +282,7 @@ bash samples/cpp_local/build_docker.sh
 bash samples/cpp_local/run_docker.sh local_access /proj/samples/cpp_local/client.fnt-000003.json [on|off|auto|manual]
 ```
 
-Ausgabe gegen FNT-000003:
+Ausgabe gegen FNT-000003 (2026-09-23, Firmware 4.40.0):
 
 ```
 verbunden: esp32-94a990ddc1a8 fw=4.40.0
@@ -257,17 +297,30 @@ Fon_Event_Label geschrieben, readback ok
 
 Zu beachten: nur **ein** lokaler Client gleichzeitig (der zweite wird am
 Slot abgewiesen; ein Client mit `auto_reconnect` haelt den Slot dauerhaft);
-das Framework-CLI (`fountainer-cli <config> read|write|command|watch`) und
-das Python-Wartungstool `fountainer_server/local_maintenance_client.py`
-nutzen denselben Slot. Der Datenpunktkatalog `generated.hpp` wird aus
-`dp_list.def` der Firmware generiert und muss zur Firmware passen
-(`python3 tools/generate_datapoints.py --check`).
+das Framework-CLI (`fountainer-cli <config>
+info|read|read-all|write|watch|logs|command|raw|script`) und das
+Python-Wartungstool `fountainer_server/local_maintenance_client.py` nutzen
+denselben Slot. Der Datenpunktkatalog `generated.hpp` wird aus `dp_list.def`
+der Firmware generiert (aktuell 124 Datenpunkte, Firmware-`main`) und muss
+zur Firmware passen:
+
+```bash
+python3 tools/generate_datapoints.py --check \
+        --dp-list ../fountainer_firmware/src/components/datapoints/dp_list.def
+```
+
+Bauen des Frameworks selbst: `bash build.sh` (out-of-tree, inkl. Unit-Tests),
+Hardwaretest nur ausdruecklich mit `bash build.sh --hw <config.json>`;
+Einbindung in eigene Projekte per `find_package(fountainer)` /
+`fountainer::client`. Details: `fountainer_client_framework/README.md` und
+`docs/development.md`.
 
 ---
 
 ## 4. Zugriff per CANopen (C++-Programm mit SocketCAN)
 
-Die Firmware (ab 4.40.0, nur HW2.x mit TJA1051-Transceiver) ist ein CiA-301-
+Die Firmware (ab 4.40.0; HW2.x mit TJA1051-Transceiver, seit 4.45.x die
+einzige unterstuetzte Hardware) ist ein CiA-301-
 Slave: NMT, Heartbeat (`0x700+id`), SDO-Server (`0x600+id` -> `0x580+id`,
 expedited + segmentiert), 4 TPDO / 2 RPDO, EMCY (`0x80+id`). **Jeder
 Datenpunkt i ist Objekt `0x2000+i` (Sub 0)**, die Anzahl steht in `0x2FFF`,
@@ -275,6 +328,16 @@ und `0x3000+i` liefert einen Descriptor-Record (Sub 1 Name, Sub 2 Typcode,
 Sub 3 Zugriff) — ein Master kann sein Objektverzeichnis ohne EDS direkt vom
 Geraet lernen. Defaults: Node-ID 3, 250 kbit/s, Heartbeat 1 s
 (`Can_Node_Id`, `Can_Bitrate`, `Can_Heartbeat_Ms`, `Can_Enabled`).
+Zusaetzlich erzeugt der Firmware-Build `docs/canopen/fountainer.eds` und
+`fountainer_od.json` aus `dp_list.def`.
+
+Der Index eines Datenpunkts haengt an seiner Position in `dp_list.def` und
+damit an der Firmware-Version. Die Indizes in den Mitschnitten unten gelten
+fuer 4.40.1 (126 Datenpunkte); in 4.45.2 (124) liegt z. B.
+`Fon_Current_Pressure` auf `0x2017` statt `0x2019`, `Fon_Sensor_Voltage_mV`
+auf `0x2018`, `Fon_Max_Pressure` auf `0x202F`, `Network_Password` auf `0x204A`.
+Deshalb immer per Name ueber die Discovery zugreifen und nach einem
+Firmware-Update den Katalog-Cache `od_cache.txt` loeschen.
 
 Sample: [`samples/canopen_cpp/canopen_sdo.cpp`](samples/canopen_cpp/canopen_sdo.cpp)
 — ein eigenstaendiges C++17-Programm ohne Fremdbibliothek (roher
@@ -329,7 +392,7 @@ for (int i = 0; i < count; ++i)
 **Konkrete Beispiele** (`./canopen_sdo demo`, Auszug aus `run_demo()`):
 
 ```cpp
-// Drucksensor: F32 in bar (Objekt 0x2019), gefilterter Druck, Sensorspannung U32 mV
+// Drucksensor: F32 in bar (Objekt 0x2019 in 4.40.1, 0x2017 in 4.45.2), gefilterter Druck, Sensorspannung U32 mV
 float bar  = m.read_f32("Fon_Current_Pressure");
 float filt = m.read_f32("Fon_Pressure_Filtered");
 std::uint32_t mv = m.read_u32("Fon_Sensor_Voltage_mV");
@@ -384,7 +447,7 @@ TPDO1 3 s mithoeren (NMT start):
   TPDO1  2.50 bar  state=5 relay=0 fault=1
 ```
 
-Dieselben Zugriffe auf dem Bus (`candump can0`), Node 3:
+Dieselben Zugriffe auf dem Bus (`candump can0`), Node 3, Firmware 4.40.1:
 
 ```
 603  [8]  40 19 20 00 00 00 00 00     SDO-Upload-Request  0x2019:0 (Fon_Current_Pressure)
@@ -421,15 +484,15 @@ Alternative ohne C++: der Python-Master `fountainer_can_master_linux`
 Zwei SDO-Clients gleichzeitig am selben Knoten sind zu vermeiden (die
 Antworten sind nicht unterscheidbar).
 
-Wertebereiche und Semantik aller Datenpunkte: `fountainer_firmware/DOKU/Datapoints.md`;
-CANopen-Details: `fountainer_firmware/DOKU/CANopen.md`. Wie die Frames physisch
+Wertebereiche und Semantik aller Datenpunkte: `fountainer_firmware/docs/Datapoints.md`;
+CANopen-Details: `fountainer_firmware/docs/CANopen.md`. Wie die Frames physisch
 auf dem Bus aussehen (Heartbeat, TPDO1/3, SDO-Request/-Response bitgenau
 dekodiert, Pegel CAN_H/CAN_L, 4-µs-Bits): [`doku/CAN_Signale.md`](doku/CAN_Signale.md)
 mit Oszilloskop-Aufnahmen vom 2026-09-23.
 
-![SDO-Anfrage auf dem Bus](resources/osci_messure.png)
+<p align="center"><img src="resources/oszilloskop.png" alt="SDO-Anfrage auf dem Bus" width="70%"></p>
 
-*Abbildung 6: Oszilloskop-Aufnahme einer SDO-Upload-Anfrage des Masters an
+*Abbildung 8: Oszilloskop-Aufnahme einer SDO-Upload-Anfrage des Masters an
 Node 3 (Objekt 0x200B): Pegel CAN_H/CAN_L gegen GND, Differenzsignal und
 bitgenaue Dekodierung des Frames bei 4 µs Bitzeit (250 kbit/s). Tektronix
 MSO2002B, Prototyp mit TJA1051-Transceiver, Raspberry Pi mit MCP2515/MCP2562
@@ -465,25 +528,14 @@ auf 4.40.1 nach dem Fix), Details und Rohdaten in
 | # | Befund | Status |
 |---|---|---|
 | B1 | Firmware: `set_state On` aus Cloud/lokal latchte sporadisch sofort Fehler 3 (Max-Runtime): Zyklus-Zeitstempel aelter als `pump_start_ms` des Remote-Requests -> vorzeichenloser Unterlauf der Laufzeit. CAN-Pfad nie betroffen. | **behoben** in 4.40.1 (`run_ms()` + Zeitstempel unter der Sperre, Host-Regressionstest), per OTA auf FNT-000003 |
-| B2 | C++-Framework: `generated.hpp` veraltet (104 statt 126 Datenpunkte) | **behoben** (neu generiert) |
+| B2 | C++-Framework: `generated.hpp` veraltet (104 statt 126 Datenpunkte) | **behoben** (neu generiert; inzwischen 124 Datenpunkte passend zu Firmware 4.45.2) |
 | B3 | CAN-Sample: U64 ueber `double` dekodiert (Seriennummer falsch) | **behoben** |
 | B4 | Web-Pfad: sporadische HTTP 504 (Geraet antwortet nicht in 5 s) bei WLAN-Link-Score 0 des Prototyps; 5x in 60 s direkt nach einem Reboot, sonst 0 | offen (Umgebung): Aufruf wiederholen, WLAN-Position verbessern |
 | B5 | Lokaler Pfad: 1/20 mTLS-Handshake-Timeout unter Web+CAN-Last (Lauf 2), naechster Versuch ok; Lauf 3: 20/20 | offen (bekanntes Latecomer-Verhalten), kein Slot-Leak |
 
+<p align="center"><img src="resources/testlauf.jpg" alt="Testlauf" width="70%"></p>
 
----
-
-## 6. Betriebshinweise
-
-- **Produktionspumpe** `esp32-a1b2c3d4e5f6` / 192.168.1.51 nie mit Testwerkzeugen ansprechen.
-- Geraete-IPs sind DHCP-dynamisch (FNT-000003 zuletzt 192.168.1.50), vor jedem Lauf pruefen (`/api/devices` zeigt nicht die IP; `ip neigh` oder Router).
-- `Fon_Pressure_Manual`/`Fon_Pressure_Value` sind volatil: nach Reboot laeuft wieder der echte Sensor; ohne Sensor (Prototyp am Pruefstand) latcht Fehler 1 und `Fon_Fault_Ack` wirkt nur bei gesundem (oder simuliertem) Sensor.
-- Min-On/Min-Off-Zeit (Default 30 s) gilt auf allen Wegen: ein `set_state Off` innerhalb der Min-On-Zeit wird angenommen und als Deadline vorgemerkt (Relais faellt nach Ablauf ab); ein `On` innerhalb der Min-Off-Zeit, im Fehlerzustand oder ueber `Fon_Max_Pressure` wird mit `not_permitted` abgelehnt.
-- Der CIFS-Share verliert Exec-Bits: Skripte mit `bash script.sh` starten; C++-Builds im Docker-Volume.
-
-![Testlauf](resources/09_Testrun.jpg)
-
-*Abbildung 7: Testlauf am Labortisch: der Prototyp wird mit 24 V versorgt, der
+*Abbildung 9: Testlauf am Labortisch: der Prototyp wird mit 24 V versorgt, der
 SSR-Ausgang treibt eine Test-LED, die CAN-Klemme ist mit dem Raspberry-Pi-Master
 verbunden, Oszilloskop-Tastkoepfe liegen an CAN_H/CAN_L, USB-C dient zum
 Flashen und als serielle Konsole.*
