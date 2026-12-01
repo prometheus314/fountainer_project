@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Melowsyne Unipessoal Lda
+# Author: Sascha G. Eurich <se@melowsyne.com>
 """stress_web.py — Last und Ausgangsbeobachtung ueber den Web-Pfad
 (REST-API des Cloud-Servers -> signierte WSS-Session -> Geraet).
 

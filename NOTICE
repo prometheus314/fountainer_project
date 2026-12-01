@@ -1,0 +1,18 @@
+Fountainer Project
+Copyright 2026 Melowsyne Unipessoal Lda
+Author: Sascha G. Eurich <se@melowsyne.com>
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The software is provided "AS IS", without warranties or conditions of any kind;
+in no event shall the copyright holder or the author be liable for any damages
+(see sections 7 and 8 of the license).
+"Melowsyne" and "Fountainer" are names of Melowsyne Unipessoal Lda; the license grants no trademark rights.
+
+Third-party components:
+- None are bundled or vendored in this repository.
+
+Build/runtime dependencies of the samples and stress-test tools, installed
+separately and not distributed here:
+- fountainer_client_framework (Apache-2.0) with Boost (BSL-1.0), OpenSSL 3
+  (Apache-2.0) and nlohmann/json (MIT) - samples/cpp_local
+- requests for Python (Apache-2.0) - samples/web, stresstest

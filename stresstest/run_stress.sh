@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Melowsyne Unipessoal Lda
+# Author: Sascha G. Eurich <se@melowsyne.com>
 #
 # run_stress.sh — fuehrt den Stresstest aus PLAN.md aus (Phasen P0..P6) und
 # legt alle Rohdaten unter results/<zeitstempel>/ ab.

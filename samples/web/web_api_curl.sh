@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Melowsyne Unipessoal Lda
+# Author: Sascha G. Eurich <se@melowsyne.com>
 # Fountainer ueber die Server-REST-API mit curl (dasselbe wie web_api_client.py).
 #   bash web_api_curl.sh [server-url] [device_id]
 set -euo pipefail

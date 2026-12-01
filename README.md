@@ -542,4 +542,10 @@ Flashen und als serielle Konsole.*
 
 ## License
 
-Proprietary — Copyright (c) 2026 Melowsyne Unipessoal Lda. All rights reserved.
+Apache License 2.0, siehe [LICENSE](LICENSE) und [NOTICE](NOTICE) — dieselbe
+Lizenz wie `fountainer_firmware`, `fountainer_server` und
+`fountainer_client_framework`. Die Software wird ohne Gewaehrleistung
+bereitgestellt; "Melowsyne" und "Fountainer" sind Namen der Melowsyne
+Unipessoal Lda, fuer die die Lizenz keine Markenrechte einraeumt.
+
+Autor: Sascha G. Eurich (<se@melowsyne.com>), Melowsyne Unipessoal Lda.

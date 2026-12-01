@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Melowsyne Unipessoal Lda
+# Author: Sascha G. Eurich <se@melowsyne.com>
 """web_api_client.py — Zugriff auf einen Fountainer ueber die REST-API des
 Cloud-Servers (fountainer_server, Admin-Web auf Port 8010).
 

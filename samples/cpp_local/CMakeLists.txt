@@ -1,4 +1,6 @@
-# Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Melowsyne Unipessoal Lda
+# Author: Sascha G. Eurich <se@melowsyne.com>
 #
 # Beispiel- und Lastprogramme auf der Public API des fountainer_client_framework.
 # Das Framework wird als Unterprojekt eingebunden (EXCLUDE_FROM_ALL: nur die

@@ -1,4 +1,6 @@
-// Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Melowsyne Unipessoal Lda
+// Author: Sascha G. Eurich <se@melowsyne.com>
 //
 // stress_local — Dauerlast auf dem lokalen WSS-Pfad (fountainer_client_framework)
 // fuer den Stresstest. Liest im Takt knapp unter dem Rate-Limit der Firmware

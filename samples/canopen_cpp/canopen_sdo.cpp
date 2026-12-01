@@ -1,4 +1,6 @@
-// Copyright (c) 2026 Melowsyne Unipessoal Lda, All Rights Reserved.
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Melowsyne Unipessoal Lda
+// Author: Sascha G. Eurich <se@melowsyne.com>
 //
 // canopen_sdo — CANopen-Zugriff auf den Fountainer-Slave (CiA 301) mit rohem
 // SocketCAN, ohne Fremdbibliothek. Zeigt, wie ein Master das Geraet liest,
