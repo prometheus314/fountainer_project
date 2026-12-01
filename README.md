@@ -15,7 +15,7 @@ device when all paths are used at the same time (stress test).
 
 ```
 fountainer_project/
-  README.md                 this document
+  README.md                 this document (overview)
   samples/
     web/                    web_api_client.py, web_api_curl.sh   (Python / curl against the server REST API)
     cpp_local/              local_access.cpp, stress_local.cpp, CMakeLists.txt, client.fnt-000003.json,
